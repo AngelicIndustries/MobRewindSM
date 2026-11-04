@@ -1,8 +1,11 @@
 package industries.angelic.mobbackportone.bridge.geckolib.renderer;
 
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
+
+import org.lwjgl.opengl.GL11;
 
 import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.cache.model.BakedGeoModel;
@@ -74,9 +77,53 @@ public class GeoEntityRenderer<T extends EntityLivingBase & GeoAnimatable>
         super.scaleModelForRender(animatable, partialTicks, this.scaleWidth, this.scaleHeight);
     }
 
+    /**
+     * Applies the converted renderer's render type. Salamander's own translucent path is for invisible entities and
+     * turns off depth writes, so it's only used for those.
+     */
     @Override
     protected void renderGeoModel(T animatable, float red, float green, float blue, float alpha, boolean translucent) {
         RenderType type = this.getRenderType(animatable, getEntityTexture(animatable), null, 0.0F);
-        super.renderGeoModel(animatable, red, green, blue, alpha, translucent || (type != null && type.translucent));
+        if (type == null || translucent) {
+            super.renderGeoModel(animatable, red, green, blue, alpha, translucent);
+            return;
+        }
+
+        boolean blend = GL11.glIsEnabled(GL11.GL_BLEND);
+        boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
+        boolean depthMask = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
+        int blendSource = GL11.glGetInteger(GL11.GL_BLEND_SRC);
+        int blendDestination = GL11.glGetInteger(GL11.GL_BLEND_DST);
+        int alphaFunction = GL11.glGetInteger(GL11.GL_ALPHA_TEST_FUNC);
+        float alphaReference = GL11.glGetFloat(GL11.GL_ALPHA_TEST_REF);
+        float lightX = OpenGlHelper.lastBrightnessX;
+        float lightY = OpenGlHelper.lastBrightnessY;
+        try {
+            if (!type.cull) GL11.glDisable(GL11.GL_CULL_FACE);
+            if (type.translucent) {
+                GL11.glEnable(GL11.GL_BLEND);
+                GL11.glAlphaFunc(GL11.GL_GREATER, 1 / 255.0F);
+                if (type.emissive) {
+                    GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE);
+                    GL11.glDepthMask(false);
+                    OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);
+                } else {
+                    GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+                }
+            }
+            super.renderGeoModel(animatable, red, green, blue, alpha, false);
+        } finally {
+            setEnabled(GL11.GL_BLEND, blend);
+            setEnabled(GL11.GL_CULL_FACE, cull);
+            GL11.glDepthMask(depthMask);
+            GL11.glBlendFunc(blendSource, blendDestination);
+            GL11.glAlphaFunc(alphaFunction, alphaReference);
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lightX, lightY);
+        }
+    }
+
+    private static void setEnabled(int capability, boolean enabled) {
+        if (enabled) GL11.glEnable(capability);
+        else GL11.glDisable(capability);
     }
 }
