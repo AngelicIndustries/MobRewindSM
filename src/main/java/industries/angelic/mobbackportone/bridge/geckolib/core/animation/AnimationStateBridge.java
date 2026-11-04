@@ -1,6 +1,8 @@
 package industries.angelic.mobbackportone.bridge.geckolib.core.animation;
 
 import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.constant.DataTickets;
 
@@ -24,6 +26,12 @@ public final class AnimationStateBridge {
 
     public static float getPartialTick(AnimationTest<?> test) {
         return test.getDataOrDefault(DataTickets.PARTIAL_TICK, 0.0F);
+    }
+
+    /** setAndContinue(RawAnimation), keeping the current animation when this one is missing, as GeckoLib 4 did. */
+    public static PlayState setAndContinue(AnimationTest<?> test, RawAnimation animation) {
+        AnimationControllerBridge.setAnimation(test.controller(), animation);
+        return PlayState.CONTINUE;
     }
 
     public static AnimationController<?> getController(AnimationTest<?> test) {

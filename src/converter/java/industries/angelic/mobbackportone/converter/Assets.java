@@ -81,11 +81,15 @@ final class Assets {
             String value = entry.getValue()
                 .replace("\r", "")
                 .replace("\n", "\\n");
-            lang.append(entry.getKey())
-                .append('=')
-                .append(value)
-                .append('\n');
             String legacy = legacyKey(entry.getKey());
+            // 1.7.10 translates an item's bare key before adding ".name", so a translated bare key breaks the name
+            if (legacy == null || !entry.getKey()
+                .startsWith("item.")) {
+                lang.append(entry.getKey())
+                    .append('=')
+                    .append(value)
+                    .append('\n');
+            }
             if (legacy != null) lang.append(legacy)
                 .append('=')
                 .append(value)

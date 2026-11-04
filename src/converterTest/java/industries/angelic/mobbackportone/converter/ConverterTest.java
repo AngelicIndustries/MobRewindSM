@@ -99,6 +99,9 @@ public class ConverterTest {
         assertTrue("en_US.lang missing", lang != null);
         String text = new String(lang, StandardCharsets.UTF_8);
         assertTrue(text.contains("entity.mobbackportone.gorger=Gorger\n"));
+        assertTrue(text.contains("entity.mobbackportone.gorger.name=Gorger\n"));
+        assertTrue(text.contains("item.mobbackportone.raw_slither.name=Raw Slither\n"));
+        assertFalse(text.contains("item.mobbackportone.raw_slither=Raw Slither\n"));
         assertEquals(-1, text.indexOf('\r'));
     }
 

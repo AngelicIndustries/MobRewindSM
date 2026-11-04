@@ -19,6 +19,7 @@ import net.minecraftforge.common.MinecraftForge;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import industries.angelic.mobbackportone.MobBackportOne;
 import industries.angelic.mobbackportone.bridge.forge.event.entity.living.LivingHurtEvent;
+import industries.angelic.mobbackportone.bridge.forge.event.entity.living.LivingTickEvent;
 import industries.angelic.mobbackportone.bridge.forge.eventbus.Event;
 
 /**
@@ -29,6 +30,10 @@ public final class ForgeEvents {
 
     private static final String SUBSCRIBERS = "META-INF/mobbackportone/subscribers.txt";
     private static final String LIVING_HURT = "net/minecraftforge/event/entity/living/LivingHurtEvent";
+    private static final String LIVING_TICK = "net/minecraftforge/event/entity/living/LivingEvent$LivingTickEvent";
+    /** The 1.20 events relayed so far. */
+    private static final java.util.Set<String> SUPPORTED = new java.util.HashSet<>(
+        java.util.Arrays.asList(LIVING_HURT, LIVING_TICK));
 
     private final Map<String, List<Method>> byEvent = new HashMap<>();
 
@@ -48,7 +53,7 @@ public final class ForgeEvents {
                     String[] p = line.trim()
                         .split(" ");
                     if (p.length != 4 || !"FORGE".equals(p[3])) continue;
-                    if (!LIVING_HURT.equals(p[2])) {
+                    if (!SUPPORTED.contains(p[2])) {
                         unsupported++;
                         continue;
                     }
@@ -89,6 +94,15 @@ public final class ForgeEvents {
         LivingHurtEvent mirror = new LivingHurtEvent(event.entityLiving, event.source, event.ammount);
         post(subscribers, mirror);
         event.ammount = mirror.getAmount();
+        if (mirror.isCanceled()) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public void onLivingUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent event) {
+        List<Method> subscribers = byEvent.get(LIVING_TICK);
+        if (subscribers == null || subscribers.isEmpty()) return;
+        LivingTickEvent mirror = new LivingTickEvent(event.entityLiving);
+        post(subscribers, mirror);
         if (mirror.isCanceled()) event.setCanceled(true);
     }
 
