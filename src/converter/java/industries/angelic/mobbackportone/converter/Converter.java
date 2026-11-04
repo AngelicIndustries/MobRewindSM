@@ -38,6 +38,8 @@ public final class Converter {
 
     /** Where the cache jar lists what the bridge doesn't cover yet. */
     public static final String COVERAGE = "META-INF/mobbackportone/coverage.txt";
+    /** Converted Forge event subscribers: class, method, 1.20 event type and bus per line. */
+    public static final String SUBSCRIBERS = "META-INF/mobbackportone/subscribers.txt";
 
     private Converter() {}
 
@@ -71,6 +73,7 @@ public final class Converter {
             out.put(entry.getKey() + ".class", entry.getValue());
         }
         out.put(COVERAGE, bridged.coverage.getBytes(StandardCharsets.UTF_8));
+        out.put(SUBSCRIBERS, bridged.subscribers.getBytes(StandardCharsets.UTF_8));
         log.accept(
             bridged.coverage.substring(0, bridged.coverage.indexOf("\n\n"))
                 .replace('\n', ' ')

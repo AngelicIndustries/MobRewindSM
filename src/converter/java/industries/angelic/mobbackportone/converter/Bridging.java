@@ -19,6 +19,7 @@ import org.objectweb.asm.Type;
 import org.objectweb.asm.commons.ClassRemapper;
 import org.objectweb.asm.commons.Remapper;
 import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.AnnotationNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.FieldNode;
@@ -70,6 +71,8 @@ final class Bridging {
     /** Throwing stubs by "descriptor message", each with its method name. */
     private final Map<String, String> stubs = new LinkedHashMap<>();
     private final Coverage coverage = new Coverage();
+    /** Forge event subscribers: class, method, 1.20 event type and bus. */
+    private final List<String> subscribers = new ArrayList<>();
     private final Remapper types = new Remapper() {
 
         @Override
@@ -101,17 +104,19 @@ final class Bridging {
         Map<String, byte[]> out = new TreeMap<>();
         for (ClassNode node : nodes.values()) out.put(node.name, bridging.write(node));
         for (ClassNode node : bridging.extraClasses()) out.put(bridging.mapType(node.name), bridging.write(node));
-        return new Result(out, bridging.coverage.report());
+        return new Result(out, bridging.coverage.report(), String.join("\n", bridging.subscribers) + "\n");
     }
 
     static final class Result {
 
         final Map<String, byte[]> classes;
         final String coverage;
+        final String subscribers;
 
-        Result(Map<String, byte[]> classes, String coverage) {
+        Result(Map<String, byte[]> classes, String coverage, String subscribers) {
             this.classes = classes;
             this.coverage = coverage;
+            this.subscribers = subscribers;
         }
     }
 
@@ -190,6 +195,7 @@ final class Bridging {
     // Rewriting
 
     private void rewrite(ClassNode node) {
+        collectSubscribers(node);
         String api = apiAncestor(node.name);
         String base = index.bases.get(node.superName);
         if (base != null) {
@@ -203,6 +209,37 @@ final class Bridging {
             checkOverride(node, method, api);
         }
         if (base != null && index.entityBases.contains(base)) addWorldConstructor(node);
+    }
+
+    /** Static @SubscribeEvent methods of @Mod.EventBusSubscriber classes, for the runtime to call. */
+    private void collectSubscribers(ClassNode node) {
+        AnnotationNode subscriber = annotation(
+            node.visibleAnnotations,
+            "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;");
+        if (subscriber == null) return;
+        String bus = "FORGE";
+        if (subscriber.values != null) {
+            for (int i = 0; i + 1 < subscriber.values.size(); i += 2) {
+                if ("bus".equals(subscriber.values.get(i))) bus = ((String[]) subscriber.values.get(i + 1))[1];
+            }
+        }
+        for (MethodNode method : node.methods) {
+            if ((method.access & Opcodes.ACC_STATIC) == 0
+                || annotation(method.visibleAnnotations, "Lnet/minecraftforge/eventbus/api/SubscribeEvent;") == null) {
+                continue;
+            }
+            Type[] arguments = Type.getArgumentTypes(method.desc);
+            if (arguments.length != 1 || arguments[0].getSort() != Type.OBJECT) continue;
+            subscribers.add(node.name + " " + method.name + " " + arguments[0].getInternalName() + " " + bus);
+        }
+    }
+
+    private static AnnotationNode annotation(List<AnnotationNode> annotations, String desc) {
+        if (annotations == null) return null;
+        for (AnnotationNode annotation : annotations) {
+            if (annotation.desc.equals(desc)) return annotation;
+        }
+        return null;
     }
 
     private void rewrite(ClassNode node, MethodNode method) {

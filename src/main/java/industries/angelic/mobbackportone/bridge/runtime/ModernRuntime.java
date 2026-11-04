@@ -51,10 +51,16 @@ public final class ModernRuntime {
                 SkarrierMobsSource.GENERATED_PACKAGE + ".client.");
         }
         try {
+            ModernItems.register();
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            MobBackportOne.LOG.error("Couldn't register Skarrier Mobs' items", e);
+        }
+        try {
             registerEntities();
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             MobBackportOne.LOG.error("Couldn't register Skarrier Mobs' entities", e);
         }
+        ForgeEvents.register(industries.angelic.mobbackportone.core.SourceBootstrap.getCacheJar());
     }
 
     @SideOnly(Side.CLIENT)
@@ -140,8 +146,16 @@ public final class ModernRuntime {
         for (Map.Entry<EntityType<?>, EntityRendererProvider> renderer : event.renderers.entrySet()) {
             Class<? extends Entity> entityClass = REGISTERED.get(renderer.getKey());
             if (entityClass == null) continue;
-            Render render = renderer.getValue()
-                .m_174009_(EntityRendererContext.INSTANCE);
+            Render render;
+            try {
+                render = renderer.getValue()
+                    .m_174009_(EntityRendererContext.INSTANCE);
+            } catch (RuntimeException | LinkageError e) {
+                // Its renderer needs bridge support that doesn't exist yet; better invisible than a white box
+                MobBackportOne.LOG
+                    .warn("{} has no working renderer yet: {}", renderer.getKey().name, String.valueOf(e));
+                render = new NothingRender();
+            }
             RenderingRegistry.registerEntityRenderingHandler(entityClass, render);
         }
     }
@@ -169,5 +183,17 @@ public final class ModernRuntime {
 
     static List<String> supportedEntities() {
         return Arrays.asList(SUPPORTED_ENTITIES.toArray(new String[0]));
+    }
+
+    @SideOnly(Side.CLIENT)
+    private static final class NothingRender extends Render {
+
+        @Override
+        public void doRender(Entity entity, double x, double y, double z, float yaw, float partialTicks) {}
+
+        @Override
+        protected net.minecraft.util.ResourceLocation getEntityTexture(Entity entity) {
+            return null;
+        }
     }
 }

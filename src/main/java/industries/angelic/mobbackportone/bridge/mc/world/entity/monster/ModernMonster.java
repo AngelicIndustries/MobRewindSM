@@ -28,6 +28,7 @@ import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.attributes.At
 import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.control.MoveControl;
 import industries.angelic.mobbackportone.bridge.mc.world.level.block.state.BlockState;
 import industries.angelic.mobbackportone.bridge.runtime.EntityTypes;
+import industries.angelic.mobbackportone.bridge.runtime.LootTables;
 import industries.angelic.mobbackportone.bridge.runtime.ModernEntities;
 
 /**
@@ -134,6 +135,13 @@ public abstract class ModernMonster extends EntityMob {
             experience -= split;
             worldObj.spawnEntityInWorld(new EntityXPOrb(worldObj, posX, posY, posZ, split));
         }
+    }
+
+    // Loot
+
+    @Override
+    protected void dropFewItems(boolean recentlyHit, int looting) {
+        if (!LootTables.drop(this, modernType().name, recentlyHit, looting)) super.dropFewItems(recentlyHit, looting);
     }
 
     // Combat

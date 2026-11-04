@@ -27,7 +27,7 @@ public class DebugCommand extends CommandBase {
 
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/mb1debug summon <name> [count] [1.20 biome] | list";
+        return "/mb1debug summon <name> [count] [1.20 biome] | list | kill | items";
     }
 
     @Override
@@ -61,6 +61,24 @@ public class DebugCommand extends CommandBase {
         } else if (args.length == 1 && "list".equals(args[0])) {
             for (Object object : (List<?>) world.loadedEntityList) {
                 if (object instanceof ModernMonster) reply(sender, describe((Entity) object));
+            }
+        } else if (args.length == 1 && "kill".equals(args[0])) {
+            for (Object object : new java.util.ArrayList<Object>(world.loadedEntityList)) {
+                if (object instanceof ModernMonster) {
+                    ((ModernMonster) object).attackEntityFrom(net.minecraft.util.DamageSource.generic, 1000.0F);
+                    reply(sender, "Killed " + describe((Entity) object));
+                }
+            }
+        } else if (args.length == 1 && "items".equals(args[0])) {
+            for (Object object : (List<?>) world.loadedEntityList) {
+                if (object instanceof net.minecraft.entity.item.EntityItem) {
+                    net.minecraft.item.ItemStack stack = ((net.minecraft.entity.item.EntityItem) object)
+                        .getEntityItem();
+                    reply(
+                        sender,
+                        "Item " + net.minecraft.item.Item.itemRegistry.getNameForObject(
+                            stack.getItem()) + " x" + stack.stackSize + " (" + stack.getDisplayName() + ")");
+                }
             }
         } else {
             throw new WrongUsageException(getCommandUsage(sender));

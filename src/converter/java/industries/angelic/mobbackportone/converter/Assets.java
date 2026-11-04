@@ -27,6 +27,15 @@ final class Assets {
             out.put(path, content);
             written++;
 
+            // 1.7.10 looks for item and block icons under the plural folder names
+            String itemTextures = "assets/" + Namespaces.TARGET_NAMESPACE + "/textures/item/";
+            String blockTextures = "assets/" + Namespaces.TARGET_NAMESPACE + "/textures/block/";
+            if (path.startsWith(itemTextures)) {
+                out.put(path.replace(itemTextures, itemTextures.replace("/item/", "/items/")), content);
+            } else if (path.startsWith(blockTextures)) {
+                out.put(path.replace(blockTextures, blockTextures.replace("/block/", "/blocks/")), content);
+            }
+
             Matcher lang = LANG_JSON.matcher(path);
             if (lang.matches()) {
                 String locale = lang.group(1) + "_"
@@ -53,17 +62,33 @@ final class Assets {
             .getBytes(StandardCharsets.UTF_8);
     }
 
+    /** The key 1.7.10 asks for: item.x.name, entity.x.name, tile.x.name. */
+    private static String legacyKey(String key) {
+        String prefix = key.startsWith("item.") ? "item."
+            : key.startsWith("entity.") ? "entity." : key.startsWith("block.") ? "tile." : null;
+        if (prefix == null || key.indexOf('.', key.indexOf('.') + 1) < 0) return null;
+        String rest = key.substring(key.indexOf('.') + 1);
+        // Only names, not keys with more parts like item.x.description
+        if (rest.indexOf('.') != rest.lastIndexOf('.')) return null;
+        return prefix + rest + ".name";
+    }
+
     /** 1.7.10 reads {@code key=value} lines, one per entry. */
     private static byte[] toLang(byte[] json) throws IOException {
         StringBuilder lang = new StringBuilder();
         for (Map.Entry<String, String> entry : FlatJson.parseObject(new String(json, StandardCharsets.UTF_8))
             .entrySet()) {
+            String value = entry.getValue()
+                .replace("\r", "")
+                .replace("\n", "\\n");
             lang.append(entry.getKey())
                 .append('=')
-                .append(
-                    entry.getValue()
-                        .replace("\r", "")
-                        .replace("\n", "\\n"))
+                .append(value)
+                .append('\n');
+            String legacy = legacyKey(entry.getKey());
+            if (legacy != null) lang.append(legacy)
+                .append('=')
+                .append(value)
                 .append('\n');
         }
         return lang.toString()
