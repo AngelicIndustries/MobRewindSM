@@ -8,6 +8,7 @@ import industries.angelic.mobbackportone.bridge.mc.world.effect.MobEffectInstanc
 import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.attributes.Attribute;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.attributes.AttributeInstance;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.attributes.AttributeMap;
+import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.targeting.TargetingConditions;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.monster.ModernMonster;
 
 @BridgeFor(
@@ -68,5 +69,19 @@ public final class LivingEntityBridge {
         if (effect == null) return false;
         entity.addPotionEffect(effect);
         return true;
+    }
+
+    /** canAttack(LivingEntity), which converted mobs may override */
+    public static boolean m_6779_(EntityLivingBase entity, EntityLivingBase target) {
+        return entity instanceof ModernMonster ? ((ModernMonster) entity).m_6779_(target) : canAttack(entity, target);
+    }
+
+    /** 1.20's LivingEntity.canAttack(LivingEntity): no players on peaceful, and nothing that can't be an enemy */
+    public static boolean canAttack(EntityLivingBase entity, EntityLivingBase target) {
+        if (target instanceof net.minecraft.entity.player.EntityPlayer
+            && entity.worldObj.difficultySetting == net.minecraft.world.EnumDifficulty.PEACEFUL) {
+            return false;
+        }
+        return TargetingConditions.canBeSeenAsEnemy(target);
     }
 }

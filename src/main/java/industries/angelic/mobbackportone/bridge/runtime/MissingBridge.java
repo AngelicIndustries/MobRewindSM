@@ -16,6 +16,6 @@ public final class MissingBridge {
     /** Logs the gap once and returns the exception for the caller to throw. */
     public static RuntimeException fail(String message) {
         if (REPORTED.add(message)) MobBackportOne.LOG.warn(message);
-        return new UnsupportedOperationException(message);
+        return new MissingBridgeException(message);
     }
 }

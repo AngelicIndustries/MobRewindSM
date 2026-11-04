@@ -20,6 +20,7 @@ import industries.angelic.mobbackportone.bridge.mc.util.RandomSource;
 import industries.angelic.mobbackportone.bridge.mc.world.DifficultyInstance;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.EntityDimensions;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.EntityType;
+import industries.angelic.mobbackportone.bridge.mc.world.entity.LivingEntityBridge;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.MobSpawnType;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.MobType;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.Pose;
@@ -29,6 +30,7 @@ import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.control.MoveC
 import industries.angelic.mobbackportone.bridge.mc.world.level.block.state.BlockState;
 import industries.angelic.mobbackportone.bridge.runtime.EntityTypes;
 import industries.angelic.mobbackportone.bridge.runtime.LootTables;
+import industries.angelic.mobbackportone.bridge.runtime.MissingBridgeException;
 import industries.angelic.mobbackportone.bridge.runtime.ModernEntities;
 
 /**
@@ -101,9 +103,14 @@ public abstract class ModernMonster extends EntityMob {
 
     // Ticking and death
 
+    // Converted overrides that reach an unbridged member stop there instead of crashing the game; MissingBridge logs
+    // the gap once.
+
     @Override
     public void onEntityUpdate() {
-        this.m_6075_();
+        try {
+            this.m_6075_();
+        } catch (MissingBridgeException ignored) {}
     }
 
     /** baseTick() */
@@ -113,7 +120,11 @@ public abstract class ModernMonster extends EntityMob {
 
     @Override
     protected void onDeathUpdate() {
-        this.m_6153_();
+        try {
+            this.m_6153_();
+        } catch (MissingBridgeException e) {
+            if (deathTime >= 20) setDead();
+        }
     }
 
     /** tickDeath() */
@@ -148,7 +159,11 @@ public abstract class ModernMonster extends EntityMob {
 
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
-        return this.m_6469_(source, amount);
+        try {
+            return this.m_6469_(source, amount);
+        } catch (MissingBridgeException e) {
+            return false;
+        }
     }
 
     /** hurt(DamageSource, float) */
@@ -158,7 +173,11 @@ public abstract class ModernMonster extends EntityMob {
 
     @Override
     public boolean attackEntityAsMob(Entity target) {
-        return this.m_7327_(target);
+        try {
+            return this.m_7327_(target);
+        } catch (MissingBridgeException e) {
+            return false;
+        }
     }
 
     /** doHurtTarget(Entity) */
@@ -195,11 +214,20 @@ public abstract class ModernMonster extends EntityMob {
         setAttackTarget(target);
     }
 
+    /** canAttack(LivingEntity) */
+    public boolean m_6779_(EntityLivingBase target) {
+        return LivingEntityBridge.canAttack(this, target);
+    }
+
     // Spawning and saving
 
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
-        return this.m_6518_(worldObj, new DifficultyInstance(worldObj), MobSpawnType.NATURAL, data, null);
+        try {
+            return this.m_6518_(worldObj, new DifficultyInstance(worldObj), MobSpawnType.NATURAL, data, null);
+        } catch (MissingBridgeException e) {
+            return data;
+        }
     }
 
     /** finalizeSpawn(ServerLevelAccessor, DifficultyInstance, MobSpawnType, SpawnGroupData, CompoundTag) */

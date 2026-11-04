@@ -15,6 +15,11 @@ public abstract class VanillaGoal extends Goal {
     }
 
     @Override
+    protected boolean modernTiming() {
+        return false;
+    }
+
+    @Override
     protected int mutexBits() {
         return delegate() == null ? super.mutexBits() : delegate().getMutexBits();
     }

@@ -15,6 +15,7 @@ import net.minecraft.world.World;
 import industries.angelic.mobbackportone.bridge.annotation.ModernBase;
 import industries.angelic.mobbackportone.bridge.mc.network.chat.Component;
 import industries.angelic.mobbackportone.bridge.mc.world.food.FoodProperties;
+import industries.angelic.mobbackportone.bridge.runtime.MissingBridgeException;
 
 /** What converted 1.20 items extend: 1.7.10's item hooks call the 1.20 methods they override. */
 @ModernBase("net/minecraft/world/item/Item")
@@ -64,9 +65,14 @@ public class ModernItem extends Item {
         return stack;
     }
 
+    /** A converted override that reaches an unbridged member stops there instead of crashing; it's logged once. */
     @Override
     public ItemStack onEaten(ItemStack stack, World world, EntityPlayer player) {
-        return this.m_5922_(stack, world, player);
+        try {
+            return this.m_5922_(stack, world, player);
+        } catch (MissingBridgeException e) {
+            return stack;
+        }
     }
 
     /** finishUsingItem(ItemStack, Level, LivingEntity): eats it, as 1.20 does for food */
@@ -97,7 +103,9 @@ public class ModernItem extends Item {
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
         List<Component> components = new ArrayList<>();
-        this.m_7373_(stack, player == null ? null : player.worldObj, components, () -> advanced);
+        try {
+            this.m_7373_(stack, player == null ? null : player.worldObj, components, () -> advanced);
+        } catch (MissingBridgeException ignored) {}
         for (Component component : components) lines.add(component.getString());
     }
 

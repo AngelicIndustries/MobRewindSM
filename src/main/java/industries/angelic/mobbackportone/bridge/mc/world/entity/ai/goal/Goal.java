@@ -6,7 +6,11 @@ import net.minecraft.entity.ai.EntityAIBase;
 
 import industries.angelic.mobbackportone.bridge.annotation.Mirrors;
 
-/** A 1.20 AI goal, run by 1.7.10's task list through {@link #asTask()}. */
+/**
+ * A 1.20 AI goal, run by 1.7.10's task list through {@link #asTask()}. 1.20 re-checks and ticks running goals every
+ * other tick, unless they ask for every tick, and measures their delays in those checks; the task does the same.
+ * 1.7.10 still decides when to start a goal, every third tick.
+ */
 @Mirrors("net/minecraft/world/entity/ai/goal/Goal")
 public abstract class Goal {
 
@@ -52,6 +56,21 @@ public abstract class Goal {
         return flags;
     }
 
+    /** reducedTickDelay(int): a delay in ticks as a number of every-other-tick checks */
+    protected static int m_186073_(int ticks) {
+        return -Math.floorDiv(-ticks, 2);
+    }
+
+    /** adjustedTickDelay(int) */
+    protected int m_183277_(int ticks) {
+        return this.m_183429_() ? ticks : m_186073_(ticks);
+    }
+
+    /** Whether the task follows 1.20's every-other-tick timing; 1.7.10's own tasks keep theirs. */
+    protected boolean modernTiming() {
+        return true;
+    }
+
     protected int mutexBits() {
         int bits = 0;
         for (GoalFlag flag : flags) bits |= flag.mutexBit;
@@ -65,6 +84,10 @@ public abstract class Goal {
 
     private final class Task extends EntityAIBase {
 
+        /** 1.7.10 asks every tick; 1.20 every other tick. */
+        private int continueChecks;
+        private int ticks;
+
         Task() {
             setMutexBits(mutexBits());
         }
@@ -76,6 +99,7 @@ public abstract class Goal {
 
         @Override
         public boolean continueExecuting() {
+            if (modernTiming() && (continueChecks++ & 1) == 0) return true;
             return m_8045_();
         }
 
@@ -86,6 +110,9 @@ public abstract class Goal {
 
         @Override
         public void startExecuting() {
+            // Like 1.20: ticked right after starting, first re-checked two ticks later
+            continueChecks = 0;
+            ticks = 0;
             m_8056_();
         }
 
@@ -96,7 +123,7 @@ public abstract class Goal {
 
         @Override
         public void updateTask() {
-            m_8037_();
+            if (!modernTiming() || m_183429_() || (ticks++ & 1) == 0) m_8037_();
         }
     }
 }
