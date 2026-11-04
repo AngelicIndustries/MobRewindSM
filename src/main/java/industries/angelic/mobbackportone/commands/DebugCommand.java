@@ -10,10 +10,12 @@ import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 
 import industries.angelic.mobbackportone.MobBackportOne;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.monster.ModernMonster;
+import industries.angelic.mobbackportone.bridge.runtime.Biomes;
 
 /** Debug-mode helper for testing converted mobs, also from a dedicated server console. */
 public class DebugCommand extends CommandBase {
@@ -25,7 +27,7 @@ public class DebugCommand extends CommandBase {
 
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/mb1debug summon <name> [count] | list";
+        return "/mb1debug summon <name> [count] [1.20 biome] | list";
     }
 
     @Override
@@ -39,6 +41,14 @@ public class DebugCommand extends CommandBase {
         if (args.length >= 2 && "summon".equals(args[0])) {
             int count = args.length >= 3 ? parseInt(sender, args[2]) : 1;
             ChunkCoordinates spawn = world.getSpawnPoint();
+            if (args.length >= 4) {
+                ChunkPosition found = world.getWorldChunkManager()
+                    .findBiomePosition(spawn.posX, spawn.posZ, 2048, Biomes.forId(args[3]), world.rand);
+                if (found == null) throw new WrongUsageException("No " + args[3] + " within 2048 blocks of spawn");
+                spawn = new ChunkCoordinates(found.chunkPosX, 64, found.chunkPosZ);
+                world.getChunkProvider()
+                    .loadChunk(spawn.posX >> 4, spawn.posZ >> 4);
+            }
             int y = world.getTopSolidOrLiquidBlock(spawn.posX, spawn.posZ) + 1;
             for (int i = 0; i < count; i++) {
                 Entity entity = EntityList.createEntityByName(MobBackportOne.MODID + "." + args[1], world);

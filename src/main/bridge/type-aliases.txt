@@ -6,7 +6,6 @@ net/minecraft/world/level/LevelAccessor net/minecraft/world/World net/minecraft/
 net/minecraft/world/level/LevelReader net/minecraft/world/World net/minecraft/world/level/Level
 net/minecraft/world/level/ServerLevelAccessor net/minecraft/world/World net/minecraft/world/level/Level
 net/minecraft/world/level/BlockGetter net/minecraft/world/World net/minecraft/world/level/Level
-net/minecraft/server/level/ServerLevel net/minecraft/world/WorldServer net/minecraft/world/level/Level
 
 # Entities
 net/minecraft/world/entity/player/Player net/minecraft/entity/player/EntityPlayer net/minecraft/world/entity/LivingEntity

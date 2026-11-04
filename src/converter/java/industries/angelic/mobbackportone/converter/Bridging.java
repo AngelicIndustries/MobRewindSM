@@ -220,6 +220,14 @@ final class Bridging {
 
     private AbstractInsnNode rewriteMethod(ClassNode node, MethodNode method, MethodInsnNode insn) {
         if (insn.owner.startsWith("[")) return insn;
+        String[] replacement = index.overrides.get(insn.owner + "." + insn.name + insn.desc);
+        if (replacement != null && insn.getOpcode() == Opcodes.INVOKESTATIC) {
+            if (!index.hasStaticMethod(replacement[0], replacement[1] + " " + mapDesc(insn.desc))) {
+                coverage.note(replacement[0] + "." + replacement[1] + " doesn't match " + insn.owner + "." + insn.name);
+            }
+            redirect(insn, replacement[0], replacement[1], insn.desc);
+            return insn;
+        }
         boolean apiOwner = isApi(insn.owner);
         if (!apiOwner && !isGenerated(insn.owner)) return insn;
         if (OBJECT_METHODS.contains(insn.name + " " + insn.desc)) return insn;

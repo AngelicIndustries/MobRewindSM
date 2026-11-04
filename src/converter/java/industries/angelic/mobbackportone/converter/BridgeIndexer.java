@@ -40,6 +40,7 @@ public final class BridgeIndexer {
     private final Map<String, String> bases = new TreeMap<>();
     private final Map<String, String> classes = new TreeMap<>();
     private final List<String> hierarchy = new ArrayList<>();
+    private final Map<String, String> overrides = new TreeMap<>();
 
     private BridgeIndexer() {}
 
@@ -58,6 +59,7 @@ public final class BridgeIndexer {
             for (String line : indexer.types.values()) out.println(line);
             for (String line : indexer.bases.values()) out.println(line);
             for (String block : indexer.classes.values()) out.print(block);
+            for (String line : indexer.overrides.values()) out.println(line);
             for (String line : indexer.hierarchy) out.println(line);
         }
     }
@@ -158,6 +160,7 @@ public final class BridgeIndexer {
             .append(isInterface ? 'i' : 'c')
             .append('\n');
         for (MethodNode method : node.methods) {
+            readReplaces(node, method);
             if ((method.access & Opcodes.ACC_PRIVATE) != 0 || "<clinit>".equals(method.name)) continue;
             block.append("m ")
                 .append(method.name)
@@ -178,6 +181,21 @@ public final class BridgeIndexer {
                 .append('\n');
         }
         classes.put(node.name, block.toString());
+    }
+
+    /** @Replaces on a static method redirects calls to a converted static method, named as it was originally. */
+    private void readReplaces(ClassNode node, MethodNode method) {
+        List<AnnotationNode> annotations = new ArrayList<>();
+        if (method.visibleAnnotations != null) annotations.addAll(method.visibleAnnotations);
+        if (method.invisibleAnnotations != null) annotations.addAll(method.invisibleAnnotations);
+        for (AnnotationNode annotation : annotations) {
+            if (!annotation.desc.equals(ANNOTATIONS + "Replaces;")) continue;
+            if ((method.access & Opcodes.ACC_STATIC) == 0) {
+                throw new IllegalStateException(node.name + "." + method.name + " must be static to replace a method");
+            }
+            String original = Namespaces.mapText((String) values(annotation).get("value"));
+            overrides.put(original, "override " + original + " " + node.name + " " + method.name);
+        }
     }
 
     private void putType(String source, String line) {

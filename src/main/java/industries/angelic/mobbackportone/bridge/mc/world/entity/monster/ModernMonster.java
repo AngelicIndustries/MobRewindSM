@@ -16,13 +16,16 @@ import industries.angelic.mobbackportone.bridge.annotation.ModernBase;
 import industries.angelic.mobbackportone.bridge.mc.core.BlockPos;
 import industries.angelic.mobbackportone.bridge.mc.network.syncher.SynchedEntityData;
 import industries.angelic.mobbackportone.bridge.mc.sounds.SoundEvent;
+import industries.angelic.mobbackportone.bridge.mc.util.RandomSource;
 import industries.angelic.mobbackportone.bridge.mc.world.DifficultyInstance;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.EntityDimensions;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.EntityType;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.MobSpawnType;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.MobType;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.Pose;
+import industries.angelic.mobbackportone.bridge.mc.world.entity.SpawnPlacements;
 import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.attributes.Attributes;
+import industries.angelic.mobbackportone.bridge.mc.world.entity.ai.control.MoveControl;
 import industries.angelic.mobbackportone.bridge.mc.world.level.block.state.BlockState;
 import industries.angelic.mobbackportone.bridge.runtime.EntityTypes;
 import industries.angelic.mobbackportone.bridge.runtime.ModernEntities;
@@ -40,6 +43,8 @@ public abstract class ModernMonster extends EntityMob {
     // No initializers: entityInit runs from the super constructor, before field initializers would
     private SynchedEntityData synchedData;
     private boolean noAi;
+    /** moveControl, which converted mobs may replace; 1.7.10's move helper still does the steering */
+    public MoveControl f_21342_;
 
     public ModernMonster(EntityType<?> type, World world) {
         super(world);
@@ -281,6 +286,31 @@ public abstract class ModernMonster extends EntityMob {
     /** playStepSound(BlockPos, BlockState) */
     public void m_7355_(BlockPos pos, BlockState state) {
         super.func_145780_a(pos.m_123341_(), pos.m_123342_(), pos.m_123343_(), state.block);
+    }
+
+    // Spawning rules
+
+    /** The converted spawn rule decides when there is one, like SpawnPlacements in 1.20. */
+    @Override
+    public boolean getCanSpawnHere() {
+        SpawnPlacements.SpawnPredicate predicate = SpawnPlacements.predicate(modernType());
+        if (predicate == null) return super.getCanSpawnHere();
+        BlockPos pos = new BlockPos(posX, boundingBox.minY, posZ);
+        return predicate.m_217080_(modernType(), worldObj, MobSpawnType.NATURAL, pos, RandomSource.of(rand))
+            && worldObj.checkNoEntityCollision(boundingBox)
+            && worldObj.getCollidingBoundingBoxes(this, boundingBox)
+                .isEmpty()
+            && !worldObj.isAnyLiquid(boundingBox);
+    }
+
+    @Override
+    protected boolean canDespawn() {
+        return this.m_6785_(0.0);
+    }
+
+    /** removeWhenFarAway(double) */
+    public boolean m_6785_(double distanceToClosestPlayer) {
+        return super.canDespawn();
     }
 
     // Environment

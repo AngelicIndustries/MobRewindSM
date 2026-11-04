@@ -3,6 +3,7 @@ package industries.angelic.mobbackportone.bridge.mc.world.damagesource;
 import java.util.HashMap;
 import java.util.Map;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.util.DamageSource;
 
 import industries.angelic.mobbackportone.bridge.annotation.BridgeFor;
@@ -34,5 +35,15 @@ public final class DamageSourceBridge {
             type.m_135782_()
                 .getResourcePath());
         return vanilla != null && vanilla.equals(source.getDamageType());
+    }
+
+    /** getEntity(): who's responsible */
+    public static Entity m_7639_(DamageSource source) {
+        return source.getEntity();
+    }
+
+    /** getDirectEntity(): what hit */
+    public static Entity m_7640_(DamageSource source) {
+        return source.getSourceOfDamage();
     }
 }

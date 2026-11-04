@@ -72,4 +72,9 @@ public final class MobBridge {
     public static void m_6710_(EntityLiving entity, EntityLivingBase target) {
         entity.setAttackTarget(target);
     }
+
+    /** setPersistenceRequired() */
+    public static void m_21530_(EntityLiving entity) {
+        entity.func_110163_bv();
+    }
 }

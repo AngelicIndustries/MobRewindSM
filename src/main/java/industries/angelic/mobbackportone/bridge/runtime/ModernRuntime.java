@@ -6,7 +6,6 @@ import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,7 +36,8 @@ public final class ModernRuntime {
 
     private static final String INIT = SkarrierMobsSource.GENERATED_PACKAGE + ".init.";
     /** Entities the bridge covers so far. The rest stay unregistered until it does. */
-    private static final Set<String> SUPPORTED_ENTITIES = new HashSet<>(Collections.singletonList("slither"));
+    private static final Set<String> SUPPORTED_ENTITIES = new HashSet<>(
+        Arrays.asList("slither", "slither_matriarch", "slither_spawner_dummy"));
 
     private static final Map<EntityType<?>, Class<? extends Entity>> REGISTERED = new HashMap<>();
 
@@ -89,6 +89,14 @@ public final class ModernRuntime {
             register(id, name, type, entityClass, entry);
         }
         MobBackportOne.LOG.info("Registered {} of {} Skarrier Mobs entities", REGISTERED.size(), entries.size());
+
+        Map<String, EntityType<?>> byName = new HashMap<>();
+        for (EntityType<?> type : REGISTERED.keySet()) byName.put(type.name, type);
+        Map<EntityType<?>, Class<?>> classes = new HashMap<>(REGISTERED);
+        NaturalSpawns.register(industries.angelic.mobbackportone.core.SourceBootstrap.getCacheJar(), byName, classes);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(ServerWork.INSTANCE);
     }
 
     private static void register(int id, String name, EntityType<?> type, Class<? extends Entity> entityClass,

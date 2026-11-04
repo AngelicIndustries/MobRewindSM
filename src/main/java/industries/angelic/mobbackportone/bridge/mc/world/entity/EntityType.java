@@ -3,9 +3,12 @@ package industries.angelic.mobbackportone.bridge.mc.world.entity;
 import java.util.function.BiFunction;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import industries.angelic.mobbackportone.bridge.annotation.Mirrors;
+import industries.angelic.mobbackportone.bridge.mc.core.BlockPos;
 
 /** An entity type as declared by converted code; registered with 1.7.10 by the runtime. */
 @Mirrors("net/minecraft/world/entity/EntityType")
@@ -36,6 +39,26 @@ public class EntityType<T extends Entity> {
     /** create(Level) */
     public T m_20615_(World world) {
         return factory.m_20721_(this, world);
+    }
+
+    /** spawn(ServerLevel, BlockPos, MobSpawnType): creates the entity at the block's center and adds it */
+    public T m_262496_(WorldServer world, BlockPos pos, MobSpawnType reason) {
+        T entity = m_20615_(world);
+        if (entity == null) return null;
+        entity.setLocationAndAngles(
+            pos.m_123341_() + 0.5,
+            pos.m_123342_(),
+            pos.m_123343_() + 0.5,
+            world.rand.nextFloat() * 360.0F,
+            0.0F);
+        if (entity instanceof EntityLiving) {
+            EntityLiving living = (EntityLiving) entity;
+            living.rotationYawHead = living.rotationYaw;
+            living.renderYawOffset = living.rotationYaw;
+            living.onSpawnWithEgg(null);
+        }
+        world.spawnEntityInWorld(entity);
+        return entity;
     }
 
     @Override

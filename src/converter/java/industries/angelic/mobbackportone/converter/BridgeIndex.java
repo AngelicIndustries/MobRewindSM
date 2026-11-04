@@ -18,6 +18,7 @@ import java.util.Set;
  * m      &lt;name&gt; &lt;descriptor&gt; &lt;s|i&gt;
  * f      &lt;name&gt; &lt;descriptor&gt; &lt;s|i&gt;
  * h      &lt;1.20 type&gt; &lt;superclass or -&gt; &lt;comma separated interfaces or -&gt; &lt;c|i&gt;
+ * override &lt;converted owner.name(descriptor)&gt; &lt;replacement class&gt; &lt;replacement method&gt;
  * </pre>
  *
  * {@code m} and {@code f} lines belong to the {@code class} line before them.
@@ -70,6 +71,8 @@ public final class BridgeIndex {
     public final Map<String, ClassInfo> classes = new HashMap<>();
     /** Supertypes of 1.20, Forge and GeckoLib 4 types, as in their own jars. */
     public final Map<String, ClassInfo> hierarchy = new HashMap<>();
+    /** Converted static methods we replace, as owner.name(descriptor), with the replacement's class and name. */
+    public final Map<String, String[]> overrides = new HashMap<>();
 
     public static BridgeIndex parse(List<String> lines) {
         BridgeIndex index = new BridgeIndex();
@@ -98,6 +101,9 @@ public final class BridgeIndex {
                     break;
                 case "f":
                     current.fields.add(p[1] + " " + p[2]);
+                    break;
+                case "override":
+                    index.overrides.put(p[1], new String[] { p[2], p[3] });
                     break;
                 case "h":
                     index.hierarchy.put(
