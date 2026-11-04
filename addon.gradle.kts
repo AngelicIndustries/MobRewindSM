@@ -1,6 +1,8 @@
 tasks.withType<JavaExec>().configureEach {
     // ChunkAPI (required by EndlessIDs) asks for /fml confirm on existing worlds, which the server console can't answer
     jvmArgs("-Dfml.queryResult=confirm")
+    // MB1_LINKAGE_CHECK=1 loads every converted class at startup and logs the ones that don't link
+    if (System.getenv("MB1_LINKAGE_CHECK") != null) jvmArgs("-Dmobbackportone.linkageCheck=true")
 
     if (name.startsWith("runServer")) {
         doFirst("stripClientOnlyMods") {
@@ -75,12 +77,36 @@ val converterIndex = tasks.register("converterIndex") {
         outputs.files.singleFile.writeText(inputs.files.files.joinToString("\n", postfix = "\n") { it.name })
     }
 }
+// The bridge index tells the converter what the bridge classes provide. It's read from their annotations and members,
+// plus Salamander's GeckoLib classes, which converted code can call directly.
+val bridgeIndexDir = layout.buildDirectory.dir("generated/bridgeIndex")
+val bridgeIndex = tasks.register<JavaExec>("bridgeIndex") {
+    description = "Indexes the bridge classes for the converter."
+    val mainOutput = sourceSets.getByName("main").output.classesDirs
+    val salamander = configurations.getByName("runtimeClasspath").filter { it.name.contains("salamander", ignoreCase = true) }
+    val aliases = layout.projectDirectory.file("src/main/bridge/type-aliases.txt")
+    val hierarchy = layout.projectDirectory.file("src/main/bridge/hierarchy-1.20.1.txt")
+    val output = layout.buildDirectory.file("generated/bridgeIndex/META-INF/mobbackportone/bridge-index.txt")
+    dependsOn("compileJava")
+    inputs.files(mainOutput, salamander, aliases, hierarchy)
+    outputs.file(output)
+    classpath = converter.output + converterLibs
+    mainClass.set("industries.angelic.mobbackportone.converter.BridgeIndexer")
+    argumentProviders.add(
+        CommandLineArgumentProvider {
+            listOf(output.get().asFile.absolutePath, aliases.asFile.absolutePath, hierarchy.asFile.absolutePath) +
+                mainOutput.files.map { it.absolutePath } + salamander.files.map { it.absolutePath }
+        },
+    )
+}
 tasks.named<ProcessResources>("processResources") {
     into("META-INF/mobbackportone/converter") {
         from(converterJar)
         from(converterLibs)
         from(converterIndex)
     }
+    dependsOn(bridgeIndex)
+    from(bridgeIndexDir)
 }
 
 // Converter tests run on the real jar when one is around: -PskarrierJar=<path>, skarrierJar=<path> in local.properties,
@@ -105,7 +131,15 @@ val testConverter = tasks.register<Test>("testConverter") {
             .map { project.file("$it/$jarName") }
             .firstOrNull { it.isFile }
     systemProperty("mobbackportone.skarrierJar", skarrierJar?.absolutePath ?: "")
+    if (skarrierJar != null) inputs.file(skarrierJar)
     inputs.files(converterTestApi)
+    dependsOn(bridgeIndex)
+    val indexFile = bridgeIndexDir.get().file("META-INF/mobbackportone/bridge-index.txt").asFile.absolutePath
+    inputs.file(indexFile)
+    systemProperty("mobbackportone.bridgeIndex", indexFile)
+    val report = layout.buildDirectory.file("converter/coverage.txt")
+    outputs.file(report)
+    systemProperty("mobbackportone.coverageReport", report.get().asFile.absolutePath)
     val apiPath = converterTestApi.asPath
     jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Dmobbackportone.jvmdgApi=$apiPath") })
 }

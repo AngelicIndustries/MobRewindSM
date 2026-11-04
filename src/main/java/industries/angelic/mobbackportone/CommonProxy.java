@@ -7,6 +7,8 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import industries.angelic.mobbackportone.bridge.runtime.ModernRuntime;
+import industries.angelic.mobbackportone.commands.DebugCommand;
 import industries.angelic.mobbackportone.core.SourceBootstrap;
 import industries.angelic.mobbackportone.source.SkarrierMobsSource;
 import industries.angelic.mobbackportone.source.SourceArtifact;
@@ -22,6 +24,7 @@ public class CommonProxy {
                 exception);
         }
         reportSource();
+        if (SourceBootstrap.getStatus() == SourceBootstrap.Status.READY) ModernRuntime.bootCommon();
     }
 
     private static void reportSource() {
@@ -51,5 +54,7 @@ public class CommonProxy {
 
     public void postInit(FMLPostInitializationEvent event) {}
 
-    public void serverStarting(FMLServerStartingEvent event) {}
+    public void serverStarting(FMLServerStartingEvent event) {
+        if (MobBackportOne.isDebugMode()) event.registerServerCommand(new DebugCommand());
+    }
 }

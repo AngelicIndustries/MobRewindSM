@@ -34,9 +34,13 @@ public class ConverterTest {
             .split(File.pathSeparator)) {
             if (!path.isEmpty()) api.add(new File(path));
         }
+        List<String> index = java.nio.file.Files
+            .readAllLines(new File(System.getProperty("mobbackportone.bridgeIndex")).toPath(), StandardCharsets.UTF_8);
         converted = File.createTempFile("mobbackportone-cache", ".jar");
-        Converter.convert(new File(jar), converted, api, message -> {});
+        Converter.convert(new File(jar), converted, api, index, message -> {});
         entries = Converter.readJar(converted);
+        String report = System.getProperty("mobbackportone.coverageReport", "");
+        if (!report.isEmpty()) java.nio.file.Files.write(new File(report).toPath(), entries.get(Converter.COVERAGE));
     }
 
     @AfterClass
@@ -96,6 +100,11 @@ public class ConverterTest {
         String text = new String(lang, StandardCharsets.UTF_8);
         assertTrue(text.contains("entity.mobbackportone.gorger=Gorger\n"));
         assertEquals(-1, text.indexOf('\r'));
+    }
+
+    @Test
+    public void coverageReported() {
+        assertTrue(entries.containsKey(Converter.COVERAGE));
     }
 
     @Test

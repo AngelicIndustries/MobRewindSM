@@ -23,6 +23,8 @@ public class EarlyMixinLoader implements IEarlyMixinLoader, IFMLLoadingPlugin {
     @Override
     public List<String> getMixins(Set<String> loadedCoreMods) {
         List<String> mixins = new ArrayList<>();
+        mixins.add("minecraft.AccessorDataWatcher");
+        mixins.add("minecraft.AccessorEntityLiving");
         if (FMLLaunchHandler.side()
             .isClient()) {
             mixins.add("minecraft.client.AccessorMinecraft");

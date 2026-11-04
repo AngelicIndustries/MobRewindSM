@@ -1,0 +1,26 @@
+# 1.20 types that map straight onto another type and need no bridge members of their own.
+# <1.20 type> <target type> [1.20 parent whose bridge handles inherited members]
+
+# Worlds
+net/minecraft/world/level/LevelAccessor net/minecraft/world/World net/minecraft/world/level/Level
+net/minecraft/world/level/LevelReader net/minecraft/world/World net/minecraft/world/level/Level
+net/minecraft/world/level/ServerLevelAccessor net/minecraft/world/World net/minecraft/world/level/Level
+net/minecraft/world/level/BlockGetter net/minecraft/world/World net/minecraft/world/level/Level
+net/minecraft/server/level/ServerLevel net/minecraft/world/WorldServer net/minecraft/world/level/Level
+
+# Entities
+net/minecraft/world/entity/player/Player net/minecraft/entity/player/EntityPlayer net/minecraft/world/entity/LivingEntity
+net/minecraft/world/entity/SpawnGroupData net/minecraft/entity/IEntityLivingData
+
+# Rendering
+net/minecraft/client/renderer/entity/EntityRenderer net/minecraft/client/renderer/entity/Render
+
+# GeckoLib 4 types Salamander has with the same members
+software/bernie/geckolib/core/animatable/GeoAnimatable com/geckolib/animatable/GeoAnimatable
+software/bernie/geckolib/core/animatable/instance/AnimatableInstanceCache com/geckolib/animatable/instance/AnimatableInstanceCache
+software/bernie/geckolib/util/GeckoLibUtil com/geckolib/util/GeckoLibUtil
+software/bernie/geckolib/core/animation/AnimatableManager$ControllerRegistrar com/geckolib/animatable/manager/AnimatableManager$ControllerRegistrar
+software/bernie/geckolib/core/animation/AnimationController$AnimationStateHandler com/geckolib/animation/AnimationController$AnimationStateHandler
+software/bernie/geckolib/core/animation/RawAnimation com/geckolib/animation/RawAnimation
+software/bernie/geckolib/core/object/PlayState com/geckolib/animation/object/PlayState
+software/bernie/geckolib/cache/object/BakedGeoModel com/geckolib/cache/model/BakedGeoModel

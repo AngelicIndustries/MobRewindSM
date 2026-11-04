@@ -36,17 +36,21 @@ import xyz.wagyourtail.jvmdg.logging.Logger;
  */
 public final class Converter {
 
+    /** Where the cache jar lists what the bridge doesn't cover yet. */
+    public static final String COVERAGE = "META-INF/mobbackportone/coverage.txt";
+
     private Converter() {}
 
     /**
-     * @param source  the downloaded jar
-     * @param target  where to write the cache jar
-     * @param apiJars JvmDowngrader's API stubs, the same ones the game has on its classpath
-     * @param log     receives progress messages
+     * @param source      the downloaded jar
+     * @param target      where to write the cache jar
+     * @param apiJars     JvmDowngrader's API stubs, the same ones the game has on its classpath
+     * @param bridgeIndex the lines of the mod's bridge index
+     * @param log         receives progress messages
      * @return a one-line summary
      */
-    public static String convert(File source, File target, List<File> apiJars, Consumer<String> log)
-        throws IOException {
+    public static String convert(File source, File target, List<File> apiJars, List<String> bridgeIndex,
+        Consumer<String> log) throws IOException {
         long start = System.currentTimeMillis();
         Map<String, byte[]> entries = readJar(source);
         Map<String, byte[]> classes = new HashMap<>();
@@ -58,8 +62,19 @@ public final class Converter {
             }
         }
 
+        Map<String, byte[]> renamed = new TreeMap<>();
+        downgradeAndRename(classes, apiJars, renamed);
+        Bridging.Result bridged = Bridging.bridge(renamed, BridgeIndex.parse(bridgeIndex));
+
         Map<String, byte[]> out = new TreeMap<>();
-        downgradeAndRename(classes, apiJars, out);
+        for (Map.Entry<String, byte[]> entry : bridged.classes.entrySet()) {
+            out.put(entry.getKey() + ".class", entry.getValue());
+        }
+        out.put(COVERAGE, bridged.coverage.getBytes(StandardCharsets.UTF_8));
+        log.accept(
+            bridged.coverage.substring(0, bridged.coverage.indexOf("\n\n"))
+                .replace('\n', ' ')
+                .replace("# ", ""));
         int assets = Assets.convert(entries, out);
         out.put("pack.mcmeta", packMcmeta());
         checkClassVersions(out);
@@ -86,7 +101,7 @@ public final class Converter {
                     .downgrade(new AtomicReference<>(entry.getKey()), entry.getValue(), false, classes::get);
                 if (downgraded == null) downgraded = Collections.singletonMap(entry.getKey(), entry.getValue());
                 for (Map.Entry<String, byte[]> result : downgraded.entrySet()) {
-                    out.put(remapper.map(result.getKey()) + ".class", rename(result.getValue(), remapper));
+                    out.put(remapper.map(result.getKey()), rename(result.getValue(), remapper));
                 }
             }
         } catch (IllegalClassFormatException e) {

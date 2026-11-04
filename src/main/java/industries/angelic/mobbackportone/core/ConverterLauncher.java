@@ -32,17 +32,19 @@ import net.minecraft.launchwrapper.Launch;
 final class ConverterLauncher {
 
     private static final String ROOT = "/META-INF/mobbackportone/converter/";
+    private static final String BRIDGE_INDEX = "/META-INF/mobbackportone/bridge-index.txt";
     private static final String CONVERTER_CLASS = "industries.angelic.mobbackportone.converter.Converter";
     /** A JvmDowngrader stub every API jar has, used to find the jar GTNHLib loaded. */
     private static final String API_STUB = "xyz/wagyourtail/jvmdg/j9/stub/java_base/J_U_List.class";
 
     private ConverterLauncher() {}
 
-    /** Changes whenever the converter or its libraries change, so the cache jar gets rebuilt. */
+    /** Changes whenever the converter, its libraries or the bridge change, so the cache jar gets rebuilt. */
     static String fingerprint() throws IOException {
         List<InputStream> parts = new ArrayList<>();
         try {
             for (String name : index()) parts.add(resource(name));
+            parts.add(absoluteResource(BRIDGE_INDEX));
             return SourceBootstrap.sha256(new SequenceInputStream(Collections.enumeration(parts)))
                 .substring(0, 12);
         } finally {
@@ -67,9 +69,9 @@ final class ConverterLauncher {
             }
             try (URLClassLoader loader = new URLClassLoader(urls.toArray(new URL[0]), jdkOnlyParent())) {
                 Method convert = Class.forName(CONVERTER_CLASS, true, loader)
-                    .getMethod("convert", File.class, File.class, List.class, Consumer.class);
+                    .getMethod("convert", File.class, File.class, List.class, List.class, Consumer.class);
                 Consumer<String> log = SourceBootstrap.LOG::info;
-                SourceBootstrap.LOG.info(convert.invoke(null, source, target, apiJars, log));
+                SourceBootstrap.LOG.info(convert.invoke(null, source, target, apiJars, bridgeIndex(), log));
             } catch (InvocationTargetException e) {
                 throw e.getCause() instanceof Exception ? (Exception) e.getCause() : e;
             }
@@ -113,9 +115,23 @@ final class ConverterLauncher {
         return names;
     }
 
+    private static List<String> bridgeIndex() throws IOException {
+        List<String> lines = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(
+            new InputStreamReader(absoluteResource(BRIDGE_INDEX), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = reader.readLine()) != null) lines.add(line);
+        }
+        return lines;
+    }
+
     private static InputStream resource(String name) throws IOException {
-        InputStream in = ConverterLauncher.class.getResourceAsStream(ROOT + name);
-        if (in == null) throw new FileNotFoundException("Missing converter file " + ROOT + name);
+        return absoluteResource(ROOT + name);
+    }
+
+    private static InputStream absoluteResource(String path) throws IOException {
+        InputStream in = ConverterLauncher.class.getResourceAsStream(path);
+        if (in == null) throw new FileNotFoundException("Missing converter file " + path);
         return in;
     }
 
