@@ -7,6 +7,9 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import industries.angelic.mobbackportone.core.SourceBootstrap;
+import industries.angelic.mobbackportone.source.SkarrierMobsSource;
+import industries.angelic.mobbackportone.source.SourceArtifact;
 
 public class CommonProxy {
 
@@ -17,6 +20,30 @@ public class CommonProxy {
             throw new IllegalStateException(
                 "Unable to register " + MobBackportOne.MODNAME + " configuration",
                 exception);
+        }
+        reportSource();
+    }
+
+    private static void reportSource() {
+        switch (SourceBootstrap.getStatus()) {
+            case READY:
+                try {
+                    Class.forName(SkarrierMobsSource.MARKER_CLASS, false, CommonProxy.class.getClassLoader());
+                    MobBackportOne.LOG.info("Converted Skarrier Mobs {} is loaded", SourceArtifact.VERSION);
+                } catch (ClassNotFoundException e) {
+                    MobBackportOne.LOG.error("The converted Skarrier Mobs jar is missing its classes", e);
+                }
+                break;
+            case NOT_DOWNLOADED:
+            case WRONG_HASH:
+                MobBackportOne.LOG.warn(
+                    "Skarrier Mobs {} is downloading from CurseForge. Restart the game once it's done to get its content",
+                    SourceArtifact.VERSION);
+                break;
+            case FAILED:
+                MobBackportOne.LOG
+                    .error("Skarrier Mobs couldn't be prepared, so its content is off. See the error above");
+                break;
         }
     }
 

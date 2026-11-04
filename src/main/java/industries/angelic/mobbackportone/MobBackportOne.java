@@ -10,6 +10,7 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import industries.angelic.mobbackportone.source.SkarrierMobsSource;
 import makamys.mclib.core.MCLib;
 
 @Mod(
@@ -42,6 +43,7 @@ public class MobBackportOne {
 
     @Mod.EventHandler
     public void construct(FMLConstructionEvent event) {
+        SkarrierMobsSource.registerDownload();
         MCLib.init();
     }
 

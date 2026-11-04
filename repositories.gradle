@@ -17,6 +17,14 @@ repositories {
         }
     }
     maven {
+        // JvmDowngrader for the converter
+        name = "WagYourTail Releases"
+        url "https://maven.wagyourtail.xyz/releases"
+        content {
+            includeGroup "xyz.wagyourtail.jvmdowngrader"
+        }
+    }
+    maven {
         // MCLib
         name = "JitPack"
         url "https://jitpack.io"

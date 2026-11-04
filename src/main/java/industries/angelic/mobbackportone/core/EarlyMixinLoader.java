@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
 
+import cpw.mods.fml.relauncher.FMLLaunchHandler;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 import industries.angelic.mobbackportone.MobBackportOne;
 
@@ -21,7 +22,12 @@ public class EarlyMixinLoader implements IEarlyMixinLoader, IFMLLoadingPlugin {
 
     @Override
     public List<String> getMixins(Set<String> loadedCoreMods) {
-        return new ArrayList<>();
+        List<String> mixins = new ArrayList<>();
+        if (FMLLaunchHandler.side()
+            .isClient()) {
+            mixins.add("minecraft.client.AccessorMinecraft");
+        }
+        return mixins;
     }
 
     @Override
@@ -36,7 +42,7 @@ public class EarlyMixinLoader implements IEarlyMixinLoader, IFMLLoadingPlugin {
 
     @Override
     public String getSetupClass() {
-        return null;
+        return SourceBootstrap.class.getName();
     }
 
     @Override
