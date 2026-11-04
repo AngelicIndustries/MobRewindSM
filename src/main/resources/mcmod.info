@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "A 1.7.10 backport of Skarrier Mobs. The original mod is downloaded from CurseForge on first launch and converted on your machine.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "https://github.com/AngelicIndustries/MB1",
+		"updateUrl": "",
+		"authorList": ["Angelic Industries"],
+		"credits": "Skarrier for the original Skarrier Mobs, makamys for MCLib, and the GTNewHorizons tooling",
+		"logoFile": "assets/${modId}/logo.png",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["gtnhlib", "salamander", "endlessids"],
+		"dependencies": ["gtnhlib", "salamander", "endlessids"],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
+}
