@@ -48,7 +48,7 @@ ext.localProperties = localProperties
 
 // Use an unpublished Salamander build with -PsalamanderJar=<path>, or salamanderJar=<path> in the gitignored
 // local.properties. The path is either a dev jar or a Salamander checkout, which uses its newest build/libs/*-dev.jar.
-def salamanderDependency = "industries.angelic.salamander:Salamander:cdb1785-snapshot:dev"
+def salamanderDependency = "industries.angelic.salamander:Salamander:cee7b10-snapshot:dev"
 def salamanderPath = project.findProperty("salamanderJar") ?: localProperties.getProperty("salamanderJar")
 if (salamanderPath) {
     def salamanderJar = file(salamanderPath)
