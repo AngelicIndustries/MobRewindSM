@@ -4,32 +4,12 @@ repositories {
     maven {
         name = "Angelic Maven"
         url "https://maven.angelic.industries/releases"
-        content {
-            includeGroupByRegex "industries\\.angelic(\\..+)?"
-        }
     }
     maven {
-        // EndlessIDs, FalsePatternLib, ChunkAPI and Forgelin
+        url = uri("https://maven.angelic.industries/github/")
+    }
+    maven {
         name = "FalsePattern Releases"
         url "https://mvn.falsepattern.com/releases"
-        content {
-            includeGroup "com.falsepattern"
-        }
-    }
-    maven {
-        // JvmDowngrader for the converter
-        name = "WagYourTail Releases"
-        url "https://maven.wagyourtail.xyz/releases"
-        content {
-            includeGroup "xyz.wagyourtail.jvmdowngrader"
-        }
-    }
-    maven {
-        // MCLib
-        name = "JitPack"
-        url "https://jitpack.io"
-        content {
-            includeGroup "com.github.makamys"
-        }
     }
 }

@@ -39,13 +39,7 @@ addon.late.local.gradle.kts
 layout.json
 .env
 
-# Skarrier Mobs is All Rights Reserved: never commit the source jar, the converted cache or decompiled code
+# Locally supplied dependencies
 skarrier_mobs-*.jar
-**/mobbackportone/cache/
-**/mobbackportone/source/
-# ...but not the Java package of the same name
-!/src/main/java/industries/angelic/mobbackportone/source/
 /decompiled/
-
-# Local build settings, such as salamanderJar
 local.properties

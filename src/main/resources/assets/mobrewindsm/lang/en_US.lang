@@ -1,0 +1,14 @@
+mobrewindsm.config.general=General
+mobrewindsm.config.general.debugMode=Debug mode
+itemGroup.mobrewindsm=Mob Rewind: SM
+mobrewindsm.config.general.slithers=Slither family
+mobrewindsm.config.general.leechingTouchPotionId=Leeching Touch potion ID
+entity.mobrewindsm.slither.name=Slither
+entity.mobrewindsm.slither_matriarch.name=Slither Matriarch
+item.spawn_egg_slither.name=Spawn Slither
+item.spawn_egg_slither_matriarch.name=Spawn Slither Matriarch
+item.mobrewindsm.raw_slither.name=Raw Slither
+item.mobrewindsm.cooked_slither.name=Cooked Slither
+item.mobrewindsm.leeching_sack.name=Leeching Gland
+item.mobrewindsm.leeching_sack.desc=Grants Leeching Touch, Slowness II and Weakness for 3 minutes.
+potion.mobrewindsm.leeching_touch=Leeching Touch
