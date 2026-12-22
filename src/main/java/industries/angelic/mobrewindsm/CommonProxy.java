@@ -18,6 +18,10 @@ import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherBrain;
 import industries.angelic.mobrewindsm.common.SlitherItems;
 import industries.angelic.mobrewindsm.common.SlitherMatriarch;
+import industries.angelic.mobrewindsm.common.snap.Snap;
+import industries.angelic.mobrewindsm.common.snap.SnapBrain;
+import industries.angelic.mobrewindsm.common.snap.SnapEgg;
+import industries.angelic.mobrewindsm.common.snap.SnapTrap;
 
 public class CommonProxy {
 
@@ -39,6 +43,22 @@ public class CommonProxy {
             .registerModEntity(SlitherMatriarch.class, "slither_matriarch", 1, MobRewindSM.instance, 64, 3, true);
         Replacements.own("mobrewindsm.slither", Slither.class, SlitherBrain.create(false));
         Replacements.own("mobrewindsm.slither_matriarch", SlitherMatriarch.class, SlitherBrain.create(true));
+        SnapEgg.register();
+        EntityRegistry.registerModEntity(Snap.class, "snap", 2, MobRewindSM.instance, 64, 3, true);
+        EntityRegistry.registerModEntity(SnapTrap.class, "snap_trap", 3, MobRewindSM.instance, 64, 3, true);
+        Replacements.own("mobrewindsm.snap", Snap.class, SnapBrain.wild());
+        Replacements.own("mobrewindsm.snap_trap", SnapTrap.class, SnapBrain.trap());
+        if (Config.snaps) {
+            EntityRegistry.addSpawn(
+                Snap.class,
+                20,
+                3,
+                5,
+                EnumCreatureType.monster,
+                BiomeGenBase.desert,
+                BiomeGenBase.desertHills);
+        }
+
         if (!Config.slithers) return;
         MinecraftForge.EVENT_BUS.register(this);
         // Both modern swamp variants mapped to these two biomes in the original project.

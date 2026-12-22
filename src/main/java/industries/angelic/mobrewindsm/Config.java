@@ -30,6 +30,11 @@ public final class Config {
     @RequiresMcRestart
     public static boolean slithers = true;
 
+    @Comment("Enable wild Snaps, friendly Snap Traps and their eggs.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean snaps = true;
+
     @Comment("Potion ID for Leeching Touch. Use the same ID on the client and server.")
     @DefaultInt(117)
     @RangeInt(min = 1, max = 127)

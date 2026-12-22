@@ -16,7 +16,8 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 ## Features
 
 * [Slithers and Slither Matriarchs](wiki/Slithers.md) in swamps.
-* Spawn eggs for both mobs.
+* [Snaps](wiki/Snaps.md) in deserts and Snap Eggs that place traps.
+* Spawn eggs for Slithers, Slither Matriarchs and Snaps.
 * Raw Slither, Cooked Slither and the Leeching Gland.
 
 ## Dependencies
