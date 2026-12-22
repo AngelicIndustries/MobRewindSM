@@ -116,5 +116,25 @@ public final class Config {
     @RequiresMcRestart
     public static String[] tunnelGoreOres = {};
 
+    @Comment("Enable Invulnerite ores, materials, upgrades and equipment. Disable to replace its ores with Wrong Deepslate.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean invulnerite = true;
+
+    @Comment("Enable Invulnerite armor when Invulnerite is enabled.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean invulneriteArmor = true;
+
+    @Comment("Enable Carniflores and their summoned heads.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean carniflores = true;
+
+    @Comment("Enable Zombiflores and their summoned heads.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean zombiflores = true;
+
     private Config() {}
 }

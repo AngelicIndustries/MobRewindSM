@@ -166,8 +166,8 @@ final class GoreTerrain {
         for (int x = cx - 11; x <= cx + 11; x++) for (int z = cz - 11; z <= cz + 11; z++) {
             if (!world.blockExists(x, cy, z)) continue;
             for (int y = cy - 9; y < cy + 9; y++) {
-                if (world.getBlock(x, y, z) instanceof WrongDeepslate slate && slate.tangled)
-                    GoreRewards.release(world, x, y, z, slate.kind);
+                if (world.getBlock(x, y, z) instanceof WrongDeepslate slate && slate.tangled) GoreRewards
+                    .release(world, x, y, z, slate.kind == 0 && world.getBlockMetadata(x, y, z) == 4 ? 4 : slate.kind);
             }
         }
     }

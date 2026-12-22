@@ -19,7 +19,7 @@ import com.geckolib.model.GeoModel;
 
 import industries.angelic.mobrewindsm.MobRewindSM;
 
-public final class RuntimeModel<T extends com.geckolib.animatable.GeoAnimatable> extends GeoModel<T>
+public class RuntimeModel<T extends com.geckolib.animatable.GeoAnimatable> extends GeoModel<T>
     implements IResourceManagerReloadListener {
 
     private final ResourceLocation GEO, ANIM;

@@ -163,7 +163,12 @@ public final class GoreLairs implements IWorldGenerator {
             Block old = world.getBlock(bx, by, bz);
             if (old == Blocks.bedrock || old.getBlockHardness(world, bx, by, bz) < 0
                 || world.getTileEntity(bx, by, bz) != null) continue;
-            world.setBlock(bx, by, bz, cell.block, 0, 2);
+            // Preserve the fourth reward slot for packs replacing Invulnerite with a different ore.
+            if (!Config.invulnerite && cell.block == WrongDeepslate.BOUND[4]) {
+                world.setBlock(bx, by, bz, WrongDeepslate.BOUND[0], 4, 2);
+            } else if (!Config.invulnerite && cell.block == WrongDeepslate.FREE[4]) {
+                world.setBlock(bx, by, bz, WrongDeepslate.FREE[0], 0, 2);
+            } else world.setBlock(bx, by, bz, cell.block, 0, 2);
         }
         for (Marker marker : markers) marker.decorate(world, chunkX, chunkZ, x, y, z, dx, dz, seed);
         if ((x >> 4) != chunkX || (z >> 4) != chunkZ) return;

@@ -17,11 +17,11 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.oredict.OreDictionary;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import industries.angelic.mobrewindsm.Config;
 
 public final class WrongDeepslate extends Block {
 
@@ -38,9 +38,6 @@ public final class WrongDeepslate extends Block {
         return block == Obstacles.SLIME || block == Obstacles.HONEY;
     }
 
-    private static final Item NUGGET = new Item().setUnlocalizedName("mobrewindsm.invulnerite_nugget")
-        .setTextureName("mobrewindsm:invulnerite_nugget")
-        .setCreativeTab(CreativeTabs.tabMaterials);
     private static Block COBBLE;
     final int kind;
     final boolean tangled;
@@ -49,8 +46,6 @@ public final class WrongDeepslate extends Block {
 
     public static void register() {
         COBBLE = new WrongDeepslate(5, false);
-        GameRegistry.registerItem(NUGGET, "invulnerite_nugget");
-        OreDictionary.registerOre("nuggetInvulnerite", NUGGET);
         for (int i = 0; i < 5; i++) {
             FREE[i] = new WrongDeepslate(i, false);
             BOUND[i] = new WrongDeepslate(i, true);
@@ -73,7 +68,7 @@ public final class WrongDeepslate extends Block {
             : (tangled ? "tangled_" : "") + "wrong_deepslate" + (kind == 0 ? "" : "_" + ORES[kind] + "_ore");
         setBlockName("mobrewindsm." + name);
         setBlockTextureName("mobrewindsm:" + texture);
-        setCreativeTab(CreativeTabs.tabBlock);
+        if (kind != 4 || Config.invulnerite) setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(this, name);
     }
 
@@ -102,7 +97,7 @@ public final class WrongDeepslate extends Block {
 
     @Override
     public void onBlockClicked(World world, int x, int y, int z, EntityPlayer player) {
-        if (tangled || kind != 4 || world.isRemote) return;
+        if (!Config.invulnerite || tangled || kind != 4 || world.isRemote) return;
         ItemStack stack = player.getHeldItem();
         if (stack == null || stack.getItem() == Items.golden_pickaxe
             || stack.getItem()
@@ -121,7 +116,7 @@ public final class WrongDeepslate extends Block {
         ArrayList<ItemStack> drops = new ArrayList<>();
         if (tangled) return drops;
         ItemStack stack;
-        switch (kind) {
+        switch (kind == 4 && !Config.invulnerite ? 0 : kind) {
             case 1 -> stack = new ItemStack(Items.diamond, 2 + world.rand.nextInt(2));
             case 2 -> stack = new ItemStack(Items.emerald, 3 + world.rand.nextInt(2));
             case 3 -> {
@@ -130,7 +125,7 @@ public final class WrongDeepslate extends Block {
                 stack.stackSize = 2 + world.rand.nextInt(2);
             }
             case 4 -> stack = new ItemStack(
-                NUGGET,
+                Invulnerite.NUGGET,
                 (7 + world.rand.nextInt(5)) * Math.max(1, world.rand.nextInt(fortune + 2)));
             default -> stack = new ItemStack(COBBLE);
         }

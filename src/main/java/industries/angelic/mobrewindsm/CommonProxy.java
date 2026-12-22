@@ -24,8 +24,10 @@ import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherBrain;
 import industries.angelic.mobrewindsm.common.SlitherItems;
 import industries.angelic.mobrewindsm.common.SlitherMatriarch;
+import industries.angelic.mobrewindsm.common.flore.Flores;
 import industries.angelic.mobrewindsm.common.gore.GoreLairs;
 import industries.angelic.mobrewindsm.common.gore.GoreMining;
+import industries.angelic.mobrewindsm.common.gore.Invulnerite;
 import industries.angelic.mobrewindsm.common.gore.TunnelGore;
 import industries.angelic.mobrewindsm.common.gore.WrongDeepslate;
 import industries.angelic.mobrewindsm.common.snap.Snap;
@@ -107,6 +109,8 @@ public class CommonProxy implements IGuiHandler {
         }
 
         WrongDeepslate.register();
+        Flores.register();
+        Invulnerite.register();
         if (Config.tunnelGores) GoreLairs.register();
         EntityRegistry.registerModEntity(TunnelGore.class, "tunnel_gore", 5, MobRewindSM.instance, 256, 3, true);
         Replacements.own("mobrewindsm.tunnel_gore", TunnelGore.class, TunnelGore.BRAIN);

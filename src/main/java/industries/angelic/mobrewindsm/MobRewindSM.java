@@ -12,6 +12,8 @@ import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.versioning.VersionParser;
 import industries.angelic.mobrewindsm.client.ModernSounds;
+import industries.angelic.mobrewindsm.common.flore.Flores;
+import industries.angelic.mobrewindsm.common.gore.InvulneriteUpgrade;
 
 @Mod(
     modid = MobRewindSM.MODID,
@@ -60,6 +62,12 @@ public class MobRewindSM {
         DEBUG_MODE = System.getenv("MCMODDING_DEBUG_MODE") != null;
         proxy.preInit(event);
         LOG.info("Loading {} {} (debug mode: {})", MODNAME, Tags.VERSION, isDebugMode());
+    }
+
+    @Mod.EventHandler
+    public void postInit(cpw.mods.fml.common.event.FMLPostInitializationEvent event) {
+        InvulneriteUpgrade.registerRecipes();
+        Flores.spawns();
     }
 
     public static boolean isDebugMode() {

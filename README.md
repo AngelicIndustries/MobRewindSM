@@ -19,6 +19,8 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 * [Snaps](wiki/Snaps.md) in deserts and Snap Eggs that place traps.
 * [Trawlers](wiki/Trawlers.md) in mesas after a Wither kill.
 * [Tunnel Gores](wiki/TunnelGore.md) and underground Wrong Deepslate chambers.
+* [Invulnerite](wiki/Invulnerite.md) tools and armor.
+* [Carniflores and Zombiflores](wiki/Flores.md) in jungles.
 * Trawler Shells, the Workshop and the Crushing Pauldron.
 * Spawn eggs for all wild mobs.
 * Raw Slither, Cooked Slither and the Leeching Gland.

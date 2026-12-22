@@ -3,6 +3,19 @@ package industries.angelic.mobrewindsm.common;
 /** The same event names go into server sound packets and client Asset Director requests. */
 public enum ModernSound {
 
+    DRIPLEAF_BREAK("block.big_dripleaf.break", "dig.grass"),
+    DRIPLEAF_HIT("block.big_dripleaf.hit", "step.grass"),
+    DRIPLEAF_FALL("block.big_dripleaf.fall", "step.grass"),
+    SMALL_BREAK("block.small_dripleaf.break", "dig.grass"),
+    SMALL_HIT("block.small_dripleaf.hit", "step.grass"),
+    SMALL_FALL("block.small_dripleaf.fall", "step.grass"),
+    AZALEA_BREAK("block.azalea_leaves.break", "dig.grass"),
+    SPIT("block.candle.extinguish", "random.fizz"),
+    FANGS("entity.evoker_fangs.attack", "mob.zombie.woodbreak"),
+    DROWNED_AMBIENT("entity.drowned.ambient", "mob.zombie.say"),
+    DROWNED_HURT("entity.drowned.hurt", "mob.zombie.hurt"),
+    DROWNED_DEATH("entity.drowned.death", "mob.zombie.death"),
+    DROWNED_STEP("entity.drowned.step", "mob.zombie.step"),
     WITHER("entity.wither.ambient", "mob.wither.idle"),
     TWINKLE("entity.firework_rocket.twinkle_far", "fireworks.twinkle_far"),
     RAVAGER_AMBIENT("entity.ravager.ambient", "mob.enderdragon.growl"),
