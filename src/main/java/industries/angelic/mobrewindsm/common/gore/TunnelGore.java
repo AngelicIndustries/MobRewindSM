@@ -204,7 +204,8 @@ public final class TunnelGore extends EntityCreature {
     @Optional.Method(modid = "angelica")
     @SideOnly(Side.CLIENT)
     public int angelica$getLuminanceRGB() {
-        return eyeRGB != 0 && EntityLightConfig.isEntityTypeEnabled(TunnelGore.class) ? eyeRGB : 0;
+        return Config.dynamicLights && eyeRGB != 0 && EntityLightConfig.isEntityTypeEnabled(TunnelGore.class) ? eyeRGB
+            : 0;
     }
 
     @Optional.Method(modid = "angelica")

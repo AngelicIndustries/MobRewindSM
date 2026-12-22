@@ -42,19 +42,31 @@ public abstract class AlphaMob extends EntityMob {
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
         stats(1, 1);
-        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(32);
+        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(range());
+    }
+
+    protected boolean canBecomeAlpha() {
+        return true;
+    }
+
+    protected double range() {
+        return 32;
+    }
+
+    protected boolean validSpawn(int x, int y, int z) {
+        return worldObj.getSavedLightValue(EnumSkyBlock.Block, x, y, z) == 0;
     }
 
     private void makeAlpha() {
         dataWatcher.updateObject(ALPHA, (byte) 1);
         stats(1.5, 1.15);
-        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(64);
+        getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(range() * 2);
     }
 
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
         data = super.onSpawnWithEgg(data);
-        if (!worldObj.isRemote && TrawlerWorld.unlocked(worldObj) && rand.nextFloat() < .15F) {
+        if (!worldObj.isRemote && canBecomeAlpha() && TrawlerWorld.unlocked(worldObj) && rand.nextFloat() < .15F) {
             makeAlpha();
             setHealth(getMaxHealth());
         }
@@ -77,8 +89,8 @@ public abstract class AlphaMob extends EntityMob {
             z = MathHelper.floor_double(posZ);
         return enabled() && worldObj.provider.dimensionId == 0
             && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
-            && habitat(worldObj.getBiomeGenForCoords(x, z))
-            && worldObj.getSavedLightValue(EnumSkyBlock.Block, x, y, z) == 0
+            && habitat(Habitats.at(worldObj, x, y, z))
+            && validSpawn(x, y, z)
             && World.doesBlockHaveSolidTopSurface(worldObj, x, y - 1, z)
             && worldObj.checkNoEntityCollision(boundingBox)
             && worldObj.getCollidingBoundingBoxes(this, boundingBox)
@@ -114,7 +126,7 @@ public abstract class AlphaMob extends EntityMob {
 
     @Override
     public void readEntityFromNBT(NBTTagCompound tag) {
-        if (tag.getBoolean("DataIsAlpha")) makeAlpha();
+        if (canBecomeAlpha() && tag.getBoolean("DataIsAlpha")) makeAlpha();
         super.readEntityFromNBT(tag);
     }
 }

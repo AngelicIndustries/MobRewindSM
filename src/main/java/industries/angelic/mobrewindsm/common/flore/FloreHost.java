@@ -19,6 +19,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public abstract class FloreHost extends EntityMob {
@@ -50,7 +51,7 @@ public abstract class FloreHost extends EntityMob {
             || worldObj.difficultySetting == EnumDifficulty.PEACEFUL) return false;
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
-        BiomeGenBase biome = worldObj.getBiomeGenForCoords(x, z);
+        BiomeGenBase biome = Habitats.at(worldObj, x, y, z);
         if (!habitat(biome, walking) || !World.doesBlockHaveSolidTopSurface(worldObj, x, y - 1, z)
             || !worldObj.checkNoEntityCollision(boundingBox)
             || !worldObj.getCollidingBoundingBoxes(this, boundingBox)

@@ -11,6 +11,8 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import industries.angelic.mobrewindsm.Config;
+
 public final class SlitherMatriarch extends Slither {
 
     private int cooldown, action;
@@ -92,6 +94,6 @@ public final class SlitherMatriarch extends Slither {
 
     @Override
     protected void dropFewItems(boolean player, int looting) {
-        dropItem(SlitherItems.GLAND, 1 + rand.nextInt(2));
+        if (Config.leechingGland) dropItem(SlitherItems.GLAND, 1 + rand.nextInt(2));
     }
 }

@@ -1,6 +1,6 @@
 # Trawlers
 
-Kill a Wither to unlock Trawlers in that dimension. The mod starts tracking kills when installed. Trawlers spawn alone in Mesa and Mesa (Bryce) above Y 60, with no other Trawler within 60 blocks on each axis. The spawn egg and `/summon mobrewindsm.trawler` bypass the unlock.
+Kill a Wither to unlock Trawlers in that dimension. The mod starts tracking kills when installed. Trawlers spawn alone in Mesa, Mesa (Bryce), Badlands Balconies, Mesa Monuments and Carving Creaks above Y 60, with no other Trawler within 60 blocks on each axis. The spawn egg and `/summon mobrewindsm.trawler` bypass the unlock.
 
 ## Fighting a Trawler
 
@@ -8,7 +8,7 @@ A Trawler has 160 health and 4 armor. Its closed shell halves incoming damage. I
 
 A charge lasts up to six seconds and deals 38 base damage to its target. Blocking reduces that to 20 before normal blocking and armor calculations. A hit interrupts blocking and puts that item type on a 15-second blocking cooldown. Other creatures in the way take 6 damage. With AnExtraTouch installed, the growl shakes the camera within 20 blocks, the roar within 32 and the charge within 15. Custom sound rules take precedence.
 
-For **Grab That!**, put lit TNT in its path. Time the four-second fuse so the TNT is still live when the Trawler charges. Once swallowed, the TNT kills it after three seconds and leaves the terrain intact. The Trawler drops one or two shells.
+For **Grab That!**, put lit TNT in its path. Time the four-second fuse so the TNT is still live when the Trawler charges. Once swallowed, the TNT kills it after three seconds and leaves the terrain intact. The Trawler drops one or two shells. Players within 50 blocks on each axis earn **Grab That!** and 20 XP on their first such kill.
 
 ## Workshop
 

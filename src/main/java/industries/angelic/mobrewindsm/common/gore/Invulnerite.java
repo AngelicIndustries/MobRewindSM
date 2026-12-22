@@ -2,7 +2,6 @@ package industries.angelic.mobrewindsm.common.gore;
 
 import java.util.UUID;
 
-import net.minecraft.block.Block;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
@@ -11,12 +10,10 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemAxe;
-import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemPickaxe;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
@@ -34,8 +31,10 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.DeferredContent;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.client.InvulneriteModel;
+import industries.angelic.mobrewindsm.common.ModernHoe;
 
 public final class Invulnerite {
 
@@ -55,7 +54,7 @@ public final class Invulnerite {
         if (Config.invulnerite) {
             OreDictionary.registerOre("nuggetInvulnerite", NUGGET);
             OreDictionary.registerOre("chunkInvulnerite", CHUNK);
-            GameRegistry.addSmelting(WrongDeepslate.FREE[4], new ItemStack(NUGGET), 1F);
+            if (Config.wrongDeepslate) GameRegistry.addSmelting(WrongDeepslate.FREE[4], new ItemStack(NUGGET), 1F);
             GameRegistry.addRecipe(new ItemStack(CHUNK), "nnn", "nnn", "nnn", 'n', NUGGET);
             GameRegistry.addShapelessRecipe(new ItemStack(NUGGET, 9), CHUNK);
         }
@@ -63,11 +62,12 @@ public final class Invulnerite {
         register(new Armor(1), "armor_chestplate");
         register(new Armor(2), "armor_leggings");
         register(new Armor(3), "armor_boots");
-        register(new Sword(), "sword");
-        register(new Pick(), "pickaxe");
-        register(new Axe(), "axe");
-        register(new Shovel(), "shovel");
-        register(new Hoe(), "hoe");
+        register(new Sword(false), "sword");
+        register(new Pick(false), "pickaxe");
+        register(new Axe(false), "axe");
+        register(new Shovel(false), "shovel");
+        register(new Hoe(false), "hoe");
+        if (DeferredContent.DECAYERITE) Decayerite.register();
     }
 
     private static void register(Item item, String suffix) {
@@ -132,7 +132,7 @@ public final class Invulnerite {
         }
     }
 
-    private static final class Material extends Item {
+    static final class Material extends Item {
 
         private final boolean fireproof;
 
@@ -164,7 +164,7 @@ public final class Invulnerite {
             isImmuneToFire = true;
         }
 
-        FireproofDrop(World world, Entity original) {
+        public FireproofDrop(World world, Entity original) {
             this(world);
             NBTTagCompound data = new NBTTagCompound();
             original.writeToNBT(data);
@@ -179,14 +179,15 @@ public final class Invulnerite {
     }
 
     // Legacy tools add fixed weapon bonuses, so the material supplies the remaining attack damage.
-    private static Item.ToolMaterial tier(String name, int bonus) {
+    private static Item.ToolMaterial tier(String name, int bonus, boolean decay) {
+        if (decay) return EnumHelper.addToolMaterial("MOBREWINDSM_DECAYERITE_" + name, 4, 2691, 13, bonus, 20);
         return EnumHelper.addToolMaterial("MOBREWINDSM_INVULNERITE_" + name, 4, 2691, 11, bonus, 15);
     }
 
-    private static final class Sword extends ItemSword {
+    static final class Sword extends ItemSword {
 
-        Sword() {
-            super(tier("SWORD", 4));
+        Sword(boolean decay) {
+            super(tier("SWORD", decay ? 5 : 4, decay));
         }
 
         @Override
@@ -210,10 +211,10 @@ public final class Invulnerite {
         }
     }
 
-    private static final class Pick extends ItemPickaxe {
+    static final class Pick extends ItemPickaxe {
 
-        Pick() {
-            super(tier("PICK", 2));
+        Pick(boolean decay) {
+            super(tier("PICK", decay ? 3 : 2, decay));
         }
 
         @Override
@@ -237,10 +238,10 @@ public final class Invulnerite {
         }
     }
 
-    private static final class Axe extends ItemAxe {
+    static final class Axe extends ItemAxe {
 
-        Axe() {
-            super(tier("AXE", 6));
+        Axe(boolean decay) {
+            super(tier("AXE", decay ? 7 : 6, decay));
         }
 
         @Override
@@ -264,10 +265,10 @@ public final class Invulnerite {
         }
     }
 
-    private static final class Shovel extends ItemSpade {
+    static final class Shovel extends ItemSpade {
 
-        Shovel() {
-            super(tier("SHOVEL", 2));
+        Shovel(boolean decay) {
+            super(tier("SHOVEL", decay ? 3 : 2, decay));
         }
 
         @Override
@@ -291,33 +292,10 @@ public final class Invulnerite {
         }
     }
 
-    private static final class Hoe extends ItemHoe {
+    static final class Hoe extends ModernHoe {
 
-        Hoe() {
-            super(tier("HOE", 2));
-            setHarvestLevel("hoe", 4);
-        }
-
-        @Override
-        public float getDigSpeed(ItemStack stack, Block block, int meta) {
-            if (block.getMaterial() == net.minecraft.block.material.Material.leaves || block == Blocks.hay_block
-                || block == Blocks.sponge
-                || block.isToolEffective("hoe", meta)) return 11;
-            return super.getDigSpeed(stack, block, meta);
-        }
-
-        @Override
-        public int getItemEnchantability() {
-            return 15;
-        }
-
-        @Override
-        public Multimap<String, AttributeModifier> getAttributeModifiers(ItemStack stack) {
-            Multimap<String, AttributeModifier> map = super.getAttributeModifiers(stack);
-            map.put(
-                SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
-                new AttributeModifier(field_111210_e, "Tool modifier", 2, 0));
-            return map;
+        Hoe(boolean decay) {
+            super(tier("HOE", decay ? 3 : 2, decay));
         }
 
         @Override

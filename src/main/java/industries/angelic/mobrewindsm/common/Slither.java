@@ -136,7 +136,7 @@ public class Slither extends EntityMob implements GeoEntity {
 
     @Override
     protected void dropFewItems(boolean player, int looting) {
-        dropItem(SlitherItems.RAW, 1);
+        if (Config.slitherFood) dropItem(SlitherItems.RAW, 1);
     }
 
     @Override

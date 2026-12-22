@@ -133,7 +133,7 @@ public final class Dragger extends AlphaMob implements GeoEntity {
 
     @Override
     protected void dropFewItems(boolean player, int looting) {
-        dropItem(TrawlerItems.SILK, 1 + rand.nextInt(3));
+        if (Config.draggerSilk) dropItem(TrawlerItems.SILK, 1 + rand.nextInt(3));
         if (rand.nextInt(4) == 0) dropItem(Items.spider_eye, 1 + rand.nextInt(2));
     }
 

@@ -30,7 +30,12 @@ public final class SlitherItems {
         GameRegistry.registerItem(RAW, "raw_slither");
         GameRegistry.registerItem(COOKED, "cooked_slither");
         GameRegistry.registerItem(GLAND, "leeching_sack");
-        GameRegistry.addSmelting(RAW, new ItemStack(COOKED), 1F);
+        if (Config.slithers && Config.slitherFood) GameRegistry.addSmelting(RAW, new ItemStack(COOKED), 1F);
+        else {
+            RAW.setCreativeTab(null);
+            COOKED.setCreativeTab(null);
+        }
+        if (!Config.slithers || !Config.leechingGland) GLAND.setCreativeTab(null);
         egg(
             "slither",
             new ItemMobSpawnEgg(
@@ -39,7 +44,7 @@ public final class SlitherItems {
                 -12501962,
                 -9543089,
                 Slither::new,
-                () -> Config.slithers));
+                () -> Config.spawnEggs && Config.slithers));
         egg(
             "slither_matriarch",
             new ItemMobSpawnEgg(
@@ -48,7 +53,7 @@ public final class SlitherItems {
                 -11258582,
                 -7774926,
                 SlitherMatriarch::new,
-                () -> Config.slithers));
+                () -> Config.spawnEggs && Config.slithers));
     }
 
     private static void egg(String name, ItemMobSpawnEgg egg) {
@@ -68,6 +73,12 @@ public final class SlitherItems {
         }
 
         @Override
+        public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+            if (!Config.slithers || !(this == GLAND ? Config.leechingGland : Config.slitherFood)) return stack;
+            return super.onItemRightClick(stack, world, player);
+        }
+
+        @Override
         public int getMaxItemUseDuration(ItemStack stack) {
             return ticks;
         }
@@ -75,6 +86,8 @@ public final class SlitherItems {
         @Override
         protected void onFoodEaten(ItemStack stack, World world, EntityPlayer player) {
             if (world.isRemote) return;
+            if (this == COOKED && Config.slithers && Config.slitherFood)
+                Achievements.award(player, Achievements.FAST_FOOD);
             if (this == RAW) player.addPotionEffect(new PotionEffect(Potion.hunger.id, 200));
             if (this == GLAND) {
                 player.addPotionEffect(new PotionEffect(Config.leechingTouchPotionId, 3600));

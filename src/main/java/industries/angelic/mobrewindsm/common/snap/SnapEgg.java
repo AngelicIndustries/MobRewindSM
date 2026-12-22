@@ -26,14 +26,20 @@ public final class SnapEgg extends Item {
     private SnapEgg() {
         setUnlocalizedName(MobRewindSM.MODID + ".snap_egg");
         setTextureName(MobRewindSM.MODID + ":snap_egg");
-        setCreativeTab(CreativeTabs.tabMisc);
+        if (Config.snaps && Config.snapTraps) setCreativeTab(CreativeTabs.tabMisc);
     }
 
     public static void register() {
         GameRegistry.registerItem(ITEM, "snap_egg");
         registerEgg(
             "snap",
-            new ItemMobSpawnEgg(MobRewindSM.MODID, "snap", -5462166, -10267331, Snap::new, () -> Config.snaps));
+            new ItemMobSpawnEgg(
+                MobRewindSM.MODID,
+                "snap",
+                -5462166,
+                -10267331,
+                Snap::new,
+                () -> Config.spawnEggs && Config.snaps));
         // The separate raw trap egg exists for commands only. Survival uses the owner-binding drop.
         ItemMobSpawnEgg trap = new ItemMobSpawnEgg(
             MobRewindSM.MODID,
@@ -41,7 +47,7 @@ public final class SnapEgg extends Item {
             -5462166,
             -10267331,
             SnapTrap::new,
-            () -> Config.snaps);
+            () -> Config.spawnEggs && Config.snaps && Config.snapTraps);
         trap.setCreativeTab(null);
         registerEgg("snap_trap", trap);
     }
@@ -54,7 +60,8 @@ public final class SnapEgg extends Item {
     @Override
     public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx,
         float hy, float hz) {
-        if (!Config.snaps || stack.stackSize <= 0
+        if (!Config.snaps || !Config.snapTraps
+            || stack.stackSize <= 0
             || !player.canPlayerEdit(x, y, z, side, stack)
             || !player.canPlayerEdit(x, y + 1, z, 1, stack)) return false;
         AxisAlignedBB surface = world.getBlock(x, y, z)

@@ -21,9 +21,18 @@ import com.google.gson.JsonParser;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import industries.angelic.depensurer.api.DepEnsurerAPI;
 import industries.angelic.mobrewindsm.MobRewindSM;
-import industries.angelic.mobrewindsm.common.grave.BreacherSkull;
 
-public final class SkullModel implements ISimpleBlockRenderingHandler {
+public final class BlockLayerModel implements ISimpleBlockRenderingHandler {
+
+    private final String name;
+    private final int id;
+    private final boolean horizontal;
+
+    public BlockLayerModel(String name, int id, boolean horizontal) {
+        this.name = name;
+        this.id = id;
+        this.horizontal = horizontal;
+    }
 
     private static final String[] SIDES = { "north", "east", "south", "west", "up", "down" };
     // Corner bits select the high X, Y and Z coordinates of each cube.
@@ -36,19 +45,19 @@ public final class SkullModel implements ISimpleBlockRenderingHandler {
     private void load() {
         if (!cubes.isEmpty()) return;
         try (Reader reader = new InputStreamReader(
-            DepEnsurerAPI.open(MobRewindSM.MODID, "sm112", "assets/skarrier_mobs/models/custom/breacher_skull.json"),
+            DepEnsurerAPI.open(MobRewindSM.MODID, "sm112", "assets/skarrier_mobs/models/custom/" + name + ".json"),
             StandardCharsets.UTF_8)) {
             for (JsonElement element : new JsonParser().parse(reader)
                 .getAsJsonObject()
                 .getAsJsonArray("elements")) cubes.add(element.getAsJsonObject());
         } catch (IOException ex) {
-            throw new IllegalStateException("Missing Breacher skull model", ex);
+            throw new IllegalStateException("Missing block model " + name, ex);
         }
     }
 
     @Override
     public int getRenderId() {
-        return BreacherSkull.renderId;
+        return id;
     }
 
     @Override
@@ -59,7 +68,7 @@ public final class SkullModel implements ISimpleBlockRenderingHandler {
     @Override
     public void renderInventoryBlock(Block block, int meta, int id, RenderBlocks renderer) {
         Tessellator.instance.startDrawingQuads();
-        draw(block.getIcon(0, 0), -.5, -.5, -.5, 2, true);
+        draw(block.getIcon(0, 0), -.5, -.5, -.5, horizontal ? 2 : 0, true);
         Tessellator.instance.draw();
     }
 
@@ -72,7 +81,7 @@ public final class SkullModel implements ISimpleBlockRenderingHandler {
             x,
             y,
             z,
-            world.getBlockMetadata(x, y, z) & 3,
+            horizontal ? world.getBlockMetadata(x, y, z) & 3 : 0,
             false);
         return true;
     }
@@ -82,6 +91,19 @@ public final class SkullModel implements ISimpleBlockRenderingHandler {
         Tessellator t = Tessellator.instance;
         for (JsonObject cube : cubes) {
             JsonArray lo = cube.getAsJsonArray("from"), hi = cube.getAsJsonArray("to");
+            JsonObject rotation = cube.getAsJsonObject("rotation");
+            double radians = rotation == null ? 0
+                : Math.toRadians(
+                    rotation.get("angle")
+                        .getAsDouble());
+            double sin = Math.sin(radians), cos = Math.cos(radians);
+            JsonArray pivot = radians == 0 ? null : rotation.getAsJsonArray("origin");
+            double py = pivot == null ? 0
+                : pivot.get(1)
+                    .getAsDouble() / 16;
+            double pz = pivot == null ? 0
+                : pivot.get(2)
+                    .getAsDouble() / 16;
             for (int i = 0; i < SIDES.length; i++) {
                 JsonObject face = cube.getAsJsonObject("faces")
                     .getAsJsonObject(SIDES[i]);
@@ -104,6 +126,12 @@ public final class SkullModel implements ISimpleBlockRenderingHandler {
                         .getAsDouble() / 16;
                     double c = ((index & 4) == 0 ? lo : hi).get(2)
                         .getAsDouble() / 16;
+                    // The three unfinished golem models tilt the head pieces about their X pivots.
+                    if (pivot != null) {
+                        double dy = b - py, dz = c - pz;
+                        b = py + dy * cos - dz * sin;
+                        c = pz + dy * sin + dz * cos;
+                    }
                     for (int turn = 0; turn < facing; turn++) {
                         double old = a;
                         a = 1 - c;

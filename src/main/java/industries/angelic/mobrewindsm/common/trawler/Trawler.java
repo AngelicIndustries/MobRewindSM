@@ -26,6 +26,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.anextratouch.handlers.client.camera.ScreenShakeManager;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.Achievements;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Trawler extends EntityMob {
@@ -87,7 +88,7 @@ public final class Trawler extends EntityMob {
 
     @Override
     protected void dropFewItems(boolean player, int looting) {
-        dropItem(TrawlerItems.SHELL, 1 + rand.nextInt(2));
+        if (Config.trawlerShells) dropItem(TrawlerItems.SHELL, 1 + rand.nextInt(2));
     }
 
     @Override
@@ -193,7 +194,7 @@ public final class Trawler extends EntityMob {
     @SideOnly(Side.CLIENT)
     public void handleHealthUpdate(byte status) {
         if (status != QUAKE) super.handleHealthUpdate(status);
-        else if (Loader.isModLoaded("anextratouch")) quake();
+        else if (Config.cameraShakes && Loader.isModLoaded("anextratouch")) quake();
     }
 
     @SideOnly(Side.CLIENT)
@@ -244,6 +245,6 @@ public final class Trawler extends EntityMob {
         playSound(ModernSound.WART_BLOCK_BREAK.id, 2.5F, .6F);
         attackEntityFrom(DamageSource.generic, 1000);
         for (EntityPlayer player : world.getEntitiesWithinAABB(EntityPlayer.class, around(50)))
-            player.triggerAchievement(TrawlerItems.GRAB);
+            Achievements.award(player, Achievements.GRAB);
     }
 }

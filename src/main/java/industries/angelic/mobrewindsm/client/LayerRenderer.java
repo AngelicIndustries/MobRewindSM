@@ -14,8 +14,28 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.common.AlphaMob;
 import industries.angelic.mobrewindsm.common.grave.Breacher;
 import industries.angelic.mobrewindsm.common.grave.GraveConstruct;
+import industries.angelic.mobrewindsm.common.wild.Crimlin;
+import industries.angelic.mobrewindsm.common.wild.Dangle;
+import industries.angelic.mobrewindsm.common.wild.GadCloud;
+import industries.angelic.mobrewindsm.common.wild.Gadlisk;
+import industries.angelic.mobrewindsm.common.wild.Glowin;
+import industries.angelic.mobrewindsm.common.wild.HeavyMob;
+import industries.angelic.mobrewindsm.common.wild.Hellamander;
+import industries.angelic.mobrewindsm.common.wild.IceMob;
+import industries.angelic.mobrewindsm.common.wild.Istukan;
+import industries.angelic.mobrewindsm.common.wild.Quake;
+import industries.angelic.mobrewindsm.common.wild.Roe;
+import industries.angelic.mobrewindsm.common.wild.Serene;
+import industries.angelic.mobrewindsm.common.wild.Sorcerer;
+import industries.angelic.mobrewindsm.common.wild.StoneGolem;
+import industries.angelic.mobrewindsm.common.wild.TremorBomb;
+import industries.angelic.mobrewindsm.common.wild.Viruleon;
+import industries.angelic.mobrewindsm.common.wild.Voidrake;
+import industries.angelic.mobrewindsm.common.wild.Wretch;
+import industries.angelic.mobrewindsm.common.wild.Wrought;
 
 /** Java model layers are decoded from the installed Skarrier jar on first render. */
 public final class LayerRenderer extends RenderLiving {
@@ -52,12 +72,19 @@ public final class LayerRenderer extends RenderLiving {
         private LayerData mesh;
         private LayerClips clips;
         private final ResourceLocation alpha, glow, shield;
+        private static final ResourceLocation ACTION = skin("serene_action"), SERENE = skin("serene");
+        private static final ResourceLocation CLAWS = skin("crimlin_phase2"), SWORD = skin("crimlin_sword");
+        private static final ResourceLocation BLESSING = skin("istukan_buff"), CURSE = skin("istukan_debuff");
+        private static final ResourceLocation IGNITED = skin("hellamander_ignited");
+        private static final ResourceLocation[] TEETH = { skin("wretch_tooth3"), skin("wretch_tooth2"),
+            skin("wretch_tooth1") };
 
         Model(String name) {
             this.name = name;
             alpha = skin(name + "_alpha");
             glow = skin(
-                name.equals("breacher") ? name + "_alpha_fullbright" : overlay(name) ? name : name + "_fullbright");
+                name.equals("breacher") || name.equals("wrought") ? name + "_alpha_fullbright"
+                    : (overlay(name) || name.equals("healing_flesh")) ? name : name + "_fullbright");
             shield = skin(name + "_shields");
         }
 
@@ -65,10 +92,76 @@ public final class LayerRenderer extends RenderLiving {
         public void render(Entity entity, float stride, float amount, float age, float yaw, float pitch, float unit) {
             if (mesh == null) {
                 mesh = new LayerData(this, "Model" + name);
-                if (!name.startsWith("grave_skull")) clips = new LayerClips(mesh, name + "Animation");
+                if (!name.startsWith("grave_skull") && !name.equals("healing_flesh") && !name.equals("gad_cloud"))
+                    clips = new LayerClips(mesh, name + "Animation");
             }
             for (LayerData.Bone bone : mesh.bones.values()) bone.reset();
-            if (clips != null) clips.apply("idle", age, 1);
+            if (entity instanceof Istukan mob) {
+                clips.apply("idle", age * .5F, 1);
+                clips.apply("walk", stride * 6, Math.min(1, amount * 6));
+                if (mob.castTick() > 1) clips.apply("effect", mob.castTick() - 2 + age - mob.ticksExisted, 1);
+            } else if (entity instanceof Sorcerer mob) {
+                if (mob.castTick() > 0) clips.apply("casting", mob.castTick() - 1 + age - mob.ticksExisted, 1);
+                if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
+                if (mob.ridingEntity != null) clips.apply("sitting", age, 1);
+                clips.apply("walk", stride, Math.min(1, amount * 1.1F));
+            } else if (entity instanceof StoneGolem mob) {
+                clips.apply("idle", age, 1);
+                clips.apply("walk", stride * 2, Math.min(1, amount * 2));
+                if (mob.isSitting()) clips.apply("sit", age, 1);
+            } else if (entity instanceof Quake mob) {
+                clips.apply("idle", age * .5F, 1);
+                clips.apply("walk", stride * 1.4F, Math.min(1, amount * 4));
+                if (mob.stompTick() > 0) clips.apply("attack", mob.stompTick() - 1 + age - mob.ticksExisted, 1);
+            } else if (entity instanceof TremorBomb.Lit mob) {
+                if (mob.fuse() >= 0) clips.apply("explosion", mob.fuse() + age - mob.ticksExisted, 1);
+            } else if (entity instanceof Viruleon mob) {
+                clips.apply("idle", age, 1);
+                clips.apply("walk", stride, Math.min(1, amount * 2));
+                if (mob.pursuing()) clips.apply("run", stride, Math.min(1, amount * 2));
+                if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
+                if (mob.action() == HeavyMob.Action.TAILSTRIKE)
+                    clips.apply("tailstrike", Math.max(0, mob.elapsed() + age - mob.ticksExisted), 1);
+            } else if (entity instanceof Voidrake mob) {
+                clips.apply("flying", age, 1);
+                clips.apply("flying", stride * 2, Math.min(1, amount * 2));
+                if (mob.action() != HeavyMob.Action.IDLE) clips.apply(
+                    mob.action()
+                        .name()
+                        .toLowerCase(Locale.ROOT),
+                    Math.max(0, mob.elapsed() + age - mob.ticksExisted),
+                    1);
+                if (mob.isSwingInProgress) clips.apply("bite", mob.swingProgressInt + age - mob.ticksExisted, 1);
+            } else if (entity instanceof IceMob mob) {
+                clips.apply("idle", age, 1);
+                float speed = mob instanceof IceMob.Frost ? 1 : 2;
+                clips.apply("walk", stride * speed, Math.min(1, amount * speed));
+                if (mob.isSwingInProgress && mob instanceof IceMob.Freeze)
+                    clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
+                if (mob.action() != HeavyMob.Action.IDLE) clips.apply(
+                    mob.action()
+                        .name()
+                        .toLowerCase(Locale.ROOT),
+                    Math.max(0, mob.elapsed() + age - mob.ticksExisted),
+                    1);
+            } else if (entity instanceof HeavyMob mob) {
+                boolean wrought = mob instanceof Wrought;
+                if (!wrought || (amount < .01F && mob.action() == HeavyMob.Action.IDLE))
+                    clips.apply("idle", wrought ? age : age * .6F, 1);
+                clips.apply("walk", stride * (wrought ? 2.2F : 2), Math.min(1, amount * (wrought ? 1.6F : 2)));
+                if (mob.action() != HeavyMob.Action.IDLE) {
+                    String clip = switch (mob.action()) {
+                        case STRIKE -> "attack_base1";
+                        case WINDUP -> "shield_windup";
+                        case SHIELD -> "shield_stance";
+                        case BASH -> "shield_bash";
+                        default -> mob.action()
+                            .name()
+                            .toLowerCase(Locale.ROOT);
+                    };
+                    clips.apply(clip, Math.max(0, mob.elapsed() + age - entity.ticksExisted), 1);
+                }
+            } else if (clips != null) clips.apply("idle", age, 1);
             if (entity instanceof GraveConstruct boss) {
                 clips.apply("walk", stride, Math.min(1, amount * 3));
                 if (boss.action() != GraveConstruct.Action.IDLE) clips.apply(
@@ -79,17 +172,77 @@ public final class LayerRenderer extends RenderLiving {
                     1);
                 if (boss.powered() && !(boss instanceof GraveConstruct.Ranged)) clips.apply("shields", age, 1);
             }
+            if (entity instanceof Glowin) clips.apply("walk", stride * 3, Math.min(1, amount * 3));
+            if (entity instanceof Roe roe && roe.pursuing()) clips.apply("fly", age, 1);
+            if (entity instanceof Gadlisk mob) {
+                if (mob.pursuing()) clips.apply("fly", age, 1);
+                if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
+            }
+            if (entity instanceof Serene mob) {
+                clips.apply("walk", stride * 1.2F, Math.min(1, amount * 1.4F));
+                if (mob.actionTick() > 0) clips.apply("action", mob.actionTick() - 1 + age - mob.ticksExisted, 1);
+            }
+            if (entity instanceof Crimlin mob) {
+                if (mob.claws() && mob.pursuing() && amount > .001F) clips.apply("run", age * .8F, 1);
+                else clips.apply("walk", stride * (mob.claws() ? 2 : 1.5F), Math.min(1, amount * 3));
+                if (mob.action() == HeavyMob.Action.STRIKE)
+                    clips.apply("attack_sword", mob.elapsed() + age - mob.ticksExisted, 1);
+                if (mob.claws() && mob.isSwingInProgress)
+                    clips.apply("attack_claws", mob.swingProgressInt + age - mob.ticksExisted, 1);
+            }
+            if (entity instanceof Hellamander mob) {
+                if (mob.swimming()) clips.apply("swim", age * 2, 1);
+                else if (mob.pursuing()) {
+                    if (amount > .001F) clips.apply("run", age * 2, 1);
+                } else clips.apply("walk", stride * 4, Math.min(1, amount * 4));
+                if (mob.action() == HeavyMob.Action.BREATH)
+                    clips.apply("breath", mob.elapsed() + age - mob.ticksExisted, 1);
+                if (mob.isSwingInProgress) clips.apply("bite", mob.swingProgressInt + age - mob.ticksExisted, 1);
+            }
+            if (entity instanceof Dangle mob) {
+                clips.apply("walk", stride, Math.min(1, amount * 2));
+                if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
+            }
             if (entity instanceof Breacher mob) {
                 if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
                 clips.apply("walk", stride, Math.min(1, amount));
             }
             mesh.root.render(unit);
-            if (!entity.isInvisible() && !(entity instanceof Breacher)) {
+            if (entity.isInvisible() || !GL11.glIsEnabled(GL11.GL_TEXTURE_2D)) return;
+            if (entity instanceof Istukan mob) {
+                if (mob.castTick() >= 110) layer(mob.blessing() ? BLESSING : CURSE, unit, true);
+                return;
+            }
+            if (entity instanceof Serene mob) {
+                if (mob.actionTick() > 0 && mob.actionTick() <= 20) layer(ACTION, unit, true);
+                layer(SERENE, unit, true);
+                return;
+            }
+            if (entity instanceof Crimlin mob) {
+                layer(mob.claws() ? CLAWS : SWORD, unit, false);
+                return;
+            }
+            if (entity instanceof Hellamander mob) {
+                if (mob.ignited()) layer(IGNITED, unit, true);
+                return;
+            }
+            if (entity instanceof Wretch wretch) {
+                for (int i = 0; i < wretch.teeth(); i++) layer(TEETH[i], unit, false);
+            }
+            if (!(entity instanceof Sorcerer || entity instanceof StoneGolem
+                || entity instanceof Quake
+                || entity instanceof TremorBomb.Lit
+                || entity instanceof Breacher
+                || entity instanceof Wrought
+                || entity instanceof IceMob.Frost
+                || entity instanceof Dangle
+                || entity instanceof GadCloud
+                || entity instanceof Gadlisk)) {
                 layer(glow, unit, !name.equals("grave_spike"));
                 if (entity instanceof GraveConstruct boss && boss.powered() && !(boss instanceof GraveConstruct.Ranged))
                     layer(shield, unit, true);
             }
-            if (entity instanceof Breacher mob && mob.alpha() && !entity.isInvisible()) {
+            if (entity instanceof AlphaMob mob && mob.alpha()) {
                 layer(alpha, unit, false);
                 layer(glow, unit, true);
             }

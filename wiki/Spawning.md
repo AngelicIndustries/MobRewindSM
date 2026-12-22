@@ -1,0 +1,50 @@
+# Natural spawning
+
+Mob Rewind registers ordinary biome spawn entries. The mob's own checks still apply, including light, height, spacing, difficulty and progression. Eggs and summoning commands bypass many of these checks. Use the switches in `config/mobrewindsm/mobrewindsm.cfg` to disable individual families.
+
+## Biomic
+
+The mod uses Biomic's biome at the spawn block for cave checks. For example, a Carniflore in Lush Caves uses the lush skin even when the surface above it is a different biome. A Blare requires Dripstone Caves.
+
+| Habitat | Biomic locations | Mobs |
+| --- | --- | --- |
+| Swamp | Murky Marshlands, Mangrove Swamp | Slither, Slither Matriarch. Gadlisks use Murky Marshlands only. |
+| Desert | Desert Dunes, Golden Desert Spikes | Snap, Quake, Viruleon |
+| Badlands | Badlands Balconies, Mesa Monuments, Carving Creaks | Trawler, Viruleon |
+| Bamboo jungle | Bamboo Basin | Dangle, Carniflore, Zombiflore |
+| Dark forest | Black Forest | Glowin |
+| Birch forest | Silver Birch Forest | Serene |
+| Ocean | Temperate Ocean, Frozen Ocean, Iceberg Ocean | Krill |
+| Ice spikes | Frosty Fingers | Frost, Freeze |
+| Crimson forest | Crimson Forest (Tartarus) | Crimlin on crimson nylium |
+| Nether wastes | Corrupted Wastes, Flaming Hellscapes, Torrid Crags | Hellamander |
+
+In 512-block Biomic Overworlds, add 128 to modern Y. The extra height alone does not shift terrain in a vanilla world. In 256-block Biomic worlds the underground range is compressed.
+
+| Mob | Modern Y | 512-block Biomic Y |
+| --- | --- | --- |
+| Wrought | Below 0 | Below 128 |
+| Eater | 1 to 39 | 129 to 167 |
+| Gorger | -19 to 39 | 109 to 167 |
+| Bowlder | Below 40 | Below 168 |
+
+## Adventura Arcana roster draft
+
+The pack's Just Another Spawner fork gives unlisted entities weight zero in each biome group its roster manages. The [draft additions](AdventuraArcana-spawns.json) cover 24 entity types in 154 groups. They keep the mod's weights and group sizes. The height bands assume the pack's 512-block Biomic terrain.
+
+The file contains additions to merge into `config/JustAnotherSpawner/Roster.json`. It is incomplete as a standalone roster.
+
+1. Add the `SM Overworld` habitat to the existing `habitats` object.
+2. For each listed biome, keep its current entries. Wrap a single string or object in an array. Append the elements of the draft array to that array.
+3. Keep the existing `types` and all other biomes. Restart the game.
+
+The draft leaves the End's normal spawn entries alone. Wretches require Forlorn Hollows. The test pack had no matching group. Stone Circles and Tunnel Gore chambers use world generation, and the summoning rituals have their own triggers. None of them need roster entries.
+
+The isolated pack loaded all 950 combinations of mob and biome with their listed weights and group sizes. A spawn check found Eaters, a Wrought and a Dragger underground and a Frost in Frosty Fingers. This checks registration and a sample of natural spawns. The weights still need playtesting alongside the pack's other mobs.
+
+## Survival requirements
+
+* Keep the Skarrier Mobs 1.1.2 jar in the server's `depensurer/jars/` folder for [Tunnel Gore lairs](TunnelGore.md) and [Stone Circles](StoneGolem.md). These structures generate in new chunks.
+* [Serene](Serene.md) needs an item in `sereneIngredients` to make the Heart of Tranquility. [Istukan](Istukan.md) uses the heart.
+* [Deep Alloy](DeepAlloy.md) needs sources for Warden Veins, Echo Shards and Sculk Catalysts. The mod accepts configured providers for these items.
+* [Raiders](Raiders.md) use eggs and commands. Vanilla 1.7.10 lacks raids and the terrain for [outer End encounters](OuterEnd.md).

@@ -30,7 +30,7 @@ The damage you dealt in the first phase determines what comes next.
 | More ranged damage | Melee, 200 health, immune to arrows | Punches, spikes and a ground slam | Resistance VI and Speed I |
 | More melee damage or a tie | Ranged, 100 health, takes 90% less non-ranged damage | Large skulls, bursts and scatter shots | Speed II |
 
-The second form summons its totems at half health. Defeating it drops six to twelve Semi Living Flesh for [Invulnerite templates](Invulnerite.md#upgrade-template).
+The second form summons its totems at half health. Defeating it drops six to twelve Semi Living Flesh for [Semi-Living armor](SemiLivingArmor.md) and [Invulnerite templates](Invulnerite.md#upgrade-template).
 
 ## Configuration
 

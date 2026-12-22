@@ -50,7 +50,12 @@ public final class WrongDeepslate extends Block {
             FREE[i] = new WrongDeepslate(i, false);
             BOUND[i] = new WrongDeepslate(i, true);
         }
-        GameRegistry.addSmelting(COBBLE, new ItemStack(FREE[0]), .1F);
+        DeepslateShapes.register(FREE[0], COBBLE);
+        if (!Config.wrongDeepslate) return;
+        GameRegistry.addSmelting(COBBLE, new ItemStack(FREE[0]), 1);
+        GameRegistry.addSmelting(FREE[1], new ItemStack(Items.diamond), 1);
+        GameRegistry.addSmelting(FREE[2], new ItemStack(Items.emerald), 1);
+        GameRegistry.addSmelting(FREE[3], new ItemStack(Items.gold_ingot), 1);
     }
 
     private WrongDeepslate(int kind, boolean tangled) {
@@ -68,7 +73,7 @@ public final class WrongDeepslate extends Block {
             : (tangled ? "tangled_" : "") + "wrong_deepslate" + (kind == 0 ? "" : "_" + ORES[kind] + "_ore");
         setBlockName("mobrewindsm." + name);
         setBlockTextureName("mobrewindsm:" + texture);
-        if (kind != 4 || Config.invulnerite) setCreativeTab(CreativeTabs.tabBlock);
+        if (Config.wrongDeepslate && (kind != 4 || Config.invulnerite)) setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(this, name);
     }
 

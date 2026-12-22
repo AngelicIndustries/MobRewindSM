@@ -1,6 +1,6 @@
 # Snaps
 
-Wild Snaps spawn in Desert and Desert Hills during the day on ground exposed to the sky. Their spawn entry requests groups of three to five. Look for a pair of small tips poking out of the ground.
+Wild Snaps spawn in Desert, Desert Hills, Desert Dunes and Golden Desert Spikes during the day on ground exposed to the sky. Their spawn entry requests groups of three to five. Look for a pair of small tips poking out of the ground.
 
 Snaps stay in place and bite within 1.2 blocks. They have 5 health, deal 10 base damage and take no cactus damage. A wild Snap waits four seconds after a successful bite. It targets players, villagers and compatible rabbit or camel mobs.
 

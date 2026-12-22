@@ -1,6 +1,6 @@
 # Slithers
 
-Slithers and Slither Matriarchs spawn on land in Swampland and Swampland M at Y 60 or higher. Both use the hostile mob cap and can breathe underwater. A natural Slither spawn forms a group of three to eight. A spawn egg creates one mob.
+Slithers and Slither Matriarchs spawn on land in Swampland, Swampland M, Murky Marshlands and Mangrove Swamp at Y 60 or higher. Both use the hostile mob cap and can breathe underwater. A natural Slither spawn forms a group of three to eight. A spawn egg creates one mob.
 
 | Mob | Health | Base damage | Drop |
 | --- | ---: | ---: | --- |
@@ -12,9 +12,9 @@ Both gain Regeneration III for three seconds on a successful bite. A Matriarch a
 ## Food
 
 * Raw Slither restores two hunger points and causes Hunger for ten seconds.
-* Smelt it in a furnace to get Cooked Slither, which restores four hunger points.
+* Smelt it in a furnace to get Cooked Slither, which restores four hunger points. Eating one awards **Fast Food** and 20 XP the first time.
 * A Leeching Gland restores six hunger points and can be eaten at full hunger. It gives Leeching Touch, Slowness II and Weakness for three minutes. Leeching Touch restores half a heart per successful hit.
 
 ## Configuration
 
-In `config/mobrewindsm/mobrewindsm.cfg`, set `general.slithers` to `false` to disable both mobs. The items stay registered so inventories can still load. The Leeching Touch potion ID defaults to 117. If another mod uses it, set `general.leechingTouchPotionId` to a free ID from 1 to 127 on both sides. Restart after changing either setting.
+In `config/mobrewindsm/mobrewindsm.cfg`, set `general.slithers` to `false` to disable both mobs. Use `slitherFood` and `leechingGland` to control their drops separately. The items stay registered so inventories can still load. The Leeching Touch potion ID defaults to 117. If another mod uses it, set `general.leechingTouchPotionId` to a free ID from 1 to 127 on both sides. Restart after changing either setting.

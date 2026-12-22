@@ -41,7 +41,7 @@ public final class GraveRitual {
             -9890539,
             -4023965,
             GraveConstruct::new,
-            () -> Config.graveConstructs);
+            () -> Config.spawnEggs && Config.graveConstructs);
         GameRegistry.registerItem(boss, "grave_construct_spawn_egg");
         boss.registerDispenserBehavior();
         EntityRegistry.registerModEntity(
@@ -60,7 +60,7 @@ public final class GraveRitual {
             -5763313,
             -602213,
             GraveConstruct.Melee::new,
-            () -> Config.graveConstructs);
+            () -> Config.spawnEggs && Config.graveConstructs);
         GameRegistry.registerItem(melee, "grave_construct_phase_melee_spawn_egg");
         melee.registerDispenserBehavior();
         EntityRegistry.registerModEntity(
@@ -79,7 +79,7 @@ public final class GraveRitual {
             -5763313,
             -602213,
             GraveConstruct.Ranged::new,
-            () -> Config.graveConstructs);
+            () -> Config.spawnEggs && Config.graveConstructs);
         GameRegistry.registerItem(ranged, "grave_construct_phase_ranged_spawn_egg");
         ranged.registerDispenserBehavior();
         EntityRegistry.registerModEntity(GraveTotem.class, "grave_totem", 17, MobRewindSM.instance, 96, 3, true);
@@ -97,6 +97,10 @@ public final class GraveRitual {
         GameRegistry.registerItem(BLANK, "blank_template");
         if (Config.graveConstructs) FLESH.setCreativeTab(CreativeTabs.tabMaterials);
         if (Config.invulnerite && Config.graveConstructs) BLANK.setCreativeTab(CreativeTabs.tabMaterials);
+    }
+
+    public static Block boneBlock() {
+        return bone;
     }
 
     public static void recipes() {

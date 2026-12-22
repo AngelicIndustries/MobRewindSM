@@ -23,9 +23,30 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 * [Carniflores and Zombiflores](wiki/Flores.md) in jungles.
 * [Draggers](wiki/Draggers.md), Dragger Silk and Silk Blocks.
 * [Breachers and the Grave Construct](wiki/GraveConstruct.md).
+* [Semi-Living armor](wiki/SemiLivingArmor.md) with bite and spike attacks.
+* [Wroughts and Wretches](wiki/DeepCaves.md), Workshop coatings, the Wretched Claymore and the Forlorn Barrier.
+* [Eaters and Gorgers](wiki/Burrowers.md) and Acidic Bile.
+* [Frosts and Freezes](wiki/Freezing.md).
+* [Dangles, Glowins, Gadlisks and Viruleons](wiki/ForestsAndSwamps.md).
+* [Bowlders, Bowlder Dust and Shrapnel Arrows](wiki/Bowlder.md).
+* [Quakes, Quake Boots and Tremor Bombs](wiki/Quake.md).
+* [Stone Golems and Stone Affinity](wiki/StoneGolem.md).
+* [Ragers, Sorcerers and Carnagers](wiki/Raiders.md).
+* [Istukan, blessings and curses](wiki/Istukan.md).
+* [Endorah and Dragon Heads](wiki/Endorah.md).
+* [Krill](wiki/Krill.md) in oceans.
+* [Serenes and the Heart of Tranquility](wiki/Serene.md).
+* [Blares and the Blaring Horn](wiki/Blare.md).
+* [Crimlins, Hellamanders and their Workshop coatings](wiki/Nether.md).
+* [Behemoth Blade, Serraxe and Infernal Crown](wiki/NetherGear.md).
+* [Resisteel and the Morgenstern](wiki/Resisteel.md).
+* [Deep Alloy and Warden Vein coatings](wiki/DeepAlloy.md).
+* [Roe, Voidrakes and their drops](wiki/OuterEnd.md).
 * Trawler Shells, the Workshop and the Crushing Pauldron.
 * Spawn eggs for all wild mobs.
 * Raw Slither, Cooked Slither and the Leeching Gland.
+
+See [configuration](wiki/Configuration.md) for the master switch and individual controls. See [natural spawning](wiki/Spawning.md) for Biomic habitats, height ranges and the optional Adventura Arcana roster additions.
 
 ## Dependencies
 
@@ -39,9 +60,9 @@ Install Mob Rewind: SM and these dependencies on both the client and server.
 * [UniMixins](https://github.com/LegacyModdingMC/UniMixins) [![curse](images/icons/curse.png)](https://www.curseforge.com/minecraft/mc-mods/unimixins) [![modrinth](images/icons/modrinth.png)](https://modrinth.com/mod/unimixins/versions) [![git](images/icons/git.png)](https://github.com/LegacyModdingMC/UniMixins/releases)
 
 On the client, Dep Ensurer reads assets from [Skarrier Mobs 1.1.2 for Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs/files/9296241) at runtime.
-Dedicated servers can run without the original jar. To generate Tunnel Gore lairs, place it in the server's `depensurer/jars/` folder.
+Dedicated servers can run without the original jar. To generate Tunnel Gore lairs and Stone Circles, place it in the server's `depensurer/jars/` folder.
 
-The client downloads the Minecraft 1.20.1 sounds it needs from Mojang using the bundled [MCLib Asset Director](https://github.com/makamys/MCLib/wiki/AssetDirector). If an event is missing, SM uses a 1.7.10 sound.
+The client loads Minecraft 1.20.1 sounds and the Minecraft 1.20.4 client jar for sculk particles using the bundled [MCLib Asset Director](https://github.com/makamys/MCLib/wiki/AssetDirector). If an event is missing, SM uses a 1.7.10 sound.
 
 ## Building
 

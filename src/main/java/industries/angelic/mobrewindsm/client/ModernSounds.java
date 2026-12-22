@@ -23,6 +23,7 @@ public final class ModernSounds {
     public ModernSounds() {
         MCLib.init();
         ADConfig config = new ADConfig();
+        config.addJar(ModernFrame.VERSION);
         for (ModernSound sound : ModernSound.values()) {
             config.addSoundEvent(ModernSound.VERSION, sound.event, sound.category);
             fallbacks.put(new ResourceLocation(sound.id), new ResourceLocation(sound.fallback));

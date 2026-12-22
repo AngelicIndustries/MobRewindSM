@@ -15,9 +15,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
-import net.minecraft.stats.Achievement;
 import net.minecraft.util.StatCollector;
-import net.minecraftforge.common.AchievementPage;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
@@ -50,13 +48,6 @@ public final class TrawlerItems {
         }
     };
     public static final Item PAULDRON = new Pauldron();
-    public static final Achievement GRAB = new Achievement(
-        "achievement.mobrewindsm.grab_that",
-        "mobrewindsm.grab_that",
-        0,
-        0,
-        Blocks.tnt,
-        null);
 
     private TrawlerItems() {}
 
@@ -70,12 +61,17 @@ public final class TrawlerItems {
             -10264018,
             -11586546,
             Trawler::new,
-            () -> Config.trawlers);
+            () -> Config.spawnEggs && Config.trawlers);
         GameRegistry.registerItem(egg, "trawler_spawn_egg");
         egg.registerDispenserBehavior();
-        GameRegistry.addRecipe(new ItemStack(PAULDRON), "ss ", "ssl", " ld", 's', SHELL, 'l', Items.leather, 'd', SILK);
+        if (!Config.trawlerShells) SHELL.setCreativeTab(null);
+        if (!Config.draggerSilk) SILK.setCreativeTab(null);
+        if (!Config.crushingPauldron) PAULDRON.setCreativeTab(null);
+        if (Config.crushingPauldron && Config.trawlerShells && Config.draggerSilk) GameRegistry
+            .addRecipe(new ItemStack(PAULDRON), "ss ", "ssl", " ld", 's', SHELL, 'l', Items.leather, 'd', SILK);
         GameRegistry.registerBlock(Workshop.BLOCK, "workshop");
         GameRegistry.registerTileEntity(Workshop.Inventory.class, "mobrewindsm.workshop");
+        if (!Config.workshop) return;
         GameRegistry.addRecipe(
             new ShapedOreRecipe(
                 Workshop.BLOCK,
@@ -90,8 +86,6 @@ public final class TrawlerItems {
                 Blocks.crafting_table,
                 'i',
                 Items.iron_ingot));
-        GRAB.registerStat();
-        AchievementPage.registerAchievementPage(new AchievementPage(MobRewindSM.MODNAME, GRAB));
     }
 
     private static void register(Item item, String name) {
@@ -113,7 +107,7 @@ public final class TrawlerItems {
         @Override
         public Multimap<String, AttributeModifier> getAttributeModifiers(ItemStack stack) {
             Multimap<String, AttributeModifier> map = super.getAttributeModifiers(stack);
-            map.put(
+            if (Config.crushingPauldron) map.put(
                 SharedMonsterAttributes.knockbackResistance.getAttributeUnlocalizedName(),
                 new AttributeModifier(RESIST, "Pauldron", .3, 0));
             return map;

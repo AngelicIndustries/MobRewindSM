@@ -25,6 +25,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.behavioral.core.motion.Move;
 import industries.angelic.behavioral.entity.FlightMotor;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class FloreHead extends EntityMob implements GeoEntity {
@@ -67,9 +68,7 @@ public final class FloreHead extends EntityMob implements GeoEntity {
 
     void attach(FloreHost parent) {
         if (owner == null) {
-            boolean lush = FloreHost.lush(
-                worldObj
-                    .getBiomeGenForCoords(MathHelper.floor_double(parent.posX), MathHelper.floor_double(parent.posZ)));
+            boolean lush = FloreHost.lush(Habitats.at(parent));
             dataWatcher.updateObject(22, (byte) (lush ? 1 : 0));
         }
         owner = parent.getUniqueID();

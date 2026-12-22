@@ -29,6 +29,7 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.common.AlphaMob;
+import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.trawler.BlockCooldown;
 
@@ -93,9 +94,7 @@ public final class Breacher extends AlphaMob {
 
     private void mountSkeleton() {
         rider = false;
-        boolean cold = BiomeDictionary.isBiomeOfType(
-            worldObj.getBiomeGenForCoords(MathHelper.floor_double(posX), MathHelper.floor_double(posZ)),
-            BiomeDictionary.Type.COLD);
+        boolean cold = BiomeDictionary.isBiomeOfType(Habitats.at(this), BiomeDictionary.Type.COLD);
         Entity stray = cold && EntityList.stringToClassMapping.containsKey("etfuturum.stray")
             ? EntityList.createEntityByName("etfuturum.stray", worldObj)
             : null;

@@ -1,14 +1,9 @@
 package industries.angelic.mobrewindsm;
 
-import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
-
-import com.gtnewhorizon.gtnhlib.config.ConfigException;
-import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -19,6 +14,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.behavioral.entity.PotionSlots;
 import industries.angelic.behavioral.host.Replacements;
+import industries.angelic.mobrewindsm.common.Achievements;
 import industries.angelic.mobrewindsm.common.LeechingTouch;
 import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherBrain;
@@ -27,6 +23,7 @@ import industries.angelic.mobrewindsm.common.SlitherMatriarch;
 import industries.angelic.mobrewindsm.common.dragger.Dragger;
 import industries.angelic.mobrewindsm.common.dragger.DraggerBrain;
 import industries.angelic.mobrewindsm.common.dragger.SilkBlock;
+import industries.angelic.mobrewindsm.common.endorah.Endorah;
 import industries.angelic.mobrewindsm.common.flore.Flores;
 import industries.angelic.mobrewindsm.common.gore.GoreLairs;
 import industries.angelic.mobrewindsm.common.gore.GoreMining;
@@ -37,10 +34,13 @@ import industries.angelic.mobrewindsm.common.grave.Breach;
 import industries.angelic.mobrewindsm.common.grave.Breacher;
 import industries.angelic.mobrewindsm.common.grave.BreacherSkull;
 import industries.angelic.mobrewindsm.common.grave.GraveRitual;
+import industries.angelic.mobrewindsm.common.living.LivingArmor;
 import industries.angelic.mobrewindsm.common.snap.Snap;
 import industries.angelic.mobrewindsm.common.snap.SnapBrain;
 import industries.angelic.mobrewindsm.common.snap.SnapEgg;
 import industries.angelic.mobrewindsm.common.snap.SnapTrap;
+import industries.angelic.mobrewindsm.common.steel.DeepAlloy;
+import industries.angelic.mobrewindsm.common.steel.Steel;
 import industries.angelic.mobrewindsm.common.trawler.BlockCooldown;
 import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
 import industries.angelic.mobrewindsm.common.trawler.Trawler;
@@ -48,12 +48,30 @@ import industries.angelic.mobrewindsm.common.trawler.TrawlerBrain;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerItems;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
 import industries.angelic.mobrewindsm.common.trawler.Workshop;
+import industries.angelic.mobrewindsm.common.wild.BlaringHorn;
+import industries.angelic.mobrewindsm.common.wild.Burrowers;
+import industries.angelic.mobrewindsm.common.wild.Cold;
+import industries.angelic.mobrewindsm.common.wild.Forests;
+import industries.angelic.mobrewindsm.common.wild.Inferno;
+import industries.angelic.mobrewindsm.common.wild.Istukan;
+import industries.angelic.mobrewindsm.common.wild.NetherGear;
+import industries.angelic.mobrewindsm.common.wild.Oceans;
+import industries.angelic.mobrewindsm.common.wild.OuterEnd;
+import industries.angelic.mobrewindsm.common.wild.Quakes;
+import industries.angelic.mobrewindsm.common.wild.Raider;
+import industries.angelic.mobrewindsm.common.wild.Relics;
+import industries.angelic.mobrewindsm.common.wild.StoneCircle;
+import industries.angelic.mobrewindsm.common.wild.Swamps;
+import industries.angelic.mobrewindsm.common.wild.ToolCoatings;
+import industries.angelic.mobrewindsm.common.wild.Tranquility;
+import industries.angelic.mobrewindsm.common.wild.WildMobs;
+import industries.angelic.mobrewindsm.common.wild.WretchedGear;
 
 public class CommonProxy implements IGuiHandler {
 
     @Override
     public Workshop.Menu getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
-        return id == 0 && world.getTileEntity(x, y, z) instanceof Workshop.Inventory tile
+        return Config.workshop && id == 0 && world.getTileEntity(x, y, z) instanceof Workshop.Inventory tile
             ? new Workshop.Menu(player, tile)
             : null;
     }
@@ -64,17 +82,43 @@ public class CommonProxy implements IGuiHandler {
     }
 
     public void preInit(FMLPreInitializationEvent event) {
-        try {
-            ConfigurationManager.registerConfig(Config.class);
-        } catch (ConfigException e) {
-            throw new IllegalStateException("Cannot load Mob Rewind: SM configuration", e);
-        }
         PotionSlots.ensureCapacity(128);
         new PotionSlots("config/mobrewindsm/mobrewindsm.cfg")
+            .add("general.contagionPotionId", Config.contagionPotionId, 1, 127)
+            .add("general.venomPotionId", Config.venomPotionId, 1, 127)
+            .add("general.dolphinsGracePotionId", Config.dolphinsGracePotionId, 1, 127)
+            .add("general.tranquilityPotionId", Config.tranquilityPotionId, 1, 127)
+            .add("general.dazePotionId", Config.dazePotionId, 1, 127)
+            .add("general.fireHexPotionId", Config.fireHexPotionId, 1, 127)
+            .add("general.televitalityPotionId", Config.televitalityPotionId, 1, 127)
+            .add("general.instabilityPotionId", Config.instabilityPotionId, 1, 127)
+            .add("general.voidfirePotionId", Config.voidfirePotionId, 1, 127)
+            .add("general.stoneAffinityPotionId", Config.stoneAffinityPotionId, 1, 127)
+            .add("general.blessingOfTheBuilderPotionId", Config.blessingOfTheBuilderPotionId, 1, 127)
+            .add("general.blessingOfTheGiverPotionId", Config.blessingOfTheGiverPotionId, 1, 127)
+            .add("general.gildedTouchPotionId", Config.gildedTouchPotionId, 1, 127)
+            .add("general.divineBarrierPotionId", Config.divineBarrierPotionId, 1, 127)
+            .add("general.curseOfTheHarmPotionId", Config.curseOfTheHarmPotionId, 1, 127)
+            .add("general.curseOfTheDrowningPotionId", Config.curseOfTheDrowningPotionId, 1, 127)
+            .add("general.curseOfUndeathPotionId", Config.curseOfUndeathPotionId, 1, 127)
+            .add("general.curseOfTheLightningPotionId", Config.curseOfTheLightningPotionId, 1, 127)
+            .add("general.mindburnPotionId", Config.mindburnPotionId, 1, 127)
+            .add("general.levitationPotionId", Config.levitationPotionId, 1, 127)
+            .add("general.slowFallingPotionId", Config.slowFallingPotionId, 1, 127)
+            .add("general.infernalCrownPotionId", Config.infernalCrownPotionId, 1, 127)
+            .add("general.resisteelSlowPotionId", Config.resisteelSlowPotionId, 1, 127)
+            .add("general.resisteelDamagePotionId", Config.resisteelDamagePotionId, 1, 127)
+            .add("general.morgensternSlowPotionId", Config.morgensternSlowPotionId, 1, 127)
+            .add("general.wardensMightPotionId", Config.wardensMightPotionId, 1, 127)
             .add("general.leechingTouchPotionId", Config.leechingTouchPotionId, 1, 127)
             .add("general.defenceBoostPotionId", Config.defenceBoostPotionId, 1, 127)
             .add("general.crumblingImmunityPotionId", Config.crumblingImmunityPotionId, 1, 127)
             .add("general.pauldronPotionId", Config.pauldronPotionId, 1, 127)
+            .add("general.armorCrumblingPotionId", Config.armorCrumblingPotionId, 1, 127)
+            .add("general.hemorrhagePotionId", Config.hemorrhagePotionId, 1, 127)
+            .add("general.acidPotionId", Config.acidPotionId, 1, 127)
+            .add("general.frostbitePotionId", Config.frostbitePotionId, 1, 127)
+            .add("general.frostbiteLossPotionId", Config.frostbiteLossPotionId, 1, 127)
             .check();
         MinecraftForge.EVENT_BUS.register(new LeechingTouch(Config.leechingTouchPotionId));
         SlitherItems.register();
@@ -89,20 +133,32 @@ public class CommonProxy implements IGuiHandler {
         EntityRegistry.registerModEntity(SnapTrap.class, "snap_trap", 3, MobRewindSM.instance, 64, 3, true);
         Replacements.own("mobrewindsm.snap", Snap.class, SnapBrain.wild());
         Replacements.own("mobrewindsm.snap_trap", SnapTrap.class, SnapBrain.trap());
-        if (Config.snaps) {
-            EntityRegistry.addSpawn(
-                Snap.class,
-                20,
-                3,
-                5,
-                EnumCreatureType.monster,
-                BiomeGenBase.desert,
-                BiomeGenBase.desertHills);
-        }
-
         TrawlerItems.register();
         SilkBlock.register();
         GraveRitual.register();
+        LivingArmor.register();
+        WildMobs.register();
+        Burrowers.register();
+        Cold.register();
+        NetherGear.register();
+        if (DeferredContent.RELICS || DeferredContent.TOTEMS) Relics.register();
+        Steel.register();
+        DeepAlloy.register();
+        Forests.register();
+        Swamps.register();
+        Quakes.register();
+        Raider.register();
+        Istukan.register();
+        StoneCircle.register();
+        Oceans.register();
+        Tranquility.register();
+        BlaringHorn.register();
+        Inferno.register();
+        OuterEnd.register();
+        if (Config.achievements) Achievements.register();
+        Endorah.register();
+        ToolCoatings.register();
+        WretchedGear.register();
         GameRegistry.registerBlock(BreacherSkull.BLOCK, "breacher_skull");
         EntityRegistry.registerModEntity(Breacher.class, "breacher", 12, MobRewindSM.instance, 64, 3, true);
         EntityRegistry
@@ -114,7 +170,7 @@ public class CommonProxy implements IGuiHandler {
             -11772606,
             -14147303,
             Breacher::new,
-            () -> Config.breachers);
+            () -> Config.spawnEggs && Config.breachers);
         GameRegistry.registerItem(breacherEgg, "breacher_spawn_egg");
         breacherEgg.registerDispenserBehavior();
         EntityRegistry.registerModEntity(Dragger.class, "dragger", 11, MobRewindSM.instance, 64, 3, true);
@@ -125,27 +181,20 @@ public class CommonProxy implements IGuiHandler {
             -11716565,
             -14873074,
             Dragger::new,
-            () -> Config.draggers);
+            () -> Config.spawnEggs && Config.draggers);
         GameRegistry.registerItem(draggerEgg, "dragger_spawn_egg");
         draggerEgg.registerDispenserBehavior();
         BlockCooldown.register();
         MinecraftForge.EVENT_BUS.register(new BlockCooldown());
         MinecraftForge.EVENT_BUS.register(new TrawlerWorld.Events());
         MinecraftForge.EVENT_BUS.register(new ShellEffects());
-        NetworkRegistry.INSTANCE.registerGuiHandler(MobRewindSM.instance, this);
+        if (Config.workshop) NetworkRegistry.INSTANCE.registerGuiHandler(MobRewindSM.instance, this);
         EntityRegistry.registerModEntity(Trawler.class, "trawler", 4, MobRewindSM.instance, 64, 3, true);
         Replacements.own("mobrewindsm.trawler", Trawler.class, TrawlerBrain.BEHAVIOR);
-        if (Config.trawlers) {
-            for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
-                if (biome == BiomeGenBase.mesa || biome != null && biome.biomeID == 165)
-                    EntityRegistry.addSpawn(Trawler.class, 10, 1, 1, EnumCreatureType.monster, biome);
-            }
-        }
-
         WrongDeepslate.register();
         Flores.register();
         Invulnerite.register();
-        if (Config.tunnelGores) GoreLairs.register();
+        if (Config.tunnelGores && Config.tunnelGoreLairs && Config.wrongDeepslate) GoreLairs.register();
         EntityRegistry.registerModEntity(TunnelGore.class, "tunnel_gore", 5, MobRewindSM.instance, 256, 3, true);
         Replacements.own("mobrewindsm.tunnel_gore", TunnelGore.class, TunnelGore.BRAIN);
         ItemMobSpawnEgg goreEgg = new ItemMobSpawnEgg(
@@ -154,19 +203,13 @@ public class CommonProxy implements IGuiHandler {
             -15330025,
             -12501181,
             TunnelGore::new,
-            () -> Config.tunnelGores);
+            () -> Config.spawnEggs && Config.tunnelGores);
         GameRegistry.registerItem(goreEgg, "tunnel_gore_spawn_egg");
         goreEgg.registerDispenserBehavior();
         if (Config.tunnelGores) MinecraftForge.EVENT_BUS.register(new GoreMining());
 
         if (!Config.slithers) return;
         MinecraftForge.EVENT_BUS.register(this);
-        // Both modern swamp variants mapped to these two biomes in the original project.
-        for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
-            if (biome == null || (biome.biomeID != 6 && biome.biomeID != 134)) continue;
-            EntityRegistry.addSpawn(Slither.class, 120, 1, 3, EnumCreatureType.monster, biome);
-            EntityRegistry.addSpawn(SlitherMatriarch.class, 80, 1, 1, EnumCreatureType.monster, biome);
-        }
         MobRewindSM.debug("Registered Slither family");
     }
 

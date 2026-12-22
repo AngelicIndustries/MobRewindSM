@@ -1,0 +1,578 @@
+{
+ "habitats": {
+  "SM Overworld": {
+   "mobrewindsm.bowlder": "34 1-1 y<168",
+   "mobrewindsm.breacher": "10 1-1",
+   "mobrewindsm.eater": "60 1-3 y=129-167",
+   "mobrewindsm.gorger": "30 1-2 y=109-167",
+   "mobrewindsm.wrought": "34 1-1 y<128",
+   "mobrewindsm.dragger": "14 1-1"
+  }
+ },
+ "biomes": {
+  "Abyssal Alleys": [
+   "SM Overworld"
+  ],
+  "Aeropelago": [
+   "SM Overworld"
+  ],
+  "Alpha Grove": [
+   "SM Overworld"
+  ],
+  "Alpine Ascendancy": [
+   "SM Overworld"
+  ],
+  "Alpine Ascendancy River": [
+   "SM Overworld"
+  ],
+  "Ancient Delta": [
+   "SM Overworld"
+  ],
+  "Arctic Arches": [
+   "SM Overworld"
+  ],
+  "Arid Arboretum": [
+   "SM Overworld"
+  ],
+  "Ashen Woodland": [
+   "SM Overworld"
+  ],
+  "Autumnal Maple Forest": [
+   "SM Overworld"
+  ],
+  "Badlands Balconies": [
+   "SM Overworld",
+   {
+    "mobrewindsm.trawler": "10 1-1 surface",
+    "mobrewindsm.viruleon": "100 1-1"
+   }
+  ],
+  "Badlands Balconies River": [
+   "SM Overworld"
+  ],
+  "Bamboo Basin": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2",
+    "mobrewindsm.dangle": "50 1-1 surface"
+   }
+  ],
+  "Bamboo Forest (RU)": [
+   "SM Overworld"
+  ],
+  "Baobab Savanna": [
+   "SM Overworld"
+  ],
+  "Bare Boulderfields": [
+   "SM Overworld"
+  ],
+  "Bayou (RU)": [
+   "SM Overworld"
+  ],
+  "Bioshroom Caves": [
+   "SM Overworld"
+  ],
+  "Black Forest": [
+   "SM Overworld",
+   {
+    "mobrewindsm.glowin": "12 1-2 surface"
+   }
+  ],
+  "Blackstone Basin": [
+   "SM Overworld"
+  ],
+  "Blackwood Taiga": [
+   "SM Overworld"
+  ],
+  "Boreal Taiga": [
+   "SM Overworld"
+  ],
+  "Canopy Cascades": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Carving Creaks": [
+   "SM Overworld",
+   {
+    "mobrewindsm.trawler": "10 1-1 surface",
+    "mobrewindsm.viruleon": "100 1-1"
+   }
+  ],
+  "Chalk Cliffs": [
+   "SM Overworld"
+  ],
+  "Clover Plains": [
+   "SM Overworld"
+  ],
+  "Cold Boreal Taiga": [
+   "SM Overworld"
+  ],
+  "Cold River": [
+   "SM Overworld"
+  ],
+  "Cold Steppe": [
+   "SM Overworld"
+  ],
+  "Coral Ocean": [
+   "SM Overworld"
+  ],
+  "Corrupted Wastes": [
+   {
+    "mobrewindsm.hellamander": "16 1-2 y=31-40"
+   }
+  ],
+  "Crimson Forest (Tartarus)": [
+   {
+    "mobrewindsm.crimlin": "10 1-2"
+   }
+  ],
+  "Desert Dunes": [
+   "SM Overworld",
+   {
+    "mobrewindsm.viruleon": "100 1-1",
+    "mobrewindsm.quake": "1 1-2 sky",
+    "mobrewindsm.snap": "20 3-5 sky"
+   }
+  ],
+  "Dripstone Caves": [
+   "SM Overworld",
+   {
+    "mobrewindsm.blare": "120 1-1"
+   }
+  ],
+  "Dry Bushland": [
+   "SM Overworld"
+  ],
+  "Eucalyptus Forest (RU)": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Fen (RU)": [
+   "SM Overworld"
+  ],
+  "Fern Fissures": [
+   "SM Overworld"
+  ],
+  "Flaming Hellscapes": [
+   {
+    "mobrewindsm.hellamander": "16 1-2 y=31-40"
+   }
+  ],
+  "Flower Fields": [
+   "SM Overworld"
+  ],
+  "Flowering Forest": [
+   "SM Overworld"
+  ],
+  "Foliage Fortress Inner": [
+   "SM Overworld"
+  ],
+  "Foliage Fortress Inner River": [
+   "SM Overworld"
+  ],
+  "Foliage Fortress Middle": [
+   "SM Overworld"
+  ],
+  "Foliage Fortress Middle River": [
+   "SM Overworld"
+  ],
+  "Foliage Fortress Outer": [
+   "SM Overworld"
+  ],
+  "Forest Sinkhole": [
+   "SM Overworld"
+  ],
+  "Fossilized Fenlands": [
+   "SM Overworld"
+  ],
+  "Frosty Fingers": [
+   "SM Overworld",
+   {
+    "mobrewindsm.frost": "22 1-2 sky",
+    "mobrewindsm.freeze": "10 1-1 sky"
+   }
+  ],
+  "Frozen Fungi": [
+   "SM Overworld"
+  ],
+  "Frozen Fungi River": [
+   "SM Overworld"
+  ],
+  "Frozen Ocean": [
+   "SM Overworld",
+   {
+    "mobrewindsm.krill": "14 3-6"
+   }
+  ],
+  "Frozen Pine Taiga": [
+   "SM Overworld"
+  ],
+  "Frozen River": [
+   "SM Overworld"
+  ],
+  "Frozen Sinkhole": [
+   "SM Overworld"
+  ],
+  "Fungal Fen": [
+   "SM Overworld"
+  ],
+  "Glistering Meadow": [
+   "SM Overworld"
+  ],
+  "Gloomy Gorge": [
+   "SM Overworld"
+  ],
+  "Gloomy Gorge River": [
+   "SM Overworld"
+  ],
+  "Golden Desert Spikes": [
+   "SM Overworld",
+   {
+    "mobrewindsm.viruleon": "100 1-1",
+    "mobrewindsm.quake": "1 1-2 sky",
+    "mobrewindsm.snap": "20 3-5 sky"
+   }
+  ],
+  "Grassland (RU)": [
+   "SM Overworld"
+  ],
+  "Grassy Beach": [
+   "SM Overworld"
+  ],
+  "Gravel Beach": [
+   "SM Overworld"
+  ],
+  "Highland Fields": [
+   "SM Overworld"
+  ],
+  "Hyacinth Deeps": [
+   "SM Overworld"
+  ],
+  "Iceberg Ocean": [
+   "SM Overworld",
+   {
+    "mobrewindsm.krill": "14 3-6"
+   }
+  ],
+  "Icy Heights": [
+   "SM Overworld"
+  ],
+  "Icy Incisions": [
+   "SM Overworld"
+  ],
+  "Infernal Holt": [
+   "SM Overworld"
+  ],
+  "Inferno": [
+   "SM Overworld"
+  ],
+  "Inferno Isles": [
+   "SM Overworld"
+  ],
+  "Joshua Desert": [
+   "SM Overworld"
+  ],
+  "Jungle Sinkhole": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Lush Caves": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Lush Loops": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Lush Loops River": [
+   "SM Overworld"
+  ],
+  "Magnolia Woodland": [
+   "SM Overworld"
+  ],
+  "Mangrove Swamp": [
+   "SM Overworld",
+   {
+    "mobrewindsm.slither": "120 1-3 surface",
+    "mobrewindsm.slither_matriarch": "80 1-1 surface"
+   }
+  ],
+  "Maple Forest": [
+   "SM Overworld"
+  ],
+  "Marine Monoliths": [
+   "SM Overworld"
+  ],
+  "Marsh (RU)": [
+   "SM Overworld"
+  ],
+  "Mesa Monuments": [
+   "SM Overworld",
+   {
+    "mobrewindsm.trawler": "10 1-1 surface",
+    "mobrewindsm.viruleon": "100 1-1"
+   }
+  ],
+  "Mountain Mirrors": [
+   "SM Overworld"
+  ],
+  "Mountain Mirrors River": [
+   "SM Overworld"
+  ],
+  "Muddy River": [
+   "SM Overworld"
+  ],
+  "Murky Marshlands": [
+   "SM Overworld",
+   {
+    "mobrewindsm.gadlisk": "12 1-2 surface",
+    "mobrewindsm.slither": "120 1-3 surface",
+    "mobrewindsm.slither_matriarch": "80 1-1 surface"
+   }
+  ],
+  "Mycotoxic Undergrowth": [
+   "SM Overworld"
+  ],
+  "Oasis (Origen)": [
+   "SM Overworld"
+  ],
+  "Old Growth Bayou": [
+   "SM Overworld"
+  ],
+  "Old Growth Boreal Taiga": [
+   "SM Overworld"
+  ],
+  "Old Growth Forest": [
+   "SM Overworld"
+  ],
+  "Old Growth Golden Boreal Taiga": [
+   "SM Overworld"
+  ],
+  "Orchard (RU)": [
+   "SM Overworld"
+  ],
+  "Outback (RU)": [
+   "SM Overworld"
+  ],
+  "Overgrown Cliffs": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Palm Beach": [
+   "SM Overworld"
+  ],
+  "Pillow Plains Inner": [
+   "SM Overworld"
+  ],
+  "Pillow Plains Middle": [
+   "SM Overworld"
+  ],
+  "Pillow Plains Outer": [
+   "SM Overworld"
+  ],
+  "Pine Slopes": [
+   "SM Overworld"
+  ],
+  "Pine Taiga": [
+   "SM Overworld"
+  ],
+  "Poppy Fields": [
+   "SM Overworld"
+  ],
+  "Prairie (RU)": [
+   "SM Overworld"
+  ],
+  "Prismachasm": [
+   "SM Overworld"
+  ],
+  "Rainforest (RU)": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Redwoods": [
+   "SM Overworld"
+  ],
+  "Rocky Reef": [
+   "SM Overworld"
+  ],
+  "Rocky Refuge": [
+   "SM Overworld"
+  ],
+  "Saguaro Desert": [
+   "SM Overworld"
+  ],
+  "Sakura Streams": [
+   "SM Overworld"
+  ],
+  "Salt Flats": [
+   "SM Overworld"
+  ],
+  "Sandy Splits": [
+   "SM Overworld"
+  ],
+  "Scarlet Sanctuary": [
+   "SM Overworld"
+  ],
+  "Scarlet Sanctuary River": [
+   "SM Overworld"
+  ],
+  "Secluded Valley": [
+   "SM Overworld"
+  ],
+  "Secluded Valley Outer": [
+   "SM Overworld"
+  ],
+  "Shale Beach": [
+   "SM Overworld"
+  ],
+  "Shrubland (RU)": [
+   "SM Overworld"
+  ],
+  "Silver Birch Forest": [
+   "SM Overworld",
+   {
+    "mobrewindsm.serene": "20 1-2 surface"
+   }
+  ],
+  "Sinkhole Rim": [
+   "SM Overworld"
+  ],
+  "Sky Donut": [
+   "SM Overworld"
+  ],
+  "Snowy Meadow": [
+   "SM Overworld"
+  ],
+  "Snowy Mountains": [
+   "SM Overworld"
+  ],
+  "Snowy Spires": [
+   "SM Overworld"
+  ],
+  "Sparse Rainforest": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Sparse Redwoods": [
+   "SM Overworld"
+  ],
+  "Spires": [
+   "SM Overworld"
+  ],
+  "Stonegate Seas": [
+   "SM Overworld"
+  ],
+  "Tall Timberland": [
+   "SM Overworld"
+  ],
+  "Temperate Beach": [
+   "SM Overworld"
+  ],
+  "Temperate Deep Ocean": [
+   "SM Overworld"
+  ],
+  "Temperate Ocean": [
+   "SM Overworld",
+   {
+    "mobrewindsm.krill": "14 3-6"
+   }
+  ],
+  "Temperate River": [
+   "SM Overworld"
+  ],
+  "Temperate Sea Arches": [
+   "SM Overworld"
+  ],
+  "Terracotta Tombs": [
+   "SM Overworld"
+  ],
+  "Torrid Crags": [
+   {
+    "mobrewindsm.hellamander": "16 1-2 y=31-40"
+   }
+  ],
+  "Towering Cliffs": [
+   "SM Overworld"
+  ],
+  "Tropical Deep Ocean": [
+   "SM Overworld"
+  ],
+  "Tropical Ocean": [
+   "SM Overworld"
+  ],
+  "Tropical River": [
+   "SM Overworld"
+  ],
+  "Tropics (RU)": [
+   "SM Overworld",
+   {
+    "mobrewindsm.carniflore": "60 1-1",
+    "mobrewindsm.zombiflore": "20 1-2"
+   }
+  ],
+  "Tundra (RU)": [
+   "SM Overworld"
+  ],
+  "Tundra Tracks": [
+   "SM Overworld"
+  ],
+  "Verdant River": [
+   "SM Overworld"
+  ],
+  "Verdant Valleys": [
+   "SM Overworld"
+  ],
+  "Vertical Jungle River": [
+   "SM Overworld"
+  ],
+  "Vertical Vistas": [
+   "SM Overworld"
+  ],
+  "Vertical Vistas River": [
+   "SM Overworld"
+  ],
+  "Vine Vault": [
+   "SM Overworld"
+  ],
+  "Watery Wilds": [
+   "SM Overworld"
+  ],
+  "White Wallows": [
+   "SM Overworld"
+  ],
+  "Willow Forest": [
+   "SM Overworld"
+  ],
+  "Windswept Maple Forest": [
+   "SM Overworld"
+  ],
+  "Wisteria Grove": [
+   "SM Overworld"
+  ]
+ }
+}

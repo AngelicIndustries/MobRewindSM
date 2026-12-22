@@ -1,0 +1,104 @@
+package industries.angelic.mobrewindsm.common.endorah;
+
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.DamageSource;
+import net.minecraft.world.World;
+
+import industries.angelic.mobrewindsm.common.ModernSound;
+
+public final class Body extends Endorah {
+
+    private final Endorah[] heads = new Endorah[3];
+    private final NBTTagCompound[] pending = new NBTTagCompound[3];
+    private final int[] growth = new int[3];
+    private boolean collapsed;
+
+    public Body(World world) {
+        super(world, 3.6F, 5.5F);
+    }
+
+    boolean alive(int slot) {
+        return heads[slot] != null && heads[slot].isEntityAlive();
+    }
+
+    void regenerate(int ticks, int amplifier) {
+        addPotionEffect(new PotionEffect(Potion.regeneration.id, ticks, amplifier));
+        for (Endorah head : heads) if (head != null && head.isEntityAlive())
+            head.addPotionEffect(new PotionEffect(Potion.regeneration.id, ticks, amplifier));
+    }
+
+    void link() {
+        double yaw = Math.toRadians(rotationYaw);
+        for (int i = 0; i < 3; i++) {
+            if (heads[i] != null && !alive(i)) {
+                heads[i] = null;
+                if (i != 0) growth[i] = 660;
+            }
+            if (growth[i] > 0 && --growth[i] > 0) continue;
+            double offset = i == 0 ? 0 : i == 1 ? 3.4 : -3.4;
+            double x = posX + Math.cos(yaw) * offset, y = posY + (i == 0 ? 5.7 : 5.5),
+                z = posZ + Math.sin(yaw) * offset;
+            if (heads[i] == null) {
+                Endorah head = i == 0 ? new Main(worldObj) : i == 1 ? new Melee(worldObj) : new Ranged(worldObj);
+                head.body = this;
+                if (pending[i] != null) head.readFromNBT(pending[i]);
+                else if (i != 0) head.start(Combat.Action.BIRTH);
+                head.setLocationAndAngles(x, y, z, rotationYaw, 0);
+                if (!worldObj.spawnEntityInWorld(head)) continue;
+                if (pending[i] == null && i != 0) head.playSound(ModernSound.DRAGON_ROAR.id, 2, .75F);
+                heads[i] = head;
+                pending[i] = null;
+            } else heads[i].setPosition(x, y, z);
+        }
+    }
+
+    void collapse(DamageSource source) {
+        if (collapsed) return;
+        collapsed = true;
+        setHealth(0);
+        onDeath(source);
+    }
+
+    @Override
+    public void onDeath(DamageSource source) {
+        if (!worldObj.isRemote) {
+            for (Endorah head : heads) if (head != null && head.isEntityAlive()) {
+                if (collapsed) head.setDead();
+                else head.release();
+            }
+        }
+        super.onDeath(source);
+    }
+
+    @Override
+    public void setDead() {
+        if (heads != null) for (Endorah head : heads) if (head != null) head.setDead();
+        super.setDead();
+    }
+
+    @Override
+    public void writeEntityToNBT(NBTTagCompound tag) {
+        super.writeEntityToNBT(tag);
+        for (int i = 0; i < 3; i++) {
+            if (alive(i)) {
+                NBTTagCompound saved = new NBTTagCompound();
+                heads[i].writeToNBT(saved);
+                tag.setTag("Head" + i, saved);
+            } else if (pending[i] != null) tag.setTag("Head" + i, pending[i]);
+            else if (i != 0) tag.setInteger("Grow" + i, heads[i] != null ? 660 : growth[i]);
+        }
+    }
+
+    @Override
+    public void readEntityFromNBT(NBTTagCompound tag) {
+        super.readEntityFromNBT(tag);
+        for (int i = 0; i < 3; i++) {
+            if (heads[i] != null) heads[i].setDead();
+            heads[i] = null;
+            pending[i] = tag.hasKey("Head" + i) ? tag.getCompoundTag("Head" + i) : null;
+            growth[i] = tag.getInteger("Grow" + i);
+        }
+    }
+}

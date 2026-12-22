@@ -19,9 +19,19 @@ import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.DeferredContent;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.dragger.SilkBlock;
+import industries.angelic.mobrewindsm.common.grave.GraveRitual;
+import industries.angelic.mobrewindsm.common.steel.DeepAlloy;
+import industries.angelic.mobrewindsm.common.wild.Cold;
+import industries.angelic.mobrewindsm.common.wild.Inferno;
+import industries.angelic.mobrewindsm.common.wild.Relics;
+import industries.angelic.mobrewindsm.common.wild.ToolCoatings;
+import industries.angelic.mobrewindsm.common.wild.WildMobs;
+import industries.angelic.mobrewindsm.common.wild.WretchedGear;
 
 public final class Workshop extends BlockContainer {
 
@@ -34,7 +44,7 @@ public final class Workshop extends BlockContainer {
     private Workshop() {
         super(Material.wood);
         setBlockName("mobrewindsm.workshop");
-        setCreativeTab(CreativeTabs.tabDecorations);
+        if (Config.workshop) setCreativeTab(CreativeTabs.tabDecorations);
         setHardness(2.5F);
         setResistance(5);
         setStepSound(soundTypeWood);
@@ -62,6 +72,7 @@ public final class Workshop extends BlockContainer {
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float a, float b,
         float c) {
+        if (!Config.workshop) return false;
         if (!world.isRemote) player.openGui(MobRewindSM.instance, 0, world, x, y, z);
         return true;
     }
@@ -115,15 +126,36 @@ public final class Workshop extends BlockContainer {
 
         @Override
         public boolean isUseableByPlayer(EntityPlayer player) {
-            return worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
+            return Config.workshop && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
                 && player.getDistanceSq(xCoord + .5, yCoord + .5, zCoord + .5) <= 64;
         }
 
         @Override
         public boolean isItemValidForSlot(int slot, ItemStack stack) {
-            return stack != null
-                && (slot == 0 ? stack.getItem() == TrawlerItems.SHELL || stack.getItem() == TrawlerItems.SILK
-                    : slot == 1 && (stack.getItem() instanceof ItemArmor || SilkBlock.repairs(stack)));
+            return Config.workshop && stack != null
+                && (slot == 0
+                    ? Config.trawlerShells && stack.getItem() == TrawlerItems.SHELL
+                        || Config.draggerSilk && stack.getItem() == TrawlerItems.SILK
+                        || Config.wroughts && stack.getItem() == WildMobs.SCALE
+                        || Config.hellamanders && stack.getItem() == Inferno.SKIN
+                        || Config.crimlins && stack.getItem() == Inferno.SHRED
+                        || Config.deepAlloy && stack.getItem() == DeepAlloy.VEIN
+                        || DeferredContent.RELICS && stack.getItem() == Relics.SHELL
+                        || Config.viruleons && stack.getItem() == ToolCoatings.SACK
+                        || Config.bowlders && stack.getItem() == ToolCoatings.DUST
+                        || Config.wretches && Config.wretchedGear && stack.getItem() == WildMobs.FANG
+                        || DeferredContent.TOTEMS && stack.getItem() == GraveRitual.FLESH
+                    : slot == 1 && (Config.trawlerShells && stack.getItem() instanceof ItemArmor
+                        || Config.draggerSilk && SilkBlock.repairs(stack)
+                        || ShellEffects.canScale(stack)
+                        || ToolCoatings.canCoat(stack)
+                        || ToolCoatings.canVein(stack)
+                        || DeferredContent.RELICS && Relics.brush(stack)
+                        || ToolCoatings.canVenom(stack)
+                        || ToolCoatings.canShred(stack)
+                        || ToolCoatings.canMagma(stack)
+                        || WretchedGear.canCoat(stack)
+                        || Cold.canCoat(stack)));
         }
 
         @Override
@@ -196,7 +228,34 @@ public final class Workshop extends BlockContainer {
                 || !tile.isItemValidForSlot(1, gear)
                 || gear.stackSize != 1) return false;
             boolean silk = material.getItem() == TrawlerItems.SILK;
-            if (silk) {
+            if (material.getItem() == GraveRitual.FLESH) {
+                if (!Cold.canCoat(gear)) return false;
+                Cold.coat(gear);
+            } else if (material.getItem() == DeepAlloy.VEIN) {
+                if (!ToolCoatings.canVein(gear)) return false;
+                ToolCoatings.vein(gear);
+            } else if (DeferredContent.RELICS && material.getItem() == Relics.SHELL) {
+                if (!Relics.brush(gear)) return false;
+                Relics.coat(gear);
+            } else if (material.getItem() == ToolCoatings.SACK) {
+                if (!ToolCoatings.canVenom(gear)) return false;
+                ToolCoatings.venom(gear);
+            } else if (material.getItem() == Inferno.SKIN) {
+                if (!ToolCoatings.canMagma(gear)) return false;
+                ToolCoatings.magma(gear);
+            } else if (material.getItem() == Inferno.SHRED) {
+                if (!ToolCoatings.canShred(gear)) return false;
+                ToolCoatings.shred(gear);
+            } else if (material.getItem() == ToolCoatings.DUST) {
+                if (!ToolCoatings.canCoat(gear)) return false;
+                ToolCoatings.coat(gear);
+            } else if (material.getItem() == WildMobs.FANG) {
+                if (!WretchedGear.canCoat(gear)) return false;
+                WretchedGear.coat(gear);
+            } else if (material.getItem() == WildMobs.SCALE) {
+                if (!ShellEffects.canScale(gear)) return false;
+                ShellEffects.scale(gear);
+            } else if (silk) {
                 if (!SilkBlock.repairs(gear) || !gear.isItemDamaged()) return false;
                 gear.setItemDamage(
                     Math.max(

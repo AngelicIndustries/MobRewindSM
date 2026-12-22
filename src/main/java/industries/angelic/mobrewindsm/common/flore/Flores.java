@@ -64,7 +64,7 @@ public final class Flores {
                 -11111375,
                 -3659222,
                 Carniflore::new,
-                () -> Config.carniflores));
+                () -> Config.spawnEggs && Config.carniflores));
         egg(
             "zombiflore",
             new ItemMobSpawnEgg(
@@ -73,7 +73,7 @@ public final class Flores {
                 -11967692,
                 -9552290,
                 Zombiflore::new,
-                () -> Config.zombiflores));
+                () -> Config.spawnEggs && Config.zombiflores));
     }
 
     public static void spawns() {

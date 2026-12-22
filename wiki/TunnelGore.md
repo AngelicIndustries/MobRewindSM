@@ -49,3 +49,9 @@ Use `config/mobrewindsm/mobrewindsm.cfg` and restart after editing. Depth change
 Setting both offsets to 5 puts chamber floors at Y 5 in ordinary worlds and Y 69 in tall Biomic worlds.
 
 For example, `invulnerite=minecraft:diamond_ore` makes the three invulnerite positions release vanilla diamond ore. The slots affect the guarded chamber only. They do not change loose ores in the approach tunnel.
+
+## Wrong Deepslate building blocks
+
+Smelt Cobbled Wrong Deepslate to get Wrong Deepslate. Use a 2x2 square to progress from Wrong Deepslate to polished blocks, bricks and tiles. Smelt bricks to crack them. Stack two cobbled slabs to make a chiseled block.
+
+Cobbled, polished, brick and tile variants have stairs, slabs and walls. The cobbled slab recipe takes smelted Wrong Deepslate as in Skarrier Mobs 1.1.2. The other cobbled shapes use cobbled blocks. Et Futurum Requiem 2.7.10 provides a decorative stonecutter without a recipe interface, so use the crafting grid for these shapes. Set deepslateShapes to false to hide these decorations and remove their recipes.

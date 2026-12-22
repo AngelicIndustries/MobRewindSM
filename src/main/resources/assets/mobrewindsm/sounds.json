@@ -50,5 +50,40 @@
     "sounds": [
       "mobrewindsm:devourer_warning_two2"
     ]
+  },
+  "wretch_hurt": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:wretch_hit1",
+      "mobrewindsm:wretch_hit2",
+      "mobrewindsm:wretch_hit3"
+    ]
+  },
+  "wretch_roar": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:wretch_roar1",
+      "mobrewindsm:wretch_roar2"
+    ]
+  },
+  "wretch_death": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:wretch_death1"
+    ]
+  },
+  "wretch_bite": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:wretch_bite1"
+    ]
+  },
+  "wretch_idle": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:wretch_idle1",
+      "mobrewindsm:wretch_idle2",
+      "mobrewindsm:wretch_idle3"
+    ]
   }
 }

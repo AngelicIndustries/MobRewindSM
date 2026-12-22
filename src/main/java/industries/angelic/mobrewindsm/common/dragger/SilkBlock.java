@@ -13,6 +13,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
+import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerItems;
 
 public final class SilkBlock extends Block {
@@ -21,7 +22,7 @@ public final class SilkBlock extends Block {
         super(Material.cloth);
         setBlockTextureName("mobrewindsm:silk_block");
         setBlockName("mobrewindsm.silk_block");
-        setCreativeTab(CreativeTabs.tabBlock);
+        if (Config.draggerSilk) setCreativeTab(CreativeTabs.tabBlock);
         setStepSound(soundTypeCloth);
         setHardness(1);
     }
@@ -29,12 +30,14 @@ public final class SilkBlock extends Block {
     public static void register() {
         SilkBlock block = new SilkBlock();
         GameRegistry.registerBlock(block, "silk_block");
+        if (!Config.draggerSilk) return;
         GameRegistry.addRecipe(new ItemStack(block), "sss", "sss", "sss", 's', TrawlerItems.SILK);
         GameRegistry.addShapelessRecipe(new ItemStack(TrawlerItems.SILK, 9), block);
         MinecraftForge.EVENT_BUS.register(block);
     }
 
     public static boolean repairs(ItemStack stack) {
+        if (!Config.draggerSilk) return false;
         Item item = stack.getItem();
         return item == Items.shears || item == Items.fishing_rod
             || item == Items.iron_helmet

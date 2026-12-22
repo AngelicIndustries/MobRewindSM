@@ -20,6 +20,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.DeferredContent;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.common.grave.GraveRitual;
 
@@ -53,8 +54,22 @@ public final class InvulneriteUpgrade extends ShapelessRecipes {
             InvulneriteUpgrade.class,
             RecipeSorter.Category.SHAPELESS,
             "after:minecraft:shapeless");
+        if (DeferredContent.DECAYERITE && Config.graveConstructs && Config.breachers) GameRegistry
+            .addShapelessRecipe(new ItemStack(Decayerite.TEMPLATE), TEMPLATE, GraveRitual.BLANK, Items.nether_star);
         if (Config.graveConstructs && Config.breachers) {
             Item ingot = GameRegistry.findItem("etfuturum", "netherite_ingot");
+            Item smithing = GameRegistry.findItem("etfuturum", "netherite_upgrade_smithing_template");
+            if (smithing != null && ingot != null) GameRegistry.addRecipe(
+                new ItemStack(smithing),
+                "nnn",
+                "iti",
+                " n ",
+                'n',
+                Blocks.netherrack,
+                'i',
+                ingot,
+                't',
+                GraveRitual.BLANK);
             GameRegistry.addShapelessRecipe(
                 new ItemStack(TEMPLATE),
                 ingot == null ? Items.diamond : ingot,

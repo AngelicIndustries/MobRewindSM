@@ -45,6 +45,11 @@ public final class BlockCooldown implements IMessage, IMessageHandler<BlockCoold
         if (player instanceof EntityPlayerMP mp && mp.playerNetServerHandler != null) CHANNEL.sendTo(cooldown, mp);
     }
 
+    public static boolean active(EntityPlayer player, ItemStack stack) {
+        return player.worldObj.getTotalWorldTime() < player.getEntityData()
+            .getLong(PREFIX + Item.getIdFromItem(stack.getItem()));
+    }
+
     private void apply(EntityPlayer player) {
         player.getEntityData()
             .setLong(PREFIX + item, player.worldObj.getTotalWorldTime() + duration);

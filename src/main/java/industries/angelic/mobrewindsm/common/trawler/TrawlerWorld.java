@@ -14,11 +14,12 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.endorah.Endorah;
 
 public final class TrawlerWorld extends WorldSavedData {
 
     private static final String KEY = "mobrewindsm_progress";
-    private boolean defeated, constructDefeated;
+    private boolean defeated, constructDefeated, endorahDefeated;
 
     public static void defeatConstruct(World world) {
         TrawlerWorld data = progress(world);
@@ -47,12 +48,14 @@ public final class TrawlerWorld extends WorldSavedData {
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
+        endorahDefeated = tag.getBoolean("EndorahDefeated");
         constructDefeated = tag.getBoolean("GraveConstructDefeated");
         defeated = tag.getBoolean("WitherDefeated");
     }
 
     @Override
     public void writeToNBT(NBTTagCompound tag) {
+        tag.setBoolean("EndorahDefeated", endorahDefeated);
         tag.setBoolean("GraveConstructDefeated", constructDefeated);
         tag.setBoolean("WitherDefeated", defeated);
     }
@@ -62,7 +65,19 @@ public final class TrawlerWorld extends WorldSavedData {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public void death(LivingDeathEvent event) {
             World world = event.entityLiving.worldObj;
-            if (world.isRemote || !(event.entityLiving instanceof EntityWither)) return;
+            if (world.isRemote) return;
+            if (event.entityLiving instanceof Endorah.Main || event.entityLiving instanceof Endorah.FlyingMain) {
+                TrawlerWorld save = progress(world);
+                if (!save.endorahDefeated) {
+                    save.endorahDefeated = true;
+                    save.markDirty();
+                    MinecraftServer.getServer()
+                        .getConfigurationManager()
+                        .sendChatMsg(new ChatComponentTranslation("mobrewindsm.endorah.defeated"));
+                }
+                return;
+            }
+            if (!(event.entityLiving instanceof EntityWither)) return;
             TrawlerWorld data = progress(world);
             if (data.defeated) return;
             data.defeated = true;

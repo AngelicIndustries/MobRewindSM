@@ -64,7 +64,7 @@ public final class SnapTrap extends EntityTameable implements SnapBody {
 
     @Override
     public void onUpdate() {
-        if (!worldObj.isRemote && !Config.snaps) {
+        if (!worldObj.isRemote && (!Config.snaps || !Config.snapTraps)) {
             setDead();
             return;
         }

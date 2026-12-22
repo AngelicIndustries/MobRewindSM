@@ -22,7 +22,7 @@ public final class BreacherSkull extends Block {
         setHardness(2.5F);
         setResistance(5);
         setStepSound(soundTypeStone);
-        setCreativeTab(CreativeTabs.tabBlock);
+        if (Config.breachers) setCreativeTab(CreativeTabs.tabBlock);
         setBlockName("mobrewindsm.breacher_skull");
         setBlockTextureName("mobrewindsm:breacher_skull");
         setBlockBounds(.125F, 0, .0625F, .875F, 1, .9375F);

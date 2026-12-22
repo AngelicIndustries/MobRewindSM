@@ -88,7 +88,7 @@ public final class Snap extends EntityMob implements SnapBody {
 
     @Override
     protected void dropFewItems(boolean player, int looting) {
-        if (rand.nextInt(5) == 0) dropItem(SnapEgg.ITEM, 1);
+        if (Config.snapTraps && rand.nextInt(5) == 0) dropItem(SnapEgg.ITEM, 1);
     }
 
     @Override
