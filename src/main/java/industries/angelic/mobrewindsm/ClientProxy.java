@@ -29,6 +29,7 @@ import industries.angelic.mobrewindsm.client.GraveParticles;
 import industries.angelic.mobrewindsm.client.GrowlShakes;
 import industries.angelic.mobrewindsm.client.LayerRenderer;
 import industries.angelic.mobrewindsm.client.LivingModels;
+import industries.angelic.mobrewindsm.client.QuakeCamera;
 import industries.angelic.mobrewindsm.client.RenderBurrower;
 import industries.angelic.mobrewindsm.client.RenderDragger;
 import industries.angelic.mobrewindsm.client.RenderDripstone;
@@ -99,8 +100,11 @@ public final class ClientProxy extends CommonProxy {
     }
 
     @Optional.Method(modid = "anextratouch")
-    private void registerShakes() {
-        MinecraftForge.EVENT_BUS.register(new GrowlShakes());
+    private void registerExtraTouch() {
+        if (Config.cameraShakes) MinecraftForge.EVENT_BUS.register(new GrowlShakes());
+        if (Config.quakes && Config.mountCamera) cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(new QuakeCamera());
     }
 
     @Override
@@ -253,7 +257,7 @@ public final class ClientProxy extends CommonProxy {
             new GeoEntityRenderer<FloreHead>(new FloreModel<>("flore_head"), .5F));
         RenderingRegistry.registerEntityRenderingHandler(Zombiflore.class, new RenderZombiflore());
         RenderingRegistry.registerEntityRenderingHandler(FloreSpit.class, new RenderSnowball(Items.slime_ball));
-        if (Config.cameraShakes && Loader.isModLoaded("anextratouch")) registerShakes();
+        if (Loader.isModLoaded("anextratouch")) registerExtraTouch();
         RenderingRegistry.registerEntityRenderingHandler(TunnelGore.class, new RenderTunnelGore());
         RenderingRegistry.registerEntityRenderingHandler(Trawler.class, new RenderTrawler());
         RenderingRegistry

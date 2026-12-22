@@ -208,7 +208,9 @@ public final class Quake extends EntityTameable {
         rotationPitch = rider.rotationPitch * .5F;
         setRotation(rotationYaw, rotationPitch);
         setAIMoveSpeed((float) getEntityAttribute(SharedMonsterAttributes.movementSpeed).getAttributeValue());
-        super.moveEntityWithHeading(0, stompTick() == 0 ? rider.moveForward : 0);
+        // A camera-relative forward press can arrive entirely on the strafe axis.
+        if (stompTick() == 0) super.moveEntityWithHeading(rider.moveStrafing, rider.moveForward);
+        else super.moveEntityWithHeading(0, 0);
     }
 
     public int stompTick() {

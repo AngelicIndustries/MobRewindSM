@@ -15,6 +15,7 @@ Edit the `general` section of `config/mobrewindsm/mobrewindsm.cfg` or use the Mo
 | `tunnelGoreLairs`, `stoneCircles` | Stops the corresponding structure from generating in new chunks. |
 | `achievements` | Disables the SM page and XP rewards. |
 | `workshop` | Disables the recipe, interface, repairs and coating bonuses. Break existing Workshops to retrieve their contents. |
+| `mountCamera` | Disables SM's steering adjustments for An Extra Touch's decoupled camera while riding a Quake. |
 | `cameraShakes` | Stops SM shakes through An Extra Touch. |
 | `dynamicLights` | Stops dynamic light from Glowins and Tunnel Gore eyes. |
 | `glowinOutlines` | Stops the Glowin outline. Night Vision still works. |

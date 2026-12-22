@@ -427,6 +427,11 @@ public final class Config {
     @RequiresMcRestart
     public static boolean quakes = true;
 
+    @Comment("Support camera-relative Quake steering with An Extra Touch and Shoulder Surfing.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean mountCamera = true;
+
     @Comment("Enable Quake Boots when Quakes are enabled.")
     @DefaultBoolean(true)
     @RequiresMcRestart

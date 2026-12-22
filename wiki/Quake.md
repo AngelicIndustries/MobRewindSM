@@ -8,7 +8,9 @@ A wild Quake checks for a target within four blocks every three seconds. It has 
 
 Feed a Quake cactus to tame it. Each cactus has a one-in-three chance of success. The owner can feed it more cactus to heal four health at a time.
 
-Right-click without cactus to ride. Turn with the camera and use forward or back to steer. Attack empty air to stomp. The server enforces a ten-second cooldown between mounted stomps. Sneak to dismount.
+Right-click without cactus to ride. Use forward, back, left and right to steer. Attack empty air to stomp. The server enforces a ten-second cooldown between mounted stomps. Sneak to dismount.
+
+With An Extra Touch's decoupled camera active in Shoulder Surfing, movement follows the camera. You can look around while stopped without turning the Quake. Set `mountCamera` to false to disable SM's extra steering support. The `cameraShakes` switch is separate.
 
 ## Quake Bones
 
