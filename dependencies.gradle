@@ -55,6 +55,11 @@ dependencies {
     implementation("industries.angelic.angellib:AngelLib:1.0.4:dev")
     implementation("industries.angelic.salamander:Salamander:c897c64-snapshot:dev")
     implementation(depEnsurerDependency)
+    shadowImplementation("com.github.makamys:MCLib:0.4") {
+        exclude group: "codechicken"
+    }
+    compileOnly("industries.angelic.anextratouch:AnExtraTouch:21a1d02-snapshot:dev") { transitive = false }
+    compileOnly("org.joml:joml:1.10.9")
 
     testImplementation("junit:junit:4.13.2")
 }

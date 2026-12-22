@@ -17,6 +17,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class SnapEgg extends Item {
 
@@ -72,7 +73,7 @@ public final class SnapEgg extends Item {
         if (!world.spawnEntityInWorld(trap)) return false;
         if (!player.capabilities.isCreativeMode) --stack.stackSize;
         ((WorldServer) world).func_147487_a("explode", trap.posX, trap.posY + .1, trap.posZ, 6, .15, 0, .15, .01);
-        world.playSoundAtEntity(trap, "dig.gravel", 1, .8F);
+        world.playSoundAtEntity(trap, ModernSound.PLACE_TRAP.id, 1, .8F);
         return true;
     }
 

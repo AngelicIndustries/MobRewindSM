@@ -141,22 +141,22 @@ public class Slither extends EntityMob implements GeoEntity {
 
     @Override
     protected String getLivingSound() {
-        return "mob.silverfish.say";
+        return ModernSound.SILVERFISH_AMBIENT.id;
     }
 
     @Override
     protected String getHurtSound() {
-        return "mob.silverfish.hit";
+        return ModernSound.SILVERFISH_HURT.id;
     }
 
     @Override
     protected String getDeathSound() {
-        return "mob.silverfish.kill";
+        return ModernSound.SILVERFISH_DEATH.id;
     }
 
     @Override
     protected void func_145780_a(int x, int y, int z, Block ground) {
-        playSound("mob.silverfish.step", .15F, 1F);
+        playSound(ModernSound.SILVERFISH_STEP.id, .15F, 1F);
     }
 
     @Override

@@ -17,7 +17,9 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 
 * [Slithers and Slither Matriarchs](wiki/Slithers.md) in swamps.
 * [Snaps](wiki/Snaps.md) in deserts and Snap Eggs that place traps.
-* Spawn eggs for Slithers, Slither Matriarchs and Snaps.
+* [Trawlers](wiki/Trawlers.md) in mesas after a Wither kill.
+* Trawler Shells, the Workshop and the Crushing Pauldron.
+* Spawn eggs for all wild mobs.
 * Raw Slither, Cooked Slither and the Leeching Gland.
 
 ## Dependencies
@@ -33,6 +35,8 @@ Install Mob Rewind: SM and these dependencies on both the client and server.
 
 On the client, Dep Ensurer reads assets from [Skarrier Mobs 1.1.2 for Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs/files/9296241) at runtime.
 Dedicated servers do not need the original jar.
+
+The client downloads the Minecraft 1.20.1 sounds it needs from Mojang using the bundled [MCLib Asset Director](https://github.com/makamys/MCLib/wiki/AssetDirector). If an event is missing, SM uses a 1.7.10 sound.
 
 ## Building
 

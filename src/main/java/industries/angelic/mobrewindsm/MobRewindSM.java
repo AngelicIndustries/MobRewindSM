@@ -8,8 +8,10 @@ import org.apache.logging.log4j.Logger;
 import cpw.mods.fml.common.MissingModsException;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
+import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.versioning.VersionParser;
+import industries.angelic.mobrewindsm.client.ModernSounds;
 
 @Mod(
     modid = MobRewindSM.MODID,
@@ -45,6 +47,12 @@ public class MobRewindSM {
             throw new MissingModsException(
                 Collections.singleton(VersionParser.parseVersionReference("behavioral@[2ea3377-snapshot]")));
         }
+    }
+
+    @Mod.EventHandler
+    public void construct(FMLConstructionEvent event) {
+        if (event.getSide()
+            .isClient()) new ModernSounds();
     }
 
     @Mod.EventHandler

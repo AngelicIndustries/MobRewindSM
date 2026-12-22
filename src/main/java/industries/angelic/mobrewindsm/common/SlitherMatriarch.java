@@ -63,9 +63,9 @@ public final class SlitherMatriarch extends Slither {
         ++action;
         if (action == 1) {
             triggerAnim("action", "summon");
-            playSound("mob.silverfish.kill", 2.4F, .4F);
+            playSound(ModernSound.SILVERFISH_DEATH.id, 2.4F, .4F);
         }
-        if (action == 11 || action == 21) playSound("mob.silverfish.kill", 2.4F, action == 11 ? .5F : .6F);
+        if (action == 11 || action == 21) playSound(ModernSound.SILVERFISH_DEATH.id, 2.4F, action == 11 ? .5F : .6F);
         if (action == 30) {
             int count = 2 + rand.nextInt(2);
             for (int i = 0; i < count; i++) spawnChild(true);

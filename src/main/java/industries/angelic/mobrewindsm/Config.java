@@ -41,5 +41,28 @@ public final class Config {
     @RequiresMcRestart
     public static int leechingTouchPotionId = 117;
 
+    @Comment("Enable Trawlers, including their eggs and natural spawns.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean trawlers = true;
+
+    @Comment("Potion ID for Defence Boost. Use the same ID on the client and server.")
+    @DefaultInt(118)
+    @RangeInt(min = 1, max = 127)
+    @RequiresMcRestart
+    public static int defenceBoostPotionId = 118;
+
+    @Comment("Potion ID for Armor Crumbling Immunity. Use the same ID on the client and server.")
+    @DefaultInt(119)
+    @RangeInt(min = 1, max = 127)
+    @RequiresMcRestart
+    public static int crumblingImmunityPotionId = 119;
+
+    @Comment("Potion ID for Pauldron Armor Boost. Use the same ID on the client and server.")
+    @DefaultInt(120)
+    @RangeInt(min = 1, max = 127)
+    @RequiresMcRestart
+    public static int pauldronPotionId = 120;
+
     private Config() {}
 }

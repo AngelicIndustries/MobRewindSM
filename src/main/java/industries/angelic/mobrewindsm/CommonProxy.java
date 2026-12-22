@@ -1,6 +1,8 @@
 package industries.angelic.mobrewindsm;
 
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
@@ -10,6 +12,8 @@ import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.network.IGuiHandler;
+import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import industries.angelic.behavioral.entity.PotionSlots;
 import industries.angelic.behavioral.host.Replacements;
@@ -22,8 +26,27 @@ import industries.angelic.mobrewindsm.common.snap.Snap;
 import industries.angelic.mobrewindsm.common.snap.SnapBrain;
 import industries.angelic.mobrewindsm.common.snap.SnapEgg;
 import industries.angelic.mobrewindsm.common.snap.SnapTrap;
+import industries.angelic.mobrewindsm.common.trawler.BlockCooldown;
+import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
+import industries.angelic.mobrewindsm.common.trawler.Trawler;
+import industries.angelic.mobrewindsm.common.trawler.TrawlerBrain;
+import industries.angelic.mobrewindsm.common.trawler.TrawlerItems;
+import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
+import industries.angelic.mobrewindsm.common.trawler.Workshop;
 
-public class CommonProxy {
+public class CommonProxy implements IGuiHandler {
+
+    @Override
+    public Workshop.Menu getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        return id == 0 && world.getTileEntity(x, y, z) instanceof Workshop.Inventory tile
+            ? new Workshop.Menu(player, tile)
+            : null;
+    }
+
+    @Override
+    public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        return null;
+    }
 
     public void preInit(FMLPreInitializationEvent event) {
         try {
@@ -34,6 +57,9 @@ public class CommonProxy {
         PotionSlots.ensureCapacity(128);
         new PotionSlots("config/mobrewindsm/mobrewindsm.cfg")
             .add("general.leechingTouchPotionId", Config.leechingTouchPotionId, 1, 127)
+            .add("general.defenceBoostPotionId", Config.defenceBoostPotionId, 1, 127)
+            .add("general.crumblingImmunityPotionId", Config.crumblingImmunityPotionId, 1, 127)
+            .add("general.pauldronPotionId", Config.pauldronPotionId, 1, 127)
             .check();
         MinecraftForge.EVENT_BUS.register(new LeechingTouch(Config.leechingTouchPotionId));
         SlitherItems.register();
@@ -57,6 +83,21 @@ public class CommonProxy {
                 EnumCreatureType.monster,
                 BiomeGenBase.desert,
                 BiomeGenBase.desertHills);
+        }
+
+        TrawlerItems.register();
+        BlockCooldown.register();
+        MinecraftForge.EVENT_BUS.register(new BlockCooldown());
+        MinecraftForge.EVENT_BUS.register(new TrawlerWorld.Events());
+        MinecraftForge.EVENT_BUS.register(new ShellEffects());
+        NetworkRegistry.INSTANCE.registerGuiHandler(MobRewindSM.instance, this);
+        EntityRegistry.registerModEntity(Trawler.class, "trawler", 4, MobRewindSM.instance, 64, 3, true);
+        Replacements.own("mobrewindsm.trawler", Trawler.class, TrawlerBrain.BEHAVIOR);
+        if (Config.trawlers) {
+            for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
+                if (biome == BiomeGenBase.mesa || biome != null && biome.biomeID == 165)
+                    EntityRegistry.addSpawn(Trawler.class, 10, 1, 1, EnumCreatureType.monster, biome);
+            }
         }
 
         if (!Config.slithers) return;

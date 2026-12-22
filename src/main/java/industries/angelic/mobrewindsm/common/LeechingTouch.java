@@ -33,7 +33,7 @@ public final class LeechingTouch extends Potion {
         if (effect == null) return;
         // 1.7.10 has no attack strength meter, so use the successful hurt event.
         player.heal(1F + effect.getAmplifier());
-        event.entityLiving.worldObj.playSoundAtEntity(event.entityLiving, "mob.silverfish.hit", 0.3F, 0.6F);
+        event.entityLiving.worldObj.playSoundAtEntity(event.entityLiving, ModernSound.SILVERFISH_HURT.id, 0.3F, 0.6F);
     }
 
     @Override

@@ -13,6 +13,7 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.util.GeckoLibUtil;
 
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Snap extends EntityMob implements SnapBody {
 
@@ -102,12 +103,12 @@ public final class Snap extends EntityMob implements SnapBody {
 
     @Override
     protected String getHurtSound() {
-        return "mob.silverfish.hit";
+        return ModernSound.SILVERFISH_HURT.id;
     }
 
     @Override
     protected String getDeathSound() {
-        return "mob.silverfish.kill";
+        return ModernSound.SILVERFISH_DEATH.id;
     }
 
     @Override
