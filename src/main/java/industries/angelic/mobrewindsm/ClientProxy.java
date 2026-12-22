@@ -12,10 +12,12 @@ import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import industries.angelic.mobrewindsm.client.GrowlShakes;
 import industries.angelic.mobrewindsm.client.RenderTrawler;
+import industries.angelic.mobrewindsm.client.RenderTunnelGore;
 import industries.angelic.mobrewindsm.client.RuntimeModel;
 import industries.angelic.mobrewindsm.client.WorkshopScreen;
 import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherMatriarch;
+import industries.angelic.mobrewindsm.common.gore.TunnelGore;
 import industries.angelic.mobrewindsm.common.snap.Snap;
 import industries.angelic.mobrewindsm.common.snap.SnapTrap;
 import industries.angelic.mobrewindsm.common.trawler.Trawler;
@@ -38,6 +40,7 @@ public final class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         if (Loader.isModLoaded("anextratouch")) registerShakes();
+        RenderingRegistry.registerEntityRenderingHandler(TunnelGore.class, new RenderTunnelGore());
         RenderingRegistry.registerEntityRenderingHandler(Trawler.class, new RenderTrawler());
         RenderingRegistry
             .registerEntityRenderingHandler(Snap.class, new GeoEntityRenderer<Snap>(new RuntimeModel<>("snap"), 0));

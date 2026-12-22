@@ -64,5 +64,57 @@ public final class Config {
     @RequiresMcRestart
     public static int pauldronPotionId = 120;
 
+    @Comment("Enable Tunnel Gores, their spawn eggs and their underground lairs.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean tunnelGores = true;
+
+    @Comment("Allow regular damage and replace the Netherite puzzle with a burrowing boss that hunts players.")
+    @DefaultBoolean(false)
+    @RequiresMcRestart
+    public static boolean tunnelGoreBoss = false;
+
+    @Comment("Warning calls on detection in boss mode. Zero charges on sight.")
+    @DefaultInt(2)
+    @RangeInt(min = 0, max = 10)
+    @RequiresMcRestart
+    public static int tunnelGoreWarnings = 2;
+
+    @Comment("Extra ticks after the last warning sound before a boss charges.")
+    @DefaultInt(40)
+    @RangeInt(min = 0, max = 1200)
+    @RequiresMcRestart
+    public static int tunnelGoreChargeDelay = 40;
+
+    @Comment("Maximum health in boss mode.")
+    @DefaultInt(1000)
+    @RangeInt(min = 1, max = 1024)
+    @RequiresMcRestart
+    public static int tunnelGoreBossHealth = 1000;
+
+    @Comment("Bite damage in boss mode, before armor.")
+    @DefaultInt(30)
+    @RangeInt(min = 1, max = 1000)
+    @RequiresMcRestart
+    public static int tunnelGoreBiteDamage = 30;
+
+    @Comment("Minimum lair floor offset above the terrain bottom, or -1 for the terrain's original depth mapping.")
+    @DefaultInt(-1)
+    @RangeInt(min = -1, max = 200)
+    @RequiresMcRestart
+    public static int tunnelGoreMinDepthOffset = -1;
+
+    @Comment("Maximum lair floor offset above the terrain bottom, or -1 for the terrain's original depth mapping.")
+    @DefaultInt(-1)
+    @RangeInt(min = -1, max = 200)
+    @RequiresMcRestart
+    public static int tunnelGoreMaxDepthOffset = -1;
+
+    @Comment("Blocks released when the guardian dies. Use slot=modid:block@metadata. "
+        + "Slots are diamond, emerald, gold and invulnerite. Missing blocks retain their original drops.")
+    @com.gtnewhorizon.gtnhlib.config.Config.DefaultStringList({})
+    @RequiresMcRestart
+    public static String[] tunnelGoreOres = {};
+
     private Config() {}
 }

@@ -3,6 +3,8 @@ package industries.angelic.mobrewindsm.common;
 /** The same event names go into server sound packets and client Asset Director requests. */
 public enum ModernSound {
 
+    WITHER("entity.wither.ambient", "mob.wither.idle"),
+    TWINKLE("entity.firework_rocket.twinkle_far", "fireworks.twinkle_far"),
     RAVAGER_AMBIENT("entity.ravager.ambient", "mob.enderdragon.growl"),
     RAVAGER_ROAR("entity.ravager.roar", "mob.enderdragon.growl"),
     RAVAGER_HURT("entity.ravager.hurt", "mob.irongolem.hit"),

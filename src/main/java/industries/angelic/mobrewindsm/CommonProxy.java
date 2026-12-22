@@ -15,6 +15,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.IGuiHandler;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.EntityRegistry;
+import cpw.mods.fml.common.registry.GameRegistry;
+import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.behavioral.entity.PotionSlots;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.common.LeechingTouch;
@@ -22,6 +24,10 @@ import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherBrain;
 import industries.angelic.mobrewindsm.common.SlitherItems;
 import industries.angelic.mobrewindsm.common.SlitherMatriarch;
+import industries.angelic.mobrewindsm.common.gore.GoreLairs;
+import industries.angelic.mobrewindsm.common.gore.GoreMining;
+import industries.angelic.mobrewindsm.common.gore.TunnelGore;
+import industries.angelic.mobrewindsm.common.gore.WrongDeepslate;
 import industries.angelic.mobrewindsm.common.snap.Snap;
 import industries.angelic.mobrewindsm.common.snap.SnapBrain;
 import industries.angelic.mobrewindsm.common.snap.SnapEgg;
@@ -99,6 +105,21 @@ public class CommonProxy implements IGuiHandler {
                     EntityRegistry.addSpawn(Trawler.class, 10, 1, 1, EnumCreatureType.monster, biome);
             }
         }
+
+        WrongDeepslate.register();
+        if (Config.tunnelGores) GoreLairs.register();
+        EntityRegistry.registerModEntity(TunnelGore.class, "tunnel_gore", 5, MobRewindSM.instance, 256, 3, true);
+        Replacements.own("mobrewindsm.tunnel_gore", TunnelGore.class, TunnelGore.BRAIN);
+        ItemMobSpawnEgg goreEgg = new ItemMobSpawnEgg(
+            MobRewindSM.MODID,
+            "tunnel_gore",
+            -15330025,
+            -12501181,
+            TunnelGore::new,
+            () -> Config.tunnelGores);
+        GameRegistry.registerItem(goreEgg, "tunnel_gore_spawn_egg");
+        goreEgg.registerDispenserBehavior();
+        if (Config.tunnelGores) MinecraftForge.EVENT_BUS.register(new GoreMining());
 
         if (!Config.slithers) return;
         MinecraftForge.EVENT_BUS.register(this);

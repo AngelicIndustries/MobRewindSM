@@ -88,6 +88,12 @@ final class LayerData {
                     (int) number(op, 5),
                     number(op, 2));
                 case "m_171419_" -> bone.origin(number(op, 3), number(op, 2), number(op, 1));
+                case "m_171423_" -> {
+                    bone.rx = number(op, 3);
+                    bone.ry = number(op, 2);
+                    bone.rz = number(op, 1);
+                    bone.origin(number(op, 6), number(op, 5), number(op, 4));
+                }
                 case "m_171599_" -> {
                     parent.addChild(bone);
                     bones.put(name, bone);
@@ -100,7 +106,7 @@ final class LayerData {
 
     static final class Bone extends ModelRenderer {
 
-        private float x, y, z;
+        private float x, y, z, rx, ry, rz;
         float sx, sy, sz;
 
         Bone(ModelBase model) {
@@ -116,7 +122,9 @@ final class LayerData {
 
         void reset() {
             setRotationPoint(x, y, z);
-            rotateAngleX = rotateAngleY = rotateAngleZ = 0;
+            rotateAngleX = rx;
+            rotateAngleY = ry;
+            rotateAngleZ = rz;
             sx = sy = sz = 1;
         }
 

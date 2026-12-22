@@ -11,6 +11,7 @@ import industries.angelic.anextratouch.Config;
 import industries.angelic.anextratouch.handlers.client.camera.ScreenShakeManager;
 import industries.angelic.anextratouch.varinstances.configcaches.SoundShakeCache;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.gore.GoreSounds;
 
 public final class GrowlShakes {
 
@@ -23,17 +24,36 @@ public final class GrowlShakes {
         ISound sound = event.result;
         if (sound.getVolume() <= 0) return;
         ResourceLocation id = event.sound.getPositionedSoundLocation();
-        if (!ModernSound.DOMAIN.equals(id.getResourceDomain())) return;
         String path = id.getResourcePath();
-        boolean roar = ModernSound.RAVAGER_ROAR.event.equals(path);
-        if (!roar && !ModernSound.RAVAGER_AMBIENT.event.equals(path)) return;
+        boolean ravager = ModernSound.DOMAIN.equals(id.getResourceDomain())
+            && (ModernSound.RAVAGER_ROAR.event.equals(path) || ModernSound.RAVAGER_AMBIENT.event.equals(path));
+        if (!ravager && !"mobrewindsm".equals(id.getResourceDomain())) return;
         SoundShakeCache rules = AnExtraTouch.vic == null ? null : AnExtraTouch.vic.soundShakes;
         if (rules != null && (rules.getSoundShake(id.toString()) != null || rules.getSoundShake(path) != null)) return;
+        if (ravager) {
+            boolean roar = ModernSound.RAVAGER_ROAR.event.equals(path);
+            shake(
+                sound,
+                (roar ? .15F : .08F) * sound.getVolume(),
+                roar ? 32 : 20,
+                roar ? 1.6F : 1F,
+                roar ? 1.25F : .85F);
+            return;
+        }
+        switch (id.toString()) {
+            case GoreSounds.FIRST, GoreSounds.FIRST + "_a", GoreSounds.FIRST + "_b" -> shake(sound, .16F, 100, 4, 1);
+            case GoreSounds.SECOND, GoreSounds.SECOND + "_a", GoreSounds.SECOND + "_b" -> shake(sound, .48F, 100, 5, 1);
+            case GoreSounds.CHARGE -> shake(sound, .8F, 125, 6, 1);
+            case GoreSounds.HIT -> shake(sound, .32F, 32, 1.5F, 1.25F);
+        }
+    }
+
+    private static void shake(ISound sound, float intensity, float range, float seconds, float hzScale) {
         ScreenShakeManager.Slot shake = ScreenShakeManager.createDirect();
         shake.position.set(sound.getXPosF(), sound.getYPosF(), sound.getZPosF());
-        shake.trauma = (roar ? .15F : .08F) * sound.getVolume();
-        shake.radius = roar ? 32 : 20;
-        shake.lengthInSeconds = roar ? 1.6F : 1F;
-        shake.frequency = roar ? 1.25F : .85F;
+        shake.trauma = intensity;
+        shake.radius = range;
+        shake.lengthInSeconds = seconds;
+        shake.frequency = hzScale;
     }
 }

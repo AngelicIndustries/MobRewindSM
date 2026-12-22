@@ -1,0 +1,54 @@
+{
+  "devourer_warning1": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_warning_one1",
+      "mobrewindsm:devourer_warning_one2"
+    ]
+  },
+  "devourer_warning2": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_warning_two1",
+      "mobrewindsm:devourer_warning_two2"
+    ]
+  },
+  "devourer_charging": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_charging"
+    ]
+  },
+  "devourer_charge_roars": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_charge_roars1",
+      "mobrewindsm:devourer_charge_roars2",
+      "mobrewindsm:devourer_charge_roars3"
+    ]
+  },
+  "devourer_warning1_a": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_warning_one1"
+    ]
+  },
+  "devourer_warning1_b": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_warning_one2"
+    ]
+  },
+  "devourer_warning2_a": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_warning_two1"
+    ]
+  },
+  "devourer_warning2_b": {
+    "category": "hostile",
+    "sounds": [
+      "mobrewindsm:devourer_warning_two2"
+    ]
+  }
+}
