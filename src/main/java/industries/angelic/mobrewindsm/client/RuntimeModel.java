@@ -9,8 +9,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 
+import com.geckolib.animation.state.ModelPose;
 import com.geckolib.cache.animation.Animation;
 import com.geckolib.cache.animation.BakedAnimations;
 import com.geckolib.cache.model.BakedGeoModel;
@@ -92,5 +95,17 @@ public class RuntimeModel<T extends com.geckolib.animatable.GeoAnimatable> exten
     @Override
     public Animation getBakedAnimation(T e, String name) {
         return getBakedAnimations(e).getAnimation(name);
+    }
+
+    protected static void lookAt(EntityLivingBase mob, ModelPose pose, String name, float partial) {
+        float yaw = mob.prevRotationYawHead
+            + partial * MathHelper.wrapAngleTo180_float(mob.rotationYawHead - mob.prevRotationYawHead);
+        float body = mob.prevRenderYawOffset
+            + partial * MathHelper.wrapAngleTo180_float(mob.renderYawOffset - mob.prevRenderYawOffset);
+        float pitch = mob.prevRotationPitch + partial * (mob.rotationPitch - mob.prevRotationPitch);
+        pose.get(name)
+            .ifPresent(
+                bone -> bone.setRotX((float) Math.toRadians(pitch))
+                    .setRotY((float) Math.toRadians(MathHelper.wrapAngleTo180_float(yaw - body))));
     }
 }

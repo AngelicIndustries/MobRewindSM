@@ -21,6 +21,8 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 * [Tunnel Gores](wiki/TunnelGore.md) and underground Wrong Deepslate chambers.
 * [Invulnerite](wiki/Invulnerite.md) tools and armor.
 * [Carniflores and Zombiflores](wiki/Flores.md) in jungles.
+* [Draggers](wiki/Draggers.md), Dragger Silk and Silk Blocks.
+* [Breachers and the Grave Construct](wiki/GraveConstruct.md).
 * Trawler Shells, the Workshop and the Crushing Pauldron.
 * Spawn eggs for all wild mobs.
 * Raw Slither, Cooked Slither and the Leeching Gland.

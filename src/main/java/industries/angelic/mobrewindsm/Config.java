@@ -136,5 +136,20 @@ public final class Config {
     @RequiresMcRestart
     public static boolean zombiflores = true;
 
+    @Comment("Enable Draggers, including alphas, eggs and natural spawns.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean draggers = true;
+
+    @Comment("Enable Breachers, including alphas, eggs and natural spawns.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean breachers = true;
+
+    @Comment("Enable the Grave Construct ritual, boss and phase spawn eggs.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean graveConstructs = true;
+
     private Config() {}
 }

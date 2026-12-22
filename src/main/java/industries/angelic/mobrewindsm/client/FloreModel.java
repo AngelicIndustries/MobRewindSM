@@ -33,14 +33,6 @@ public final class FloreModel<T extends EntityLivingBase & GeoEntity> extends Ru
     @Override
     public void setCustomAnimations(T mob, long instanceId, ModelPose pose, float partial) {
         if (!(mob instanceof FloreHead)) return;
-        float yaw = mob.prevRotationYawHead
-            + partial * MathHelper.wrapAngleTo180_float(mob.rotationYawHead - mob.prevRotationYawHead);
-        float body = mob.prevRenderYawOffset
-            + partial * MathHelper.wrapAngleTo180_float(mob.renderYawOffset - mob.prevRenderYawOffset);
-        float pitch = mob.prevRotationPitch + partial * (mob.rotationPitch - mob.prevRotationPitch);
-        pose.get("body1")
-            .ifPresent(
-                bone -> bone.setRotX((float) Math.toRadians(pitch))
-                    .setRotY((float) Math.toRadians(MathHelper.wrapAngleTo180_float(yaw - body))));
+        lookAt(mob, pose, "body1", partial);
     }
 }

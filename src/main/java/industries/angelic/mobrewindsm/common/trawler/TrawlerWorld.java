@@ -18,7 +18,15 @@ import industries.angelic.mobrewindsm.common.ModernSound;
 public final class TrawlerWorld extends WorldSavedData {
 
     private static final String KEY = "mobrewindsm_progress";
-    private boolean defeated;
+    private boolean defeated, constructDefeated;
+
+    public static void defeatConstruct(World world) {
+        TrawlerWorld data = progress(world);
+        if (!data.constructDefeated) {
+            data.constructDefeated = true;
+            data.markDirty();
+        }
+    }
 
     public TrawlerWorld(String name) {
         super(name);
@@ -39,11 +47,13 @@ public final class TrawlerWorld extends WorldSavedData {
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
+        constructDefeated = tag.getBoolean("GraveConstructDefeated");
         defeated = tag.getBoolean("WitherDefeated");
     }
 
     @Override
     public void writeToNBT(NBTTagCompound tag) {
+        tag.setBoolean("GraveConstructDefeated", constructDefeated);
         tag.setBoolean("WitherDefeated", defeated);
     }
 

@@ -41,7 +41,14 @@ public final class TrawlerItems {
             lines.add(StatCollector.translateToLocal("item.mobrewindsm.trawler_shell.desc"));
         }
     };
-    public static final Item SILK = new Item();
+    public static final Item SILK = new Item() {
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
+            lines.add(StatCollector.translateToLocal("item.mobrewindsm.dragger_silk.desc"));
+        }
+    };
     public static final Item PAULDRON = new Pauldron();
     public static final Achievement GRAB = new Achievement(
         "achievement.mobrewindsm.grab_that",

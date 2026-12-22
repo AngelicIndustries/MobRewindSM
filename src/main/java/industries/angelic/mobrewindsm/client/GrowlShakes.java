@@ -27,9 +27,15 @@ public final class GrowlShakes {
         String path = id.getResourcePath();
         boolean ravager = ModernSound.DOMAIN.equals(id.getResourceDomain())
             && (ModernSound.RAVAGER_ROAR.event.equals(path) || ModernSound.RAVAGER_AMBIENT.event.equals(path));
-        if (!ravager && !"mobrewindsm".equals(id.getResourceDomain())) return;
+        boolean thump = ModernSound.DOMAIN.equals(id.getResourceDomain()) && ModernSound.DEBRIS.event.equals(path)
+            && sound.getPitch() < .6F;
+        if (!thump && !ravager && !"mobrewindsm".equals(id.getResourceDomain())) return;
         SoundShakeCache rules = AnExtraTouch.vic == null ? null : AnExtraTouch.vic.soundShakes;
         if (rules != null && (rules.getSoundShake(id.toString()) != null || rules.getSoundShake(path) != null)) return;
+        if (thump) {
+            shake(sound, .45F, 24, .65F, 1.25F);
+            return;
+        }
         if (ravager) {
             boolean roar = ModernSound.RAVAGER_ROAR.event.equals(path);
             shake(

@@ -24,12 +24,19 @@ import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherBrain;
 import industries.angelic.mobrewindsm.common.SlitherItems;
 import industries.angelic.mobrewindsm.common.SlitherMatriarch;
+import industries.angelic.mobrewindsm.common.dragger.Dragger;
+import industries.angelic.mobrewindsm.common.dragger.DraggerBrain;
+import industries.angelic.mobrewindsm.common.dragger.SilkBlock;
 import industries.angelic.mobrewindsm.common.flore.Flores;
 import industries.angelic.mobrewindsm.common.gore.GoreLairs;
 import industries.angelic.mobrewindsm.common.gore.GoreMining;
 import industries.angelic.mobrewindsm.common.gore.Invulnerite;
 import industries.angelic.mobrewindsm.common.gore.TunnelGore;
 import industries.angelic.mobrewindsm.common.gore.WrongDeepslate;
+import industries.angelic.mobrewindsm.common.grave.Breach;
+import industries.angelic.mobrewindsm.common.grave.Breacher;
+import industries.angelic.mobrewindsm.common.grave.BreacherSkull;
+import industries.angelic.mobrewindsm.common.grave.GraveRitual;
 import industries.angelic.mobrewindsm.common.snap.Snap;
 import industries.angelic.mobrewindsm.common.snap.SnapBrain;
 import industries.angelic.mobrewindsm.common.snap.SnapEgg;
@@ -94,6 +101,33 @@ public class CommonProxy implements IGuiHandler {
         }
 
         TrawlerItems.register();
+        SilkBlock.register();
+        GraveRitual.register();
+        GameRegistry.registerBlock(BreacherSkull.BLOCK, "breacher_skull");
+        EntityRegistry.registerModEntity(Breacher.class, "breacher", 12, MobRewindSM.instance, 64, 3, true);
+        EntityRegistry
+            .registerModEntity(Breach.class, "breacher_block_destroyer", 13, MobRewindSM.instance, 32, 1, true);
+        Replacements.own("mobrewindsm.breacher", Breacher.class, Breacher.BEHAVIOR);
+        ItemMobSpawnEgg breacherEgg = new ItemMobSpawnEgg(
+            MobRewindSM.MODID,
+            "breacher",
+            -11772606,
+            -14147303,
+            Breacher::new,
+            () -> Config.breachers);
+        GameRegistry.registerItem(breacherEgg, "breacher_spawn_egg");
+        breacherEgg.registerDispenserBehavior();
+        EntityRegistry.registerModEntity(Dragger.class, "dragger", 11, MobRewindSM.instance, 64, 3, true);
+        Replacements.own("mobrewindsm.dragger", Dragger.class, DraggerBrain.BEHAVIOR);
+        ItemMobSpawnEgg draggerEgg = new ItemMobSpawnEgg(
+            MobRewindSM.MODID,
+            "dragger",
+            -11716565,
+            -14873074,
+            Dragger::new,
+            () -> Config.draggers);
+        GameRegistry.registerItem(draggerEgg, "dragger_spawn_egg");
+        draggerEgg.registerDispenserBehavior();
         BlockCooldown.register();
         MinecraftForge.EVENT_BUS.register(new BlockCooldown());
         MinecraftForge.EVENT_BUS.register(new TrawlerWorld.Events());

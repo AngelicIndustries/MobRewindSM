@@ -21,6 +21,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.dragger.SilkBlock;
 
 public final class Workshop extends BlockContainer {
 
@@ -120,8 +121,9 @@ public final class Workshop extends BlockContainer {
 
         @Override
         public boolean isItemValidForSlot(int slot, ItemStack stack) {
-            return stack != null && (slot == 0 ? stack.getItem() == TrawlerItems.SHELL
-                : slot == 1 && stack.getItem() instanceof ItemArmor);
+            return stack != null
+                && (slot == 0 ? stack.getItem() == TrawlerItems.SHELL || stack.getItem() == TrawlerItems.SILK
+                    : slot == 1 && (stack.getItem() instanceof ItemArmor || SilkBlock.repairs(stack)));
         }
 
         @Override
@@ -189,19 +191,31 @@ public final class Workshop extends BlockContainer {
         @Override
         public boolean enchantItem(EntityPlayer player, int button) {
             if (button != 0 || player.worldObj.isRemote || !canInteractWith(player)) return false;
-            ItemStack shell = tile.getStackInSlot(0), armor = tile.getStackInSlot(1);
-            if (!tile.isItemValidForSlot(0, shell) || shell.stackSize <= 0
-                || !tile.isItemValidForSlot(1, armor)
-                || armor.stackSize != 1) return false;
-            ShellEffects.coat(armor);
+            ItemStack material = tile.getStackInSlot(0), gear = tile.getStackInSlot(1);
+            if (!tile.isItemValidForSlot(0, material) || material.stackSize <= 0
+                || !tile.isItemValidForSlot(1, gear)
+                || gear.stackSize != 1) return false;
+            boolean silk = material.getItem() == TrawlerItems.SILK;
+            if (silk) {
+                if (!SilkBlock.repairs(gear) || !gear.isItemDamaged()) return false;
+                gear.setItemDamage(
+                    Math.max(
+                        0,
+                        gear.getItemDamage() - 8
+                            - player.getRNG()
+                                .nextInt(13)));
+            } else {
+                if (!(gear.getItem() instanceof ItemArmor)) return false;
+                ShellEffects.coat(gear);
+            }
             tile.decrStackSize(0, 1);
             player.worldObj.playSoundEffect(
                 tile.xCoord + .5,
                 tile.yCoord + .5,
                 tile.zCoord + .5,
-                ModernSound.APPLY_SHELL.id,
-                1,
-                .75F);
+                silk ? ModernSound.APPLY_SILK.id : ModernSound.APPLY_SHELL.id,
+                silk ? 2 : 1,
+                silk ? .5F : .75F);
             detectAndSendChanges();
             return true;
         }

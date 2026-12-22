@@ -21,6 +21,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.common.grave.GraveRitual;
 
 public final class InvulneriteUpgrade extends ShapelessRecipes {
 
@@ -52,8 +53,14 @@ public final class InvulneriteUpgrade extends ShapelessRecipes {
             InvulneriteUpgrade.class,
             RecipeSorter.Category.SHAPELESS,
             "after:minecraft:shapeless");
-        // Temporary grid recipe until the Grave Construct supplies Semi Living Flesh.
-        GameRegistry.addRecipe(
+        if (Config.graveConstructs && Config.breachers) {
+            Item ingot = GameRegistry.findItem("etfuturum", "netherite_ingot");
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(TEMPLATE),
+                ingot == null ? Items.diamond : ingot,
+                GraveRitual.BLANK,
+                Invulnerite.NUGGET);
+        } else GameRegistry.addRecipe(
             new ItemStack(TEMPLATE),
             "ene",
             "fbf",

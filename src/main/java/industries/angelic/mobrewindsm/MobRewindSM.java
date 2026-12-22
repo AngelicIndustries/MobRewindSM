@@ -2,6 +2,9 @@ package industries.angelic.mobrewindsm;
 
 import java.util.Collections;
 
+import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.world.biome.BiomeGenBase;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -10,10 +13,15 @@ import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.versioning.VersionParser;
 import industries.angelic.mobrewindsm.client.ModernSounds;
+import industries.angelic.mobrewindsm.common.AlphaMob;
+import industries.angelic.mobrewindsm.common.dragger.Dragger;
 import industries.angelic.mobrewindsm.common.flore.Flores;
 import industries.angelic.mobrewindsm.common.gore.InvulneriteUpgrade;
+import industries.angelic.mobrewindsm.common.grave.Breacher;
+import industries.angelic.mobrewindsm.common.grave.GraveRitual;
 
 @Mod(
     modid = MobRewindSM.MODID,
@@ -66,8 +74,14 @@ public class MobRewindSM {
 
     @Mod.EventHandler
     public void postInit(cpw.mods.fml.common.event.FMLPostInitializationEvent event) {
+        GraveRitual.recipes();
         InvulneriteUpgrade.registerRecipes();
         Flores.spawns();
+        for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
+            if (!AlphaMob.habitat(biome)) continue;
+            if (Config.breachers) EntityRegistry.addSpawn(Breacher.class, 10, 1, 1, EnumCreatureType.monster, biome);
+            if (Config.draggers) EntityRegistry.addSpawn(Dragger.class, 14, 1, 1, EnumCreatureType.monster, biome);
+        }
     }
 
     public static boolean isDebugMode() {

@@ -25,15 +25,21 @@ public final class BlockCooldown implements IMessage, IMessageHandler<BlockCoold
     private static final SimpleNetworkWrapper CHANNEL = NetworkRegistry.INSTANCE.newSimpleChannel(MobRewindSM.MODID);
     private static final String PREFIX = "mobrewindsm.blockUntil.";
     private int item;
+    private int duration = 300;
 
     public static void register() {
         CHANNEL.registerMessage(BlockCooldown.class, BlockCooldown.class, 0, Side.CLIENT);
     }
 
     static void interrupt(EntityPlayer player) {
+        interrupt(player, 300);
+    }
+
+    public static void interrupt(EntityPlayer player, int ticks) {
         ItemStack using = player.getHeldItem();
         if (using == null) return;
         BlockCooldown cooldown = new BlockCooldown();
+        cooldown.duration = ticks;
         cooldown.item = Item.getIdFromItem(using.getItem());
         cooldown.apply(player);
         if (player instanceof EntityPlayerMP mp && mp.playerNetServerHandler != null) CHANNEL.sendTo(cooldown, mp);
@@ -41,7 +47,7 @@ public final class BlockCooldown implements IMessage, IMessageHandler<BlockCoold
 
     private void apply(EntityPlayer player) {
         player.getEntityData()
-            .setLong(PREFIX + item, player.worldObj.getTotalWorldTime() + 300);
+            .setLong(PREFIX + item, player.worldObj.getTotalWorldTime() + duration);
         if (player.isBlocking()) player.stopUsingItem();
     }
 
@@ -61,11 +67,13 @@ public final class BlockCooldown implements IMessage, IMessageHandler<BlockCoold
     @Override
     public void fromBytes(ByteBuf buffer) {
         item = buffer.readInt();
+        if (buffer.isReadable(4)) duration = buffer.readInt();
     }
 
     @Override
     public void toBytes(ByteBuf buffer) {
         buffer.writeInt(item);
+        buffer.writeInt(duration);
     }
 
     @Override

@@ -4,7 +4,19 @@ Mine the Invulnerite ore in a [Tunnel Gore chamber](TunnelGore.md) with a diamon
 
 ## Upgrade template
 
-Craft one template per upgrade. This recipe is temporary until the Grave Construct supplies Semi Living Flesh.
+Defeat the [Grave Construct](GraveConstruct.md) for Semi Living Flesh. Craft a Blank Template in a 3x3 grid.
+
+| Left | Center | Right |
+| --- | --- | --- |
+| Semi Living Flesh | Polished Deepslate | Semi Living Flesh |
+| Rotten Flesh | Bone Block | Rotten Flesh |
+| | Polished Deepslate | |
+
+Combine the Blank Template, one Invulnerite Nugget and one Netherite Ingot in any order to make an Invulnerite Upgrade Template. Each upgrade uses one template.
+
+If Et Futurum Requiem's ingredients are unavailable, use stone bricks for polished deepslate, a diamond for the ingot and a Bone Block crafted from nine bone meal.
+
+If Breachers or Grave Constructs are disabled, craft the upgrade template directly with this recipe.
 
 | Left | Center | Right |
 | --- | --- | --- |

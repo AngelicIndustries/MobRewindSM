@@ -26,7 +26,7 @@ The Pauldron gives 4 armor and 30% knockback resistance. Sprinting grants 8 extr
 | Trawler Shell | Trawler Shell | Leather |
 | | Leather | Dragger Silk |
 
-Dragger Silk is currently available only in creative or through commands. The Dragger encounter and Armor Crumbling are pending.
+Get Dragger Silk from [Draggers](Draggers.md). You can also use silk in the Workshop to repair low-tier gear.
 
 ## Configuration
 
