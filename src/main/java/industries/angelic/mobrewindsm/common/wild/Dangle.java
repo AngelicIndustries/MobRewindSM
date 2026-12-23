@@ -48,7 +48,29 @@ public final class Dangle extends AlphaMob {
         .walk(WalkProfile.NATURAL)
         .build();
 
+    private static final int BAMBOO = 21;
     private boolean waiting = true;
+
+    @Override
+    protected void entityInit() {
+        super.entityInit();
+        dataWatcher.addObject(BAMBOO, "");
+    }
+
+    public BambooKind variant() {
+        String id = dataWatcher.getWatchableObjectString(BAMBOO);
+        return id.isEmpty() ? null : BambooKind.byId(id);
+    }
+
+    void variant(BambooKind kind) {
+        dataWatcher.updateObject(BAMBOO, kind == null ? "" : kind.id);
+    }
+
+    @Override
+    public String getCommandSenderName() {
+        BambooKind kind = variant();
+        return kind == null || hasCustomNameTag() ? super.getCommandSenderName() : kind.displayName();
+    }
 
     public Dangle(World world) {
         super(world);
@@ -132,11 +154,13 @@ public final class Dangle extends AlphaMob {
     public void writeEntityToNBT(NBTTagCompound tag) {
         super.writeEntityToNBT(tag);
         tag.setBoolean("Ambushing", waiting);
+        if (variant() != null) tag.setString("BambooSpecies", variant().id);
     }
 
     @Override
     public void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
+        variant(BambooKind.byId(tag.getString("BambooSpecies")));
         waiting = !tag.hasKey("Ambushing") || tag.getBoolean("Ambushing");
     }
 }

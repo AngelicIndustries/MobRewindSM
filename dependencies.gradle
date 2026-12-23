@@ -62,6 +62,7 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:Angelica:2.2.56:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:Backhand:1.9.2:dev") { transitive = false }
     compileOnly("industries.angelic.biomic:Biomic:8206dd9-snapshot:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:waila:1.20.4:dev") { transitive = false }
     compileOnly("org.joml:joml:1.10.9")
 
     testImplementation("junit:junit:4.13.2")

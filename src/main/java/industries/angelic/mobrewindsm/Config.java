@@ -307,6 +307,11 @@ public final class Config {
     @RequiresMcRestart
     public static boolean dangles = true;
 
+    @Comment("Let Chemical X mutate young bamboo into Dangles when it matures. Requires Mutant Creatures.")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean dangleMutations = true;
+
     @Comment("Enable Glowins in dark forests.")
     @DefaultBoolean(true)
     @RequiresMcRestart

@@ -6,6 +6,24 @@ Dangles hide among the bamboo in Bamboo Jungle and Bamboo Basin. They wait for a
 
 A Dangle drops one to four Dangle Fangs and up to two spider eyes. Craft a fang with eight spider eyes to get eight fermented spider eyes.
 
+The creative inventory has a separate spawn egg for each of the 14 bamboo variants. The original Spawn Dangle egg still produces the standard Dangle. The eggs also work in dispensers and on spawners. They require `spawnEggs` and `dangles` and work independently of Chemical X.
+
+Each variant has bamboo stalks for legs, with leafy branches that move with each leg. The head and jaws pick up the species' colors while keeping the Dangle's eyes and bite visible. HarvestCraft supplies a single shoot sprite, so the legs use its stem and the branches use its leafy top. Resource packs can replace these sprites. If the source mod is absent, the Dangle uses its species color instead.
+
+**Art needed.** The procedural skins for all 14 bamboo variants are temporary. We need an artist to paint species-specific stalks, foliage, faces and jaws. Keep the eyes and teeth readable against the leaves, especially on dark bamboo. Check the artwork from both sides with shaders on and off.
+
+### Growing a Dangle
+
+With Mutant Creatures installed, throw Chemical X at a young bamboo shoot or the soil at its base. One bottle mutates the closest eligible shoot within 1.5 blocks. Direct hits on mobs still work as usual.
+
+The shoot keeps its usual appearance. WAILA shows the mutation and the Dangle variant, and an occasional purple particle rises from the shoot. Leave the plant to grow or use bone meal. At maturity the plant turns into one Dangle of the same species. Breaking the shoot ends the mutation.
+
+Adventura Arcana supports Asper, Fargesia Robusta, Giant Timber, Golden, Moso, Short Tassled, Timor Black, Tropical Blue, Wet Forest and Madake shoots. The nine Plant Mega Pack bamboos can also start as a single planted stalk. These take longer because the stalk must reach its species' full height.
+
+HarvestCraft, Growthcraft, Et Futurum and Biomes O' Plenty bamboo also work. With Biomes O' Plenty, use either a bamboo sapling or a single planted stalk.
+
+Set `dangleMutations` to false to disable this interaction and clear pending mutations. Normal Dangles keep their original appearance and spawning rules.
+
 ## Glowin
 
 Glowins live in Roofed Forest, Dark Forest and Black Forest. Feed one glowstone dust to tame it. Each attempt has a one in three chance to succeed. More dust restores four health. Right-click with an empty hand to switch between staying and following.

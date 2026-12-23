@@ -34,7 +34,7 @@ Turn on dynamic lights in Angelica. Supernova in RGB mode adds color. Both mods 
 
 | Group | Switches |
 | --- | --- |
-| Swamps and forests | `slithers`, `gadlisks`, `glowins`, `serenes`, `dangles`, `carniflores`, `zombiflores` |
+| Swamps and forests | `slithers`, `gadlisks`, `glowins`, `serenes`, `dangles`, `dangleMutations`, `carniflores`, `zombiflores` |
 | Deserts and badlands | `snaps`, `snapTraps`, `trawlers`, `quakes`, `viruleons` |
 | Underground | `tunnelGores`, `draggers`, `breachers`, `eaters`, `gorgers`, `wroughts`, `wretches`, `bowlders`, `blares` |
 | Ice and oceans | `frosts`, `freezes`, `krill` |

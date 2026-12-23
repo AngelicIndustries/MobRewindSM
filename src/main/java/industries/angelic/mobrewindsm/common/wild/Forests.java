@@ -26,19 +26,13 @@ public final class Forests {
     private Forests() {}
 
     public static void register() {
+        MutatedShoot.register();
         EntityRegistry.registerModEntity(Dangle.class, "dangle", 37, MobRewindSM.instance, 96, 3, true);
         EntityRegistry.registerModEntity(Glowin.class, "glowin", 38, MobRewindSM.instance, 80, 3, true);
         Replacements.own("mobrewindsm.dangle", Dangle.class, Dangle.BRAIN);
         Replacements.own("mobrewindsm.glowin", Glowin.class, Glowin.BRAIN);
-        WildMobs.egg(
-            "dangle",
-            new ItemMobSpawnEgg(
-                MobRewindSM.MODID,
-                "dangle",
-                -10838965,
-                -3672696,
-                Dangle::new,
-                () -> Config.spawnEggs && Config.dangles));
+        DangleEgg.register(null);
+        for (BambooKind kind : BambooKind.values()) DangleEgg.register(kind);
         WildMobs.egg(
             "glowin",
             new ItemMobSpawnEgg(

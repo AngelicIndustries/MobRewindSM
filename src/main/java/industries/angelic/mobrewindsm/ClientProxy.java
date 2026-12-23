@@ -76,6 +76,7 @@ import industries.angelic.mobrewindsm.common.wild.Hellamander;
 import industries.angelic.mobrewindsm.common.wild.IceMob;
 import industries.angelic.mobrewindsm.common.wild.Istukan;
 import industries.angelic.mobrewindsm.common.wild.Krill;
+import industries.angelic.mobrewindsm.common.wild.MutatedShoot;
 import industries.angelic.mobrewindsm.common.wild.Quake;
 import industries.angelic.mobrewindsm.common.wild.Rager;
 import industries.angelic.mobrewindsm.common.wild.Roe;
@@ -204,6 +205,7 @@ public final class ClientProxy extends CommonProxy {
                 return null;
             }
         };
+        RenderingRegistry.registerEntityRenderingHandler(MutatedShoot.class, particlesOnly);
         RenderingRegistry.registerEntityRenderingHandler(Carnager.Shard.class, particlesOnly);
         RenderingRegistry.registerEntityRenderingHandler(EnderProjectile.Blast.class, particlesOnly);
         RenderingRegistry.registerEntityRenderingHandler(EnderProjectile.Big.class, particlesOnly);

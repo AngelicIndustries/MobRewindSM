@@ -63,6 +63,7 @@ public final class LayerRenderer extends RenderLiving {
 
     @Override
     protected ResourceLocation getEntityTexture(Entity entity) {
+        if (entity instanceof Dangle mob && mob.variant() != null) return DangleSkin.texture(mob.variant(), base);
         return base;
     }
 
@@ -71,6 +72,7 @@ public final class LayerRenderer extends RenderLiving {
         private final String name;
         private LayerData mesh;
         private LayerClips clips;
+        private DangleFoliage foliage;
         private final ResourceLocation alpha, glow, shield;
         private static final ResourceLocation ACTION = skin("serene_action"), SERENE = skin("serene");
         private static final ResourceLocation CLAWS = skin("crimlin_phase2"), SWORD = skin("crimlin_sword");
@@ -200,6 +202,8 @@ public final class LayerRenderer extends RenderLiving {
                 if (mob.isSwingInProgress) clips.apply("bite", mob.swingProgressInt + age - mob.ticksExisted, 1);
             }
             if (entity instanceof Dangle mob) {
+                if (foliage == null) foliage = new DangleFoliage(this, mesh);
+                foliage.show(mob.variant() != null);
                 clips.apply("walk", stride, Math.min(1, amount * 2));
                 if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
             }
