@@ -75,7 +75,6 @@ public final class Sorcerer extends Raider {
                 .build(),
             ModernGoals.<Sorcerer>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Sorcerer(World world) {

@@ -38,6 +38,7 @@ public final class Hellamander extends HeavyMob {
     private static final NavProfile NAV = NavProfile.MODERN_WALKER;
     private static final int FLAGS = 23;
     private int heat, seeking, shoot;
+    private long nextSearch;
     static final Behavior<Hellamander> BRAIN = Behavior.builder(
         Nodes.parallel(
             "hellamander",
@@ -86,7 +87,6 @@ public final class Hellamander extends HeavyMob {
                 .build(),
             ModernGoals.<Hellamander>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Hellamander(World world) {
@@ -191,22 +191,26 @@ public final class Hellamander extends HeavyMob {
     }
 
     private Vec3 fire() {
-        if (ignited() || seeking > 100) return null;
+        long now = worldObj.getTotalWorldTime();
+        if (ignited() || seeking > 100 || now < nextSearch) return null;
+        nextSearch = now + 20;
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(posY), z = MathHelper.floor_double(posZ);
         for (int dx = 5; dx >= -6; dx--) for (int dy = 1; dy >= -1; dy--) for (int dz = 5; dz >= -6; dz--)
             if (hot(x + dx, y + dy, z + dz)) return Vec3.createVectorHelper(posX + dx, posY + dy, posZ + dz);
         return null;
     }
 
+    private boolean nearHeat(int x, int y, int z) {
+        for (int dx = -2; dx < 2; dx++) for (int dy = -2; dy < 2; dy++)
+            for (int dz = -2; dz < 2; dz++) if (hot(x + dx, y + dy, z + dz)) return true;
+        return false;
+    }
+
     private void temperature(EntityLivingBase target) {
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(posY), z = MathHelper.floor_double(posZ);
         boolean lava = handleLavaMovement();
         if (lava) addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 5, 4, true));
-        scan: for (int dx = -2; dx < 2; dx++)
-            for (int dy = -2; dy < 2; dy++) for (int dz = -2; dz < 2; dz++) if (hot(x + dx, y + dy, z + dz)) {
-                ignite();
-                break scan;
-            }
+        if ((ticksExisted + getEntityId()) % 5 == 0 && nearHeat(x, y, z)) ignite();
         if (heat > 0) heat--;
         boolean lit = heat > 0;
         seeking = lit ? 0 : (seeking + 1) % 300;

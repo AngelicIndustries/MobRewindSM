@@ -72,7 +72,6 @@ public final class Voidrake extends HeavyMob {
                 .build(),
             ModernGoals.<Voidrake>controls()))
         .motor(FlightMotor.of(FlightMotor.Profile.hovering(.4F, 10)))
-        .fullDetail()
         .build();
 
     public Voidrake(World world) {

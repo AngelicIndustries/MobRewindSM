@@ -52,6 +52,5 @@ public final class DraggerBrain {
                 .build(),
             ModernGoals.<Dragger>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 }

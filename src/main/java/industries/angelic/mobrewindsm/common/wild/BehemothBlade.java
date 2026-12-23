@@ -81,7 +81,9 @@ public final class BehemothBlade extends ItemSword implements GeoItem {
         if (!(owner instanceof EntityPlayer player) || !Config.behemothBlade) return;
         if (selected && !world.isRemote) {
             GeoItem.getOrAssignId(stack, world);
-            player.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 5, 0, false));
+            PotionEffect weight = player.getActivePotionEffect(Potion.moveSlowdown);
+            if (weight == null || weight.getDuration() < 3)
+                player.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 5, 0, false));
         }
         if (!stack.hasTagCompound() || !stack.getTagCompound()
             .hasKey(START)) return;

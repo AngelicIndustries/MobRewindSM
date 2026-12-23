@@ -61,7 +61,6 @@ public abstract class IceMob extends HeavyMob {
                 .build(),
             ModernGoals.<IceMob>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     private IceMob(World world) {

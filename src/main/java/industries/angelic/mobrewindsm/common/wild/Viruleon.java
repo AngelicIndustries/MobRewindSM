@@ -59,7 +59,6 @@ public final class Viruleon extends HeavyMob {
                 .build(),
             ModernGoals.<Viruleon>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Viruleon(World world) {

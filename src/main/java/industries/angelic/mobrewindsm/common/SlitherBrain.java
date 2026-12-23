@@ -60,7 +60,6 @@ public final class SlitherBrain {
                 goals.build(),
                 ModernGoals.<Slither>controls(Slither::summoning)))
             .walk(WalkProfile.NATURAL)
-            .fullDetail()
             .build();
     }
 

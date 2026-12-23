@@ -403,7 +403,8 @@ public abstract class Endorah extends LightEntities.Monster implements GeoEntity
             release();
             return;
         }
-        if (body != null && body.isDead) {
+        // A body that unloaded saved its heads with it, and grows them again when it loads.
+        if (body != null && !present(body)) {
             setDead();
             return;
         }
@@ -534,5 +535,10 @@ public abstract class Endorah extends LightEntities.Monster implements GeoEntity
             super(world);
             setSize(2.2F, 1.6F);
         }
+    }
+
+    /** Not dead, and not unloaded with its chunk, which leaves it looking alive. */
+    static boolean present(Entity part) {
+        return !part.isDead && part.worldObj.getEntityByID(part.getEntityId()) == part;
     }
 }

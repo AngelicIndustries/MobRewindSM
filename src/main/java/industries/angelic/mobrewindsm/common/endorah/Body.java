@@ -36,6 +36,12 @@ public final class Body extends Endorah {
                 heads[i] = null;
                 if (i != 0) growth[i] = 660;
             }
+            if (heads[i] != null && !present(heads[i])) {
+                // Its chunk unloaded without the body's: grow the same head again.
+                pending[i] = new NBTTagCompound();
+                heads[i].writeToNBT(pending[i]);
+                heads[i] = null;
+            }
             if (growth[i] > 0 && --growth[i] > 0) continue;
             Endorah head = heads[i];
             if (head == null) head = i == 0 ? new Main(worldObj) : i == 1 ? new Melee(worldObj) : new Ranged(worldObj);

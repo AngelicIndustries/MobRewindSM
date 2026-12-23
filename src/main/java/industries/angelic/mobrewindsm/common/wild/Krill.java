@@ -63,7 +63,6 @@ public final class Krill extends EntityMob implements GeoEntity {
                 .build(),
             ModernGoals.<Krill>controls()))
         .motor((mob, behavior) -> mob.new Swim())
-        .fullDetail()
         .build();
 
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);

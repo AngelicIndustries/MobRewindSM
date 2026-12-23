@@ -50,7 +50,6 @@ public final class StoneGolem extends EntityTameable {
                     .build(),
                 ModernGoals.<StoneGolem>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public StoneGolem(World world) {
@@ -153,7 +152,7 @@ public final class StoneGolem extends EntityTameable {
             return;
         }
         super.onUpdate();
-        if (worldObj.isRemote || !isTamed() || !isEntityAlive()) return;
+        if (worldObj.isRemote || ticksExisted % 10 != 0 || !isTamed() || !isEntityAlive()) return;
         EntityLivingBase owner = getOwner();
         if (owner == null || !owner.boundingBox
             .intersectsWith(AxisAlignedBB.getBoundingBox(posX - 8, posY - 8, posZ - 8, posX + 8, posY + 8, posZ + 8)))

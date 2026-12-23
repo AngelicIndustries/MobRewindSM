@@ -73,7 +73,6 @@ public final class Rager extends Raider implements GeoEntity {
                 .build(),
             ModernGoals.<Rager>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     private static final class Follow extends ModernGoal<Rager> {

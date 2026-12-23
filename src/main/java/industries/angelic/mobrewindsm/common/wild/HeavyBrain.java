@@ -71,7 +71,6 @@ final class HeavyBrain {
                     .build(),
                 ModernGoals.<HeavyMob>controls()))
             .walk(WalkProfile.NATURAL)
-            .fullDetail()
             .build();
     }
 }

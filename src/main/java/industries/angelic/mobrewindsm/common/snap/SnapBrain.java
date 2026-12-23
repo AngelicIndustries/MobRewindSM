@@ -75,7 +75,6 @@ public final class SnapBrain<E extends EntityCreature & SnapBody> extends Task<E
     private static <T extends EntityCreature & SnapBody> Behavior<T> behavior(ModernGoals.Builder<T> targets) {
         return Behavior.builder(Nodes.parallel("snap", targets.build(), Nodes.<T>action("bite", SnapBrain<T>::new)))
             .walk(WalkProfile.NATURAL)
-            .fullDetail()
             .build();
     }
 

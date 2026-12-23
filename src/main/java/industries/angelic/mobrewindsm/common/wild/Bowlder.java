@@ -76,7 +76,6 @@ public final class Bowlder extends HeavyMob implements GeoEntity {
                 .build(),
             ModernGoals.<Bowlder>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Bowlder(World world) {

@@ -54,6 +54,7 @@ public final class Flores {
                         .build(),
                     Nodes.<FloreHead>action("fly", Flight::new)))
                 .motor(FlightMotor.of(FlightMotor.Profile.hovering(.9F, 10)))
+                // Part of its host, and its brain times its attacks.
                 .fullDetail()
                 .build());
         egg(
@@ -111,7 +112,6 @@ public final class Flores {
                 goals.build(),
                 ModernGoals.<E>controls()))
             .walk(WalkProfile.NATURAL)
-            .fullDetail()
             .build();
     }
 

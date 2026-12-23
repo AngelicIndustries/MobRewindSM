@@ -50,6 +50,5 @@ public final class TrawlerBrain {
                 .build(),
             ModernGoals.<Trawler>controls(Trawler::stopped)))
         .walk(WalkProfile.NATURAL.withTurnRate(20))
-        .fullDetail()
         .build();
 }

@@ -46,7 +46,6 @@ public final class Dangle extends AlphaMob {
                 .build(),
             ModernGoals.<Dangle>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     private boolean waiting = true;
@@ -110,7 +109,8 @@ public final class Dangle extends AlphaMob {
             net.minecraft.util.AxisAlignedBB
                 .getBoundingBox(posX - 4, posY - 4, posZ - 4, posX + 4, posY + 4, posZ + 4)))
             waiting = false;
-        if (waiting) addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 5, 10, true));
+        // It only moves for a target. Without one the effect would just keep it from resting.
+        if (waiting && target != null) addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 5, 10, true));
     }
 
     @Override

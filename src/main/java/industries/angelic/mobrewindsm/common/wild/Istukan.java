@@ -44,7 +44,6 @@ public final class Istukan extends LightEntities.Creature {
                     .build(),
                 ModernGoals.<Istukan>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
     private int windup, cycle;
 

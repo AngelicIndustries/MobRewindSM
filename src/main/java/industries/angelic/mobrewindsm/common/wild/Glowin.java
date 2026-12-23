@@ -70,7 +70,6 @@ public final class Glowin extends EntityTameable {
                 .build(),
             ModernGoals.<Glowin>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Glowin(World world) {

@@ -1,6 +1,11 @@
 package industries.angelic.mobrewindsm.gametest;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -24,6 +29,10 @@ import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherItems;
 import industries.angelic.mobrewindsm.common.SlitherMatriarch;
+import industries.angelic.mobrewindsm.common.endorah.Body;
+import industries.angelic.mobrewindsm.common.endorah.Endorah;
+import industries.angelic.mobrewindsm.common.flore.Carniflore;
+import industries.angelic.mobrewindsm.common.wild.Dangle;
 
 @Mod(
     modid = "mobrewindsmgametests",
@@ -183,6 +192,73 @@ public final class SMGameTests {
                         .getAmplifier() == 0,
                 60)
             .then(() -> t.check(mob.getHealth() == mob.getMaxHealth(), "it was hurt"))
+            .succeed();
+    }
+
+    @GameTest(description = "Endorah keeps exactly three heads when either its chunk or a head's unloads alone")
+    public static void endorahHeads(TestContext t) {
+        Endorah[] body = { t.spawn(Body::new, 0, 0) };
+        NBTTagCompound saved = new NBTTagCompound();
+        t.sequence()
+            .waitTicks(3)
+            .then(() -> {
+                List<Endorah> heads = heads(body[0]);
+                t.check(heads.size() == 3, "started with " + heads.size() + " heads");
+                heads.get(1)
+                    .setHealth(77);
+                t.world()
+                    .unloadEntities(Collections.singletonList(heads.get(1)));
+            })
+            .waitTicks(3)
+            .then(() -> {
+                List<Endorah> heads = heads(body[0]);
+                t.check(heads.size() == 3, heads.size() + " heads after one unloaded");
+                t.check(
+                    heads.stream()
+                        .anyMatch(h -> h.getHealth() == 77),
+                    "the head came back as another");
+                body[0].writeToNBT(saved);
+                t.world()
+                    .unloadEntities(Collections.singletonList(body[0]));
+            })
+            .waitTicks(1)
+            .then(() -> {
+                body[0] = new Body(t.world());
+                body[0].readFromNBT(saved);
+                t.world()
+                    .spawnEntityInWorld(body[0]);
+            })
+            .waitTicks(3)
+            .then(() -> {
+                int count = heads(body[0]).size();
+                body[0].setDead();
+                t.check(count == 3, count + " heads after the body reloaded");
+            })
+            .succeed();
+    }
+
+    private static List<Endorah> heads(Endorah body) {
+        List<Endorah> heads = new ArrayList<>();
+        for (Endorah part : body.worldObj.getEntitiesWithinAABB(Endorah.class, body.boundingBox.expand(8, 12, 8)))
+            if (part.attachedBody() != null && part.isEntityAlive()) heads.add(part);
+        return heads;
+    }
+
+    @GameTest(description = "A Dangle and a Carniflore with nobody around rest instead of updating every tick")
+    public static void farMobsRest(TestContext t) {
+        t.levelsOfDetail();
+        EntityLiving[] mobs = { t.spawn(Dangle::new, -4, 0), t.spawn(Carniflore::new, 4, 0) };
+        t.sequence()
+            .waitTicks(30)
+            // Counts up once an update. Far below zero it can't play a sound and start over.
+            .then(() -> { for (EntityLiving mob : mobs) mob.livingSoundTime = -1000; })
+            .waitTicks(60)
+            .then(() -> {
+                for (EntityLiving mob : mobs) {
+                    int updates = mob.livingSoundTime + 1000;
+                    t.check(updates >= 2 && updates <= 5, mob + " updated " + updates + " times in 60 ticks");
+                }
+            })
             .succeed();
     }
 }

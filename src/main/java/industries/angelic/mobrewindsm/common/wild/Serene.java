@@ -47,7 +47,6 @@ public final class Serene extends LightEntities.Creature {
                 .build(),
             ModernGoals.<Serene>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     private int cooldown, crafting, scan;

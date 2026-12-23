@@ -103,7 +103,6 @@ public final class Crimlin extends HeavyMob {
                 .build(),
             ModernGoals.<Crimlin>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Crimlin(World world) {

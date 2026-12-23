@@ -56,7 +56,6 @@ public final class Breacher extends AlphaMob {
                 .build(),
             ModernGoals.<Breacher>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     private int cooldown;

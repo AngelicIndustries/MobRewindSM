@@ -64,7 +64,6 @@ public abstract class Burrower extends HeavyMob implements GeoEntity {
                 .build(),
             ModernGoals.<Burrower>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public static final class Eater extends Burrower {

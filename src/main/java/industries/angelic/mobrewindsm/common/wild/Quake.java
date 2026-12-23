@@ -61,7 +61,6 @@ public final class Quake extends EntityTameable {
                 .build(),
             ModernGoals.<Quake>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Quake(World world) {

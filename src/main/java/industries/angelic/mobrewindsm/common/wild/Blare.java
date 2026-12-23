@@ -62,7 +62,6 @@ public final class Blare extends HeavyMob implements GeoEntity {
                 .build(),
             ModernGoals.<Blare>controls()))
         .walk(WalkProfile.NATURAL)
-        .fullDetail()
         .build();
 
     public Blare(World world) {

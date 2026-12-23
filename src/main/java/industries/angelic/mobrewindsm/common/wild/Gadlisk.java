@@ -76,7 +76,6 @@ public final class Gadlisk extends AlphaMob {
                 .build(),
             ModernGoals.<Gadlisk>controls()))
         .motor(FlightMotor.of(FlightMotor.Profile.hovering(.4F, 10)))
-        .fullDetail()
         .build();
 
     public Gadlisk(World world) {

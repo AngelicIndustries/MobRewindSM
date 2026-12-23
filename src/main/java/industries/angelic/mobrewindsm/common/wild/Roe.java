@@ -79,7 +79,6 @@ public class Roe extends AlphaMob {
                 .build(),
             ModernGoals.<Roe>controls()))
         .motor(FlightMotor.of(FlightMotor.Profile.hovering(.4F, 10)))
-        .fullDetail()
         .build();
 
     public Roe(World world) {

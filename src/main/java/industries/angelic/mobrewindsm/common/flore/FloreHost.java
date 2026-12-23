@@ -2,6 +2,7 @@ package industries.angelic.mobrewindsm.common.flore;
 
 import java.util.Locale;
 
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.nbt.NBTTagCompound;
@@ -86,7 +87,7 @@ public abstract class FloreHost extends EntityMob {
     }
 
     private void tendHeads(boolean walking) {
-        if (!walking && !isPotionActive(Potion.regeneration))
+        if (!walking && getHealth() < getMaxHealth() && !isPotionActive(Potion.regeneration))
             addPotionEffect(new PotionEffect(Potion.regeneration.id, Integer.MAX_VALUE, 0, true));
         cycle = (cycle + 1) % 150;
         if (slain >= (walking ? 2 : 4)) {
@@ -95,13 +96,16 @@ public abstract class FloreHost extends EntityMob {
                 cooldown = 0;
             } else if (rand.nextFloat() < (walking ? .15F : .2F)) worldObj.setEntityState(this, (byte) 41);
         }
+        EntityLivingBase target = getAttackTarget();
+        boolean growing = target != null && target.isEntityAlive() && cooldown == 0 && (opening || cycle == 140);
+        // Often enough to keep up the five ticks of resistance.
+        if (!growing && cycle % 4 != 0) return;
         int heads = 0;
         for (FloreHead head : worldObj.getEntitiesWithinAABB(FloreHead.class, boundingBox.expand(16, 16, 16))) {
             if (head.isEntityAlive() && head.belongsTo(this)) heads++;
         }
         if (heads > 0) addPotionEffect(new PotionEffect(Potion.resistance.id, 5, walking ? 2 : 4, true));
-        if (getAttackTarget() == null || !getAttackTarget().isEntityAlive() || cooldown > 0) return;
-        if (opening ? heads != 0 : cycle != 140 || heads >= (walking ? 2 : 6)) return;
+        if (!growing || heads >= (opening ? 1 : walking ? 2 : 6)) return;
         int count = opening && !walking ? 2 : 1;
         for (int i = 0; i < count; i++) {
             FloreHead head = new FloreHead(worldObj);
