@@ -10,7 +10,7 @@
 		"updateUrl": "",
 		"authorList": ["Angelic Industries"],
 		"credits": "Skarrier Mobs - https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs",
-		"logoFile": "",
+		"logoFile": "assets/${modId}/logo.png",
 		"screenshots": [],
 		"parent": "",
 		"requiredMods": ["angellib", "behavioral", "salamander", "depensurer", "gtnhlib"],

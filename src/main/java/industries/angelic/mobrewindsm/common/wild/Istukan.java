@@ -1,7 +1,6 @@
 package industries.angelic.mobrewindsm.common.wild;
 
 import net.minecraft.block.Block;
-import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityMinecart;
@@ -28,9 +27,10 @@ import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
-public final class Istukan extends EntityCreature {
+public final class Istukan extends LightEntities.Creature {
 
     private static final int CAST = 20;
     private static final NavProfile NAV = NavProfile.MODERN_WALKER;

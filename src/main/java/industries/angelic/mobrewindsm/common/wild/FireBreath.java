@@ -3,7 +3,6 @@ package industries.angelic.mobrewindsm.common.wild;
 import java.util.HashSet;
 import java.util.Set;
 
-import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
@@ -11,8 +10,9 @@ import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 
-public final class FireBreath extends EntityThrowable {
+public final class FireBreath extends LightEntities.Projectile {
 
     private final Set<Integer> pierced = new HashSet<>();
 

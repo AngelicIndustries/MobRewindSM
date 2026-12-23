@@ -17,7 +17,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 
 import cpw.mods.fml.relauncher.Side;
@@ -25,6 +24,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.behavioral.core.motion.Move;
 import industries.angelic.behavioral.entity.FlightMotor;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.ActionAnimations;
 import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
@@ -274,11 +274,7 @@ public final class FloreHead extends EntityMob implements GeoEntity {
                 5,
                 test -> test
                     .setAndContinue(mode() == CHARGE ? charge : mode() == SPIT ? spit : test.isMoving() ? run : idle)));
-        controllers.add(
-            new AnimationController<FloreHead>("melee", 5, test -> PlayState.STOP).triggerableAnim(
-                "attack",
-                RawAnimation.begin()
-                    .thenPlay("attack")));
+        controllers.add(ActionAnimations.<FloreHead>once("melee", 5, "attack"));
     }
 
     @Override

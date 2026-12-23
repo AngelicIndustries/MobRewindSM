@@ -1,7 +1,6 @@
 package industries.angelic.mobrewindsm.common.grave;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
@@ -11,10 +10,11 @@ import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.GraveParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 /** Skull flight has two guidance windows for the large variant. Spikes settle straight down. */
-public class GraveHazard extends EntityLiving {
+public class GraveHazard extends LightEntities.Living {
 
     public static final class Big extends GraveHazard {
 

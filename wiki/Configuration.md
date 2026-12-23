@@ -17,8 +17,18 @@ Edit the `general` section of `config/mobrewindsm/mobrewindsm.cfg` or use the Mo
 | `workshop` | Disables the recipe, interface, repairs and coating bonuses. Break existing Workshops to retrieve their contents. |
 | `mountCamera` | Disables SM's steering adjustments for An Extra Touch's decoupled camera while riding a Quake. |
 | `cameraShakes` | Stops SM shakes through An Extra Touch. |
-| `dynamicLights` | Stops dynamic light from Glowins and Tunnel Gore eyes. |
+| `dynamicLights` | Stops SM mobs and projectiles from lighting their surroundings. Glowing textures remain visible. |
 | `glowinOutlines` | Stops the Glowin outline. Night Vision still works. |
+
+## Dynamic lighting
+
+Turn on dynamic lights in Angelica. Supernova in RGB mode adds color. Both mods are optional. Angelica's entity filters can disable individual light sources.
+
+* Glowins and Serenes cast yellow light. Serenes brighten during their action animation.
+* Dragger and Viruleon eyes glow red. Wretches, Freezes, alpha Breachers and alpha Wroughts also light their surroundings.
+* The Grave Construct, its two second-phase forms, totems, skulls and bullets cast green light. Shields and charging attacks brighten the area. Spikes stay dark.
+* Tunnel Gores light up during warnings and charges. Hellamanders light up when ignited. Istukan's light changes with the blessing or curse.
+* Roe, Voidrakes, Endorah and their glowing attacks cast pink or violet light. Fire breath, freezing shots, acid, Flore spit and Healing Flesh have their own colors.
 
 ## Mob families
 

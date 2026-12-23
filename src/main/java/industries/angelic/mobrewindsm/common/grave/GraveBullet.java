@@ -1,15 +1,15 @@
 package industries.angelic.mobrewindsm.common.grave;
 
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.client.GraveParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 
-public final class GraveBullet extends EntityThrowable {
+public final class GraveBullet extends LightEntities.Projectile {
 
     private int damage, knockback;
     private int pierced = -1;

@@ -144,7 +144,7 @@ public final class LayerRenderer extends RenderLiving {
                         .toLowerCase(Locale.ROOT),
                     Math.max(0, mob.elapsed() + age - mob.ticksExisted),
                     1);
-            } else if (entity instanceof HeavyMob mob) {
+            } else if (entity instanceof HeavyMob mob && (mob instanceof Wrought || mob instanceof Wretch)) {
                 boolean wrought = mob instanceof Wrought;
                 if (!wrought || (amount < .01F && mob.action() == HeavyMob.Action.IDLE))
                     clips.apply("idle", wrought ? age : age * .6F, 1);
@@ -170,7 +170,7 @@ public final class LayerRenderer extends RenderLiving {
                         .toLowerCase(Locale.ROOT),
                     Math.max(0, boss.actionTime() + age - entity.ticksExisted),
                     1);
-                if (boss.powered() && !(boss instanceof GraveConstruct.Ranged)) clips.apply("shields", age, 1);
+                if (boss.showsShield()) clips.apply("shields", age, 1);
             }
             if (entity instanceof Glowin) clips.apply("walk", stride * 3, Math.min(1, amount * 3));
             if (entity instanceof Roe roe && roe.pursuing()) clips.apply("fly", age, 1);
@@ -207,6 +207,8 @@ public final class LayerRenderer extends RenderLiving {
                 if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
                 clips.apply("walk", stride, Math.min(1, amount));
             }
+            if (entity instanceof Voidrake || entity instanceof Gadlisk || entity instanceof Serene)
+                WingClearance.apply((EntityLiving) entity, mesh, age - entity.ticksExisted);
             mesh.root.render(unit);
             if (entity.isInvisible() || !GL11.glIsEnabled(GL11.GL_TEXTURE_2D)) return;
             if (entity instanceof Istukan mob) {
@@ -214,7 +216,7 @@ public final class LayerRenderer extends RenderLiving {
                 return;
             }
             if (entity instanceof Serene mob) {
-                if (mob.actionTick() > 0 && mob.actionTick() <= 20) layer(ACTION, unit, true);
+                if (mob.showsAura()) layer(ACTION, unit, true);
                 layer(SERENE, unit, true);
                 return;
             }
@@ -239,8 +241,7 @@ public final class LayerRenderer extends RenderLiving {
                 || entity instanceof GadCloud
                 || entity instanceof Gadlisk)) {
                 layer(glow, unit, !name.equals("grave_spike"));
-                if (entity instanceof GraveConstruct boss && boss.powered() && !(boss instanceof GraveConstruct.Ranged))
-                    layer(shield, unit, true);
+                if (entity instanceof GraveConstruct boss && boss.showsShield()) layer(shield, unit, true);
             }
             if (entity instanceof AlphaMob mob && mob.alpha()) {
                 layer(alpha, unit, false);

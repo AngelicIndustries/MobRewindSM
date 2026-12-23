@@ -29,6 +29,7 @@ import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.common.AlphaMob;
 import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.WingSpace;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
 
 public final class Gadlisk extends AlphaMob {
@@ -158,7 +159,7 @@ public final class Gadlisk extends AlphaMob {
 
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
-        FlightMotor.travel(this);
+        WingSpace.travel(this);
     }
 
     @Override

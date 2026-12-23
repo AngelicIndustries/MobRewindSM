@@ -9,9 +9,9 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 
+import industries.angelic.mobrewindsm.common.ActionAnimations;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Carniflore extends FloreHost implements GeoEntity {
@@ -68,15 +68,7 @@ public final class Carniflore extends FloreHost implements GeoEntity {
         RawAnimation idle = RawAnimation.begin()
             .thenLoop("idle");
         controllers.add(new AnimationController<Carniflore>("movement", 3, test -> test.setAndContinue(idle)));
-        controllers.add(
-            new AnimationController<Carniflore>("attacking", 3, test -> PlayState.STOP).triggerableAnim(
-                "bite",
-                RawAnimation.begin()
-                    .thenPlay("bite")));
-        controllers.add(
-            new AnimationController<Carniflore>("procedure", 3, test -> PlayState.STOP).triggerableAnim(
-                "spawn",
-                RawAnimation.begin()
-                    .thenPlay("spawn")));
+        controllers.add(ActionAnimations.<Carniflore>once("attacking", 3, "bite"));
+        controllers.add(ActionAnimations.<Carniflore>once("procedure", 3, "spawn"));
     }
 }

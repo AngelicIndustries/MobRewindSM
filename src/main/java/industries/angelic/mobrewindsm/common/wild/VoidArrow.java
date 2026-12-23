@@ -14,12 +14,37 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 
+import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.client.MobLights;
 
 public final class VoidArrow extends EntityArrow {
+
+    @SideOnly(Side.CLIENT)
+    private volatile int lightRGB;
+
+    @Optional.Method(modid = "angelica")
+    @SideOnly(Side.CLIENT)
+    public void angelica$dynamicLightTick() {
+        lightRGB = MobLights.sample(this);
+    }
+
+    @Optional.Method(modid = "angelica")
+    @SideOnly(Side.CLIENT)
+    public int angelica$getLuminanceRGB() {
+        return MobLights.filtered(this, lightRGB);
+    }
+
+    @Optional.Method(modid = "angelica")
+    @SideOnly(Side.CLIENT)
+    public int angelica$getLuminance() {
+        return MobLights.level(angelica$getLuminanceRGB());
+    }
 
     private EntityLivingBase struck;
 

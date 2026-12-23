@@ -30,6 +30,7 @@ import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.WingSpace;
 
 public final class Voidrake extends HeavyMob {
 
@@ -156,7 +157,7 @@ public final class Voidrake extends HeavyMob {
 
     @Override
     public void moveEntityWithHeading(float strafe, float forward) {
-        FlightMotor.travel(this);
+        WingSpace.travel(this);
     }
 
     @Override

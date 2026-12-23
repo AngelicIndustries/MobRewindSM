@@ -6,15 +6,15 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.GraveParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
-public class GraveTotem extends EntityMob {
+public class GraveTotem extends LightEntities.Monster {
 
     public static final class Melee extends GraveTotem {
 

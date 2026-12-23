@@ -1,16 +1,16 @@
 package industries.angelic.mobrewindsm.common.wild;
 
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
-public final class FreezingShot extends EntityThrowable {
+public final class FreezingShot extends LightEntities.Projectile {
 
     public FreezingShot(World world) {
         super(world);

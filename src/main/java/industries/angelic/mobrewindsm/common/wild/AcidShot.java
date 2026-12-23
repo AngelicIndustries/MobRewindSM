@@ -2,7 +2,6 @@ package industries.angelic.mobrewindsm.common.wild;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
@@ -11,8 +10,9 @@ import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 
-public final class AcidShot extends EntityThrowable {
+public final class AcidShot extends LightEntities.Projectile {
 
     public static final DamageSource ACID = new DamageSource("mobrewindsm.acid").setDamageBypassesArmor();
     private int pierced = -1;

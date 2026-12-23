@@ -11,7 +11,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.nbt.NBTTagCompound;
@@ -34,11 +33,12 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.GraveParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.trawler.BlockCooldown;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
 
-public class GraveConstruct extends EntityMob implements IBossDisplayData {
+public class GraveConstruct extends LightEntities.Monster implements IBossDisplayData {
 
     public static final class Melee extends GraveConstruct {
 
@@ -201,6 +201,14 @@ public class GraveConstruct extends EntityMob implements IBossDisplayData {
         return dataWatcher.getWatchableObjectByte(VOLLEY) != 0;
     }
 
+    public boolean showsShield() {
+        return !ranged && powered();
+    }
+
+    public boolean showsCharge() {
+        return charging() || action() == Action.SHOOT || action() == Action.BIRTH;
+    }
+
     public Action action() {
         return ACTIONS[dataWatcher.getWatchableObjectByte(STATE)];
     }
@@ -288,7 +296,7 @@ public class GraveConstruct extends EntityMob implements IBossDisplayData {
         super.onUpdate();
         if (!isEntityAlive()) return;
         if (worldObj.isRemote) {
-            if (charging() || action() == Action.SHOOT || action() == Action.BIRTH) GraveParticles.charge(this);
+            if (showsCharge()) GraveParticles.charge(this);
             return;
         }
         if (summoned && ticksExisted % 5 == 0) refreshPower();

@@ -20,7 +20,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 
 import industries.angelic.behavioral.compat.modern.Flag;
@@ -36,6 +35,7 @@ import industries.angelic.behavioral.core.motion.WalkProfile;
 import industries.angelic.behavioral.core.node.Nodes;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.ActionAnimations;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Rager extends Raider implements GeoEntity {
@@ -230,10 +230,6 @@ public final class Rager extends Raider implements GeoEntity {
             return state.setAndContinue(
                 (flags & 2) != 0 || isSprinting() ? panic : !state.isMoving() ? idle : (flags & 4) != 0 ? run : walk);
         }));
-        controllers.add(
-            new AnimationController<Rager>("melee", 4, state -> PlayState.STOP).triggerableAnim(
-                "attack",
-                RawAnimation.begin()
-                    .thenPlay("attack")));
+        controllers.add(ActionAnimations.<Rager>once("melee", 4, "attack"));
     }
 }

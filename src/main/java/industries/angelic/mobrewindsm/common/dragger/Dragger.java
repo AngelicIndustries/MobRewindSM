@@ -21,11 +21,11 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.DraggerWeb;
+import industries.angelic.mobrewindsm.common.ActionAnimations;
 import industries.angelic.mobrewindsm.common.AlphaMob;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerItems;
@@ -193,10 +193,6 @@ public final class Dragger extends AlphaMob implements GeoEntity {
                 test -> test.setAndContinue(
                     dataWatcher.getWatchableObjectInt(WEB) >= 0 ? drag
                         : !test.isMoving() ? idle : dataWatcher.getWatchableObjectByte(PURSUING) != 0 ? run : walk)));
-        controllers.add(
-            new AnimationController<Dragger>("melee", 4, test -> PlayState.STOP).triggerableAnim(
-                "attack",
-                RawAnimation.begin()
-                    .thenPlay("attack")));
+        controllers.add(ActionAnimations.<Dragger>once("melee", 4, "attack"));
     }
 }

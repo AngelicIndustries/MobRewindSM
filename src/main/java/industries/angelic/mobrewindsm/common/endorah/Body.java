@@ -30,19 +30,19 @@ public final class Body extends Endorah {
     }
 
     void link() {
-        double yaw = Math.toRadians(rotationYaw);
+        double yaw = Math.toRadians(renderYawOffset);
         for (int i = 0; i < 3; i++) {
             if (heads[i] != null && !alive(i)) {
                 heads[i] = null;
                 if (i != 0) growth[i] = 660;
             }
             if (growth[i] > 0 && --growth[i] > 0) continue;
-            double offset = i == 0 ? 0 : i == 1 ? 3.4 : -3.4;
-            double x = posX + Math.cos(yaw) * offset, y = posY + (i == 0 ? 5.7 : 5.5),
-                z = posZ + Math.sin(yaw) * offset;
+            Endorah head = heads[i];
+            if (head == null) head = i == 0 ? new Main(worldObj) : i == 1 ? new Melee(worldObj) : new Ranged(worldObj);
+            double x = posX + Math.cos(yaw) * head.neckOffset(), y = posY + head.neckHeight(),
+                z = posZ + Math.sin(yaw) * head.neckOffset();
             if (heads[i] == null) {
-                Endorah head = i == 0 ? new Main(worldObj) : i == 1 ? new Melee(worldObj) : new Ranged(worldObj);
-                head.body = this;
+                head.attach(this);
                 if (pending[i] != null) head.readFromNBT(pending[i]);
                 else if (i != 0) head.start(Combat.Action.BIRTH);
                 head.setLocationAndAngles(x, y, z, rotationYaw, 0);
@@ -50,7 +50,7 @@ public final class Body extends Endorah {
                 if (pending[i] == null && i != 0) head.playSound(ModernSound.DRAGON_ROAR.id, 2, .75F);
                 heads[i] = head;
                 pending[i] = null;
-            } else heads[i].setPosition(x, y, z);
+            } else head.setPosition(x, y, z);
         }
     }
 

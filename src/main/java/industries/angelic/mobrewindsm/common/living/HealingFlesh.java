@@ -1,6 +1,5 @@
 package industries.angelic.mobrewindsm.common.living;
 
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
@@ -10,9 +9,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
-public final class HealingFlesh extends EntityLiving {
+public final class HealingFlesh extends LightEntities.Living {
 
     private int age;
 

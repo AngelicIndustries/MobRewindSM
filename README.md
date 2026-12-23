@@ -2,6 +2,8 @@
 
 An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs) to Minecraft 1.7.10.
 
+![logo](images/logo_small.png)
+
 [![hub](images/badges/github.png)](https://github.com/AngelicIndustries/MobRewindSM/releases)
 ![forge](images/badges/forge.png)
 [![cord](images/badges/cord.png)](https://discord.gg/xAWCqGrguG)

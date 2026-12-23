@@ -60,7 +60,9 @@ import industries.angelic.mobrewindsm.common.wild.Wrought;
     dependencies = "required-after:gtnhlib;required-after:salamander;required-after:behavioral;required-after:angellib@[1.0.4,);required-after:depensurer@[0.0.1,)",
     guiFactory = MobRewindSM.MODGROUP + "." + MobRewindSM.MODID + ".gui.GuiFactory",
     customProperties = { @Mod.CustomProperty(k = "license", v = "LGPLv3"),
-        @Mod.CustomProperty(k = "issueTrackerUrl", v = "https://github.com/AngelicIndustries/MobRewindSM/issues") })
+        @Mod.CustomProperty(k = "issueTrackerUrl", v = "https://github.com/AngelicIndustries/MobRewindSM/issues"),
+        @Mod.CustomProperty(k = "iconFile", v = "assets/mobrewindsm/logo.png"),
+        @Mod.CustomProperty(k = "backgroundFile", v = "assets/mobrewindsm/background.png") })
 public class MobRewindSM {
 
     public static final String MODID = "mobrewindsm";

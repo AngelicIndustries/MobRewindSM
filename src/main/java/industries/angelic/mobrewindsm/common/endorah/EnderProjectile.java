@@ -1,7 +1,6 @@
 package industries.angelic.mobrewindsm.common.endorah;
 
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.init.Blocks;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -13,9 +12,10 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.wild.Voidfire;
 
-public abstract class EnderProjectile extends EntityThrowable {
+public abstract class EnderProjectile extends LightEntities.Projectile {
 
     static void register() {
         EntityRegistry.registerModEntity(Blast.class, "ender_blast_projectile", 73, MobRewindSM.instance, 128, 1, true);

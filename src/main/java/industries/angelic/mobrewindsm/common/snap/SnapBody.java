@@ -7,7 +7,8 @@ import com.geckolib.animatable.GeoEntity;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
+
+import industries.angelic.mobrewindsm.common.ActionAnimations;
 
 interface SnapBody extends GeoEntity {
 
@@ -31,11 +32,7 @@ interface SnapBody extends GeoEntity {
         RawAnimation idle = RawAnimation.begin()
             .thenLoop("idle");
         controllers.add(new AnimationController<SnapBody>("movement", 4, test -> test.setAndContinue(idle)));
-        controllers.add(
-            new AnimationController<SnapBody>("attacking", 4, test -> PlayState.STOP).triggerableAnim(
-                "attack",
-                RawAnimation.begin()
-                    .thenPlay("attack")));
+        controllers.add(ActionAnimations.<SnapBody>once("attacking", 4, "attack"));
     }
 
     default boolean ready() {

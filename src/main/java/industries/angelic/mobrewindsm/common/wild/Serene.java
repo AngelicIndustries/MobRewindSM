@@ -2,7 +2,6 @@ package industries.angelic.mobrewindsm.common.wild;
 
 import java.util.List;
 
-import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -29,9 +28,10 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
-public final class Serene extends EntityCreature {
+public final class Serene extends LightEntities.Creature {
 
     private static final NavProfile NAV = NavProfile.MODERN_WALKER;
     private static final int ACTION = 20;
@@ -123,6 +123,11 @@ public final class Serene extends EntityCreature {
 
     public int actionTick() {
         return dataWatcher.getWatchableObjectByte(ACTION);
+    }
+
+    public boolean showsAura() {
+        int tick = actionTick();
+        return tick > 0 && tick <= 20;
     }
 
     private AxisAlignedBB area(double radius) {

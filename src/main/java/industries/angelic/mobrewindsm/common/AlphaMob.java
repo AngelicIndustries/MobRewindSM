@@ -4,7 +4,6 @@ import java.util.Locale;
 
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
@@ -15,7 +14,7 @@ import net.minecraftforge.common.BiomeDictionary;
 
 import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
 
-public abstract class AlphaMob extends EntityMob {
+public abstract class AlphaMob extends LightEntities.Monster {
 
     private static final int ALPHA = 20;
 

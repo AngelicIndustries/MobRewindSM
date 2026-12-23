@@ -2,7 +2,6 @@ package industries.angelic.mobrewindsm.common.flore;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
@@ -11,8 +10,9 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 
-public final class FloreSpit extends EntityThrowable {
+public final class FloreSpit extends LightEntities.Projectile {
 
     static final DamageSource DAMAGE = new DamageSource("mobrewindsm.flore");
     private int pierced = -1;

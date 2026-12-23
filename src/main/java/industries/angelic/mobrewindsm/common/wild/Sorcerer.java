@@ -86,6 +86,11 @@ public final class Sorcerer extends Raider {
     }
 
     @Override
+    protected boolean canDespawn() {
+        return !(ridingEntity instanceof Carnager) && super.canDespawn();
+    }
+
+    @Override
     protected boolean enabled() {
         return Config.sorcerers;
     }

@@ -15,9 +15,6 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-import com.gtnewhorizons.angelica.api.BlockLightProvider;
-import com.gtnewhorizons.angelica.dynamiclights.config.EntityLightConfig;
-
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -33,9 +30,31 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.GlowOutline;
+import industries.angelic.mobrewindsm.client.MobLights;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Glowin extends EntityTameable {
+
+    @SideOnly(Side.CLIENT)
+    private volatile int lightRGB;
+
+    @Optional.Method(modid = "angelica")
+    @SideOnly(Side.CLIENT)
+    public void angelica$dynamicLightTick() {
+        lightRGB = MobLights.sample(this);
+    }
+
+    @Optional.Method(modid = "angelica")
+    @SideOnly(Side.CLIENT)
+    public int angelica$getLuminanceRGB() {
+        return MobLights.filtered(this, lightRGB);
+    }
+
+    @Optional.Method(modid = "angelica")
+    @SideOnly(Side.CLIENT)
+    public int angelica$getLuminance() {
+        return MobLights.level(angelica$getLuminanceRGB());
+    }
 
     private static final NavProfile NAV = NavProfile.MODERN_WALKER;
     static final Behavior<Glowin> BRAIN = Behavior.builder(
@@ -186,17 +205,4 @@ public final class Glowin extends EntityTameable {
         }
     }
 
-    @Optional.Method(modid = "angelica")
-    @SideOnly(Side.CLIENT)
-    public int angelica$getLuminanceRGB() {
-        return Config.dynamicLights && isEntityAlive()
-            && !isInvisible()
-            && EntityLightConfig.isEntityTypeEnabled(Glowin.class) ? BlockLightProvider.packRGB(12, 12, 6) : 0;
-    }
-
-    @Optional.Method(modid = "angelica")
-    @SideOnly(Side.CLIENT)
-    public int angelica$getLuminance() {
-        return BlockLightProvider.unpackR(angelica$getLuminanceRGB());
-    }
 }

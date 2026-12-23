@@ -648,7 +648,7 @@ public final class Config {
     @RequiresMcRestart
     public static int wardensMightPotionId = 89;
 
-    @Comment("Allow Glowins and Tunnel Gores to emit dynamic light through Angelica and Supernova.")
+    @Comment("Enable dynamic light from glowing mobs and projectiles through Angelica, with RGB colors from Supernova.")
     @DefaultBoolean(true)
     @RequiresMcRestart
     public static boolean dynamicLights = true;

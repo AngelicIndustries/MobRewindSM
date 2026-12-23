@@ -7,7 +7,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
@@ -40,13 +39,15 @@ import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.WingSpace;
 import industries.angelic.mobrewindsm.common.wild.WildMobs;
 
-public abstract class Endorah extends EntityMob implements GeoEntity {
+public abstract class Endorah extends LightEntities.Monster implements GeoEntity {
 
     static final NavProfile AIR = NavProfile.of(Free.flyer());
-    private static final int ACTION = 20;
+    private static final int ACTION = 20, BODY_ID = 21;
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private Combat.Action current = Combat.Action.IDLE;
     int timer, elapsed;
@@ -210,6 +211,7 @@ public abstract class Endorah extends EntityMob implements GeoEntity {
     protected void entityInit() {
         super.entityInit();
         dataWatcher.addObject(ACTION, "idle");
+        if (attached()) dataWatcher.addObject(BODY_ID, -1);
     }
 
     @Override
@@ -280,6 +282,26 @@ public abstract class Endorah extends EntityMob implements GeoEntity {
 
     final boolean main() {
         return this instanceof Main || this instanceof FlyingMain;
+    }
+
+    void attach(Body parent) {
+        body = parent;
+        dataWatcher.updateObject(BODY_ID, parent.getEntityId());
+    }
+
+    public Body attachedBody() {
+        if (!attached()) return null;
+        if (!worldObj.isRemote) return body;
+        int id = dataWatcher.getWatchableObjectInt(BODY_ID);
+        return id != -1 && worldObj.getEntityByID(id) instanceof Body parent ? parent : null;
+    }
+
+    public double neckOffset() {
+        return this instanceof Main ? 0 : this instanceof Melee ? 3.4 : -3.4;
+    }
+
+    public double neckHeight() {
+        return this instanceof Main ? 5.7 : 5.5;
     }
 
     final boolean attached() {
@@ -363,7 +385,8 @@ public abstract class Endorah extends EntityMob implements GeoEntity {
             motionX = motionY = motionZ = 0;
             return;
         }
-        FlightMotor.travel(this);
+        if (this instanceof Body) WingSpace.travel(this);
+        else FlightMotor.travel(this);
     }
 
     @Override

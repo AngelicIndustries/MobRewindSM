@@ -15,7 +15,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 
 import industries.angelic.mobrewindsm.Config;
@@ -169,10 +168,6 @@ public class Slither extends EntityMob implements GeoEntity {
         controllers.add(
             new AnimationController<Slither>("movement", 4, test -> test.setAndContinue(test.isMoving() ? RUN : IDLE)));
         String clip = this instanceof SlitherMatriarch ? "summon" : "attack";
-        controllers.add(
-            new AnimationController<Slither>("action", 0, test -> PlayState.STOP).triggerableAnim(
-                clip,
-                RawAnimation.begin()
-                    .thenPlay(clip)));
+        controllers.add(ActionAnimations.<Slither>once("action", 0, clip));
     }
 }

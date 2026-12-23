@@ -31,7 +31,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
 import com.geckolib.util.GeckoLibUtil;
 
 import industries.angelic.behavioral.compat.modern.Flag;
@@ -46,6 +45,7 @@ import industries.angelic.behavioral.core.motion.WalkProfile;
 import industries.angelic.behavioral.core.node.Nodes;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.ActionAnimations;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Carnager extends Raider implements GeoEntity {
@@ -482,10 +482,6 @@ public final class Carnager extends Raider implements GeoEntity {
             case SLASH -> slash;
             default -> !state.isMoving() ? idle : action() == PURSUE ? run : walk;
             })));
-        controllers.add(
-            new AnimationController<Carnager>("melee", 8, state -> PlayState.STOP).triggerableAnim(
-                "attack",
-                RawAnimation.begin()
-                    .thenPlay("attack")));
+        controllers.add(ActionAnimations.<Carnager>once("melee", 8, "attack"));
     }
 }
