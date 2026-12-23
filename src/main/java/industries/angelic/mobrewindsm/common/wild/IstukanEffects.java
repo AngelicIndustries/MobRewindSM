@@ -33,6 +33,8 @@ import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
 
 public final class IstukanEffects {
 
+    private static final String BARRIER_HITS = "mobrewindsm:barrierHits";
+
     static void register() {
         new ShellEffects.Effect(Config.blessingOfTheBuilderPotionId, "blessing_of_the_builder", 0x7e552d, false);
         new ShellEffects.Effect(Config.blessingOfTheGiverPotionId, "blessing_of_the_giver", 0xe11a1a, false);
@@ -95,17 +97,31 @@ public final class IstukanEffects {
         if (event.source == DamageSource.fall && e.isPotionActive(Config.blessingOfTheBuilderPotionId))
             event.ammount = 0;
         if (!e.isPotionActive(Config.divineBarrierPotionId)) return;
-        int remaining = level(e, Config.divineBarrierPotionId);
+        // Poison hurts while the game goes through the effects, so the charges it took come off at the next tick.
+        int hits = e.getEntityData()
+            .getInteger(BARRIER_HITS);
+        if (hits > level(e, Config.divineBarrierPotionId)) return;
         event.ammount = 0;
-        e.removePotionEffect(Config.divineBarrierPotionId);
-        if (remaining > 0) {
-            PotionEffect charges = new PotionEffect(Config.divineBarrierPotionId, Integer.MAX_VALUE, remaining - 1);
-            charges.getCurativeItems()
-                .clear();
-            e.addPotionEffect(charges);
-        }
+        e.getEntityData()
+            .setInteger(BARRIER_HITS, hits + 1);
         e.playSound(ModernSound.CAST.id, 1, 1.5F);
         world.func_147487_a("instantSpell", e.posX, e.posY + e.height * .85, e.posZ, 6, .2, .2, .2, .05);
+    }
+
+    private static void spendCharges(EntityLivingBase e) {
+        int hits = e.getEntityData()
+            .getInteger(BARRIER_HITS);
+        if (hits == 0) return;
+        e.getEntityData()
+            .removeTag(BARRIER_HITS);
+        if (!e.isPotionActive(Config.divineBarrierPotionId)) return;
+        int remaining = level(e, Config.divineBarrierPotionId) - hits;
+        e.removePotionEffect(Config.divineBarrierPotionId);
+        if (remaining < 0) return;
+        PotionEffect charges = new PotionEffect(Config.divineBarrierPotionId, Integer.MAX_VALUE, remaining);
+        charges.getCurativeItems()
+            .clear();
+        e.addPotionEffect(charges);
     }
 
     private static int level(EntityLivingBase e, int id) {
@@ -142,6 +158,7 @@ public final class IstukanEffects {
     public void tick(LivingEvent.LivingUpdateEvent event) {
         EntityLivingBase e = event.entityLiving;
         if (!(e.worldObj instanceof WorldServer world) || !e.isEntityAlive()) return;
+        spendCharges(e);
         if (e.isPotionActive(Config.blessingOfTheGiverPotionId)) aura(e, Config.blessingOfTheGiverPotionId, true);
         if (e.isPotionActive(Config.curseOfTheHarmPotionId)) aura(e, Config.curseOfTheHarmPotionId, false);
         if (e.isPotionActive(Config.curseOfTheDrowningPotionId) && e.ticksExisted % 10 == 0
@@ -186,7 +203,10 @@ public final class IstukanEffects {
             .getBoundingBox(e.posX - r, e.posY - r, e.posZ - r, e.posX + r, e.posY + r, e.posZ + r);
         for (EntityCreature target : e.worldObj.getEntitiesWithinAABB(EntityCreature.class, area)) {
             if (target == e || !heal && !(target instanceof EntityAnimal)) continue;
-            target.addPotionEffect(new PotionEffect(heal ? Potion.regeneration.id : Potion.wither.id, 40, 0));
+            // Regeneration heals every 50 ticks of its time, so it has to run rather than be renewed each tick.
+            if (!heal) target.addPotionEffect(new PotionEffect(Potion.wither.id, 40, 0));
+            else if (!target.isPotionActive(Potion.regeneration))
+                target.addPotionEffect(new PotionEffect(Potion.regeneration.id, 100, 0));
         }
     }
 }

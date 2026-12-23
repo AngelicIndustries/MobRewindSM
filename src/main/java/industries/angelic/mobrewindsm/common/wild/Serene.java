@@ -147,7 +147,7 @@ public final class Serene extends LightEntities.Creature {
         }
         super.onUpdate();
         if (!isEntityAlive() || !(worldObj instanceof WorldServer world)) return;
-        Tranquility.aura(this, 32, 60, true);
+        if (ticksExisted % 10 == 1) Tranquility.aura(this, 32, 60, true);
         craft(world);
         if (cooldown > 0) cooldown--;
         int tick = actionTick();

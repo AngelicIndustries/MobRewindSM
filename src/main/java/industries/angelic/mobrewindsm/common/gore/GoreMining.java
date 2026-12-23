@@ -23,12 +23,12 @@ public final class GoreMining {
     public void broken(BlockEvent.BreakEvent event) {
         EntityPlayer miner = event.getPlayer();
         if (event.world.isRemote || miner == null) return;
+        if (!noticed(event.block, event.blockMetadata) && event.world.rand.nextDouble() >= .15) return;
         AxisAlignedBB box = AxisAlignedBB.getBoundingBox(event.x, event.y, event.z, event.x, event.y, event.z)
             .expand(125, 125, 125);
         if (event.world.getEntitiesWithinAABB(TunnelGore.class, box)
             .isEmpty()) return;
-        if (noticed(event.block, event.blockMetadata) || event.world.rand.nextDouble() < .15)
-            strikes.put(miner, miner.ticksExisted + 20);
+        strikes.put(miner, miner.ticksExisted + 20);
     }
 
     static boolean consume(EntityPlayer miner) {

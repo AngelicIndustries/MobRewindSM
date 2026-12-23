@@ -4,6 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
@@ -117,6 +118,16 @@ public final class Glowin extends EntityTameable {
     }
 
     @Override
+    public boolean isCreatureType(EnumCreatureType type, boolean forSpawnCount) {
+        return forSpawnCount ? type == EnumCreatureType.monster : super.isCreatureType(type, false);
+    }
+
+    @Override
+    protected boolean canDespawn() {
+        return !isTamed() && ticksExisted > 2400;
+    }
+
+    @Override
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
@@ -189,7 +200,8 @@ public final class Glowin extends EntityTameable {
             return;
         }
         super.onUpdate();
-        if (!isEntityAlive() || (worldObj.isRemote && !Config.glowinOutlines)) return;
+        if (!isEntityAlive() || (worldObj.isRemote ? !Config.glowinOutlines : (ticksExisted + getEntityId()) % 10 != 0))
+            return;
         for (Object obj : worldObj.getEntitiesWithinAABB(
             EntityLivingBase.class,
             net.minecraft.util.AxisAlignedBB
@@ -199,8 +211,8 @@ public final class Glowin extends EntityTameable {
             if (worldObj.isRemote) GlowOutline.mark(entity);
             else {
                 PotionEffect effect = entity.getActivePotionEffect(Potion.nightVision);
-                if (effect == null || effect.getDuration() < 200)
-                    entity.addPotionEffect(new PotionEffect(Potion.nightVision.id, 200));
+                if (effect == null || effect.getDuration() < 220)
+                    entity.addPotionEffect(new PotionEffect(Potion.nightVision.id, 300));
             }
         }
     }

@@ -66,8 +66,8 @@ public final class GrowlShakes {
         switch (id.toString()) {
             case GoreSounds.FIRST, GoreSounds.FIRST + "_a", GoreSounds.FIRST + "_b" -> shake(sound, .16F, 100, 4, 1);
             case GoreSounds.SECOND, GoreSounds.SECOND + "_a", GoreSounds.SECOND + "_b" -> shake(sound, .48F, 100, 5, 1);
-            case "wretch_roar" -> shake(sound, .52F, 34, 1, 1);
-            case "wretch_bite" -> shake(sound, .24F, 12, .4F, 1.25F);
+            case "mobrewindsm:wretch_roar" -> shake(sound, .52F, 34, 1, 1);
+            case "mobrewindsm:wretch_bite" -> shake(sound, .24F, 12, .4F, 1.25F);
             case GoreSounds.CHARGE -> shake(sound, .8F, 125, 6, 1);
             case GoreSounds.HIT -> shake(sound, .32F, 32, 1.5F, 1.25F);
         }

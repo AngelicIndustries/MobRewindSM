@@ -140,8 +140,8 @@ public final class Tranquility {
     public void tick(LivingEvent.LivingUpdateEvent event) {
         EntityLivingBase e = event.entityLiving;
         if (e.worldObj.isRemote) return;
-        if ((Config.serenes || Config.istukans) && e.isPotionActive(Config.tranquilityPotionId))
-            aura(e, 100, 40, false);
+        if ((Config.serenes || Config.istukans) && (e.ticksExisted + e.getEntityId()) % 10 == 0
+            && e.isPotionActive(Config.tranquilityPotionId)) aura(e, 100, 40, false);
         if (!e.getEntityData()
             .hasKey(UNTIL)) return;
         IAttributeInstance range = e.getEntityAttribute(SharedMonsterAttributes.followRange);

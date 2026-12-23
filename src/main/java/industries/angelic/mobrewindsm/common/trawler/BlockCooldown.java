@@ -84,8 +84,15 @@ public final class BlockCooldown implements IMessage, IMessageHandler<BlockCoold
     @Override
     @SideOnly(Side.CLIENT)
     public IMessage onMessage(BlockCooldown packet, MessageContext context) {
-        EntityPlayer player = Minecraft.getMinecraft().thePlayer;
-        if (player != null) packet.apply(player);
+        Minecraft mc = Minecraft.getMinecraft();
+        // Not a lambda, whose method would stay in this class on a server without the client's classes.
+        mc.func_152344_a(new Runnable() {
+
+            @Override
+            public void run() {
+                if (mc.thePlayer != null) packet.apply(mc.thePlayer);
+            }
+        });
         return null;
     }
 }

@@ -8,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -166,6 +167,22 @@ public final class SMGameTests {
         }
         t.check(meat == 1 && glands >= 1 && glands <= 2, "meat=" + meat + ", glands=" + glands);
         t.sequence()
+            .succeed();
+    }
+
+    @GameTest(description = "Divine Barrier takes a poison hit without upsetting the game's list of effects")
+    public static void barrierAgainstPoison(TestContext t) {
+        Slither mob = t.spawn(Slither::new, 0, 0);
+        mob.addPotionEffect(new PotionEffect(Potion.wither.id, 200, 1));
+        mob.addPotionEffect(new PotionEffect(Config.divineBarrierPotionId, 100000, 1));
+        t.sequence()
+            .waitUntil(
+                "a charge is spent",
+                () -> mob.isPotionActive(Config.divineBarrierPotionId)
+                    && mob.getActivePotionEffect(Potion.potionTypes[Config.divineBarrierPotionId])
+                        .getAmplifier() == 0,
+                60)
+            .then(() -> t.check(mob.getHealth() == mob.getMaxHealth(), "it was hurt"))
             .succeed();
     }
 }
