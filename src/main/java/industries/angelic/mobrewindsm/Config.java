@@ -110,9 +110,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean snaps = true;
 
-    @Comment("Potion ID for Leeching Touch. Use the same ID on the client and server.")
+    @Comment("Potion ID for Leeching Touch. Use the same ID on the client and server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(117)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int leechingTouchPotionId = 117;
 
@@ -121,21 +120,18 @@ public final class Config {
     @RequiresMcRestart
     public static boolean trawlers = true;
 
-    @Comment("Potion ID for Defence Boost. Use the same ID on the client and server.")
+    @Comment("Potion ID for Defence Boost. Use the same ID on the client and server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(118)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int defenceBoostPotionId = 118;
 
-    @Comment("Potion ID for Armor Crumbling Immunity. Use the same ID on the client and server.")
+    @Comment("Potion ID for Armor Crumbling Immunity. Use the same ID on the client and server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(119)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int crumblingImmunityPotionId = 119;
 
-    @Comment("Potion ID for Pauldron Armor Boost. Use the same ID on the client and server.")
+    @Comment("Potion ID for Pauldron Armor Boost. Use the same ID on the client and server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(120)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int pauldronPotionId = 120;
 
@@ -247,15 +243,13 @@ public final class Config {
     @RequiresMcRestart
     public static int wroughtCeiling = 16;
 
-    @Comment("Potion ID for Armor Crumbling. Match the server.")
+    @Comment("Potion ID for Armor Crumbling. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(121)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int armorCrumblingPotionId = 121;
 
-    @Comment("Potion ID for Hemorrhage. Match the server.")
+    @Comment("Potion ID for Hemorrhage. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(122)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int hemorrhagePotionId = 122;
 
@@ -274,9 +268,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean gorgers = true;
 
-    @Comment("Potion ID for Acid. Match the server.")
+    @Comment("Potion ID for Acid. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(123)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int acidPotionId = 123;
 
@@ -290,15 +283,13 @@ public final class Config {
     @RequiresMcRestart
     public static boolean freezes = true;
 
-    @Comment("Potion ID for Frostbite. Match the server.")
+    @Comment("Potion ID for Frostbite. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(124)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int frostbitePotionId = 124;
 
-    @Comment("Potion ID for Frostbite health reduction. Match the server.")
+    @Comment("Potion ID for Frostbite health reduction. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(125)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int frostbiteLossPotionId = 125;
 
@@ -322,15 +313,13 @@ public final class Config {
     @RequiresMcRestart
     public static boolean gadlisks = true;
 
-    @Comment("Potion ID for Contagion. Match the server.")
+    @Comment("Potion ID for Contagion. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(126)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int contagionPotionId = 126;
 
-    @Comment("Potion ID for Venom. Match the server.")
+    @Comment("Potion ID for Venom. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(127)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int venomPotionId = 127;
 
@@ -344,9 +333,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean krill = true;
 
-    @Comment("Potion ID for Dolphin's Grace. Match the server.")
+    @Comment("Potion ID for Dolphin's Grace. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(112)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int dolphinsGracePotionId = 112;
 
@@ -355,9 +343,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean serenes = true;
 
-    @Comment("Potion ID for Tranquility. Match the server.")
+    @Comment("Potion ID for Tranquility. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(111)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int tranquilityPotionId = 111;
 
@@ -372,9 +359,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean blares = true;
 
-    @Comment("Potion ID for Daze. Match the server.")
+    @Comment("Potion ID for Daze. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(110)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int dazePotionId = 110;
 
@@ -388,9 +374,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean hellamanders = true;
 
-    @Comment("Potion ID for Fire Hex. Match the server.")
+    @Comment("Potion ID for Fire Hex. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(109)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int fireHexPotionId = 109;
 
@@ -399,15 +384,13 @@ public final class Config {
     @RequiresMcRestart
     public static boolean roes = true;
 
-    @Comment("Potion ID for Televitality. Match the server.")
+    @Comment("Potion ID for Televitality. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(107)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int televitalityPotionId = 107;
 
-    @Comment("Potion ID for Instability. Match the server.")
+    @Comment("Potion ID for Instability. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(108)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int instabilityPotionId = 108;
 
@@ -416,9 +399,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean voidrakes = true;
 
-    @Comment("Potion ID for Voidfire. Match the server.")
+    @Comment("Potion ID for Voidfire. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(106)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int voidfirePotionId = 106;
 
@@ -452,9 +434,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean stoneGolems = true;
 
-    @Comment("Potion ID for Stone Affinity. Match the server.")
+    @Comment("Potion ID for Stone Affinity. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(105)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int stoneAffinityPotionId = 105;
 
@@ -478,57 +459,48 @@ public final class Config {
     @RequiresMcRestart
     public static boolean istukans = true;
 
-    @Comment("Potion ID for Blessing of the Builder. Match the server.")
+    @Comment("Potion ID for Blessing of the Builder. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(104)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int blessingOfTheBuilderPotionId = 104;
 
-    @Comment("Potion ID for Blessing of the Giver. Match the server.")
+    @Comment("Potion ID for Blessing of the Giver. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(103)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int blessingOfTheGiverPotionId = 103;
 
-    @Comment("Potion ID for Gilded Touch. Match the server.")
+    @Comment("Potion ID for Gilded Touch. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(102)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int gildedTouchPotionId = 102;
 
-    @Comment("Potion ID for Divine Barrier. Match the server.")
+    @Comment("Potion ID for Divine Barrier. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(101)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int divineBarrierPotionId = 101;
 
-    @Comment("Potion ID for Curse of the Harm. Match the server.")
+    @Comment("Potion ID for Curse of the Harm. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(100)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int curseOfTheHarmPotionId = 100;
 
-    @Comment("Potion ID for Curse of the Drowning. Match the server.")
+    @Comment("Potion ID for Curse of the Drowning. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(99)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int curseOfTheDrowningPotionId = 99;
 
-    @Comment("Potion ID for Curse of Undeath. Match the server.")
+    @Comment("Potion ID for Curse of Undeath. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(98)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int curseOfUndeathPotionId = 98;
 
-    @Comment("Potion ID for Curse of the Lightning. Match the server.")
+    @Comment("Potion ID for Curse of the Lightning. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(97)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int curseOfTheLightningPotionId = 97;
 
-    @Comment("Potion ID for Mindburn. Match the server.")
+    @Comment("Potion ID for Mindburn. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(96)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int mindburnPotionId = 96;
 
@@ -537,15 +509,13 @@ public final class Config {
     @RequiresMcRestart
     public static boolean endorah = true;
 
-    @Comment("Potion ID for Endorah Levitation. Match the server.")
+    @Comment("Potion ID for Endorah Levitation. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(95)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int levitationPotionId = 95;
 
-    @Comment("Potion ID for Endorah Slow Falling. Match the server.")
+    @Comment("Potion ID for Endorah Slow Falling. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(94)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int slowFallingPotionId = 94;
 
@@ -559,9 +529,8 @@ public final class Config {
     @RequiresMcRestart
     public static boolean infernalCrown = true;
 
-    @Comment("Potion ID for Infernal Crown. Match the server.")
+    @Comment("Potion ID for Infernal Crown. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(93)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int infernalCrownPotionId = 93;
 
@@ -575,21 +544,18 @@ public final class Config {
     @RequiresMcRestart
     public static boolean morgenstern = true;
 
-    @Comment("ID for Resisteel Slowness. Match the server.")
+    @Comment("ID for Resisteel Slowness. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(92)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int resisteelSlowPotionId = 92;
 
-    @Comment("ID for Resisteel Damage Boost. Match the server.")
+    @Comment("ID for Resisteel Damage Boost. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(91)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int resisteelDamagePotionId = 91;
 
-    @Comment("ID for Morgenstern Slowness. Match the server.")
+    @Comment("ID for Morgenstern Slowness. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(90)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int morgensternSlowPotionId = 90;
 
@@ -647,9 +613,8 @@ public final class Config {
     @RequiresMcRestart
     public static String[] sculkCatalysts = { "etfuturum:sculk_catalyst", "minecraft:sculk_catalyst" };
 
-    @Comment("Potion ID for Warden's Might. Match the server.")
+    @Comment("Potion ID for Warden's Might. Match the server. Use 1 to 127, or higher with the EndlessIDs potion module.")
     @DefaultInt(89)
-    @RangeInt(min = 1, max = 127)
     @RequiresMcRestart
     public static int wardensMightPotionId = 89;
 

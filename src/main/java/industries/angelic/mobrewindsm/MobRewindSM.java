@@ -82,11 +82,15 @@ public class MobRewindSM {
 
     public MobRewindSM() {
         // FML compares snapshot hashes lexically, so check the required API directly.
-        if (MobRewindSM.class.getResource("/industries/angelic/behavioral/entity/PotionSlots.class") == null
-            || MobRewindSM.class.getResource("/industries/angelic/behavioral/entity/ItemMobSpawnEgg.class") == null) {
-            LOG.error("Mob Rewind: SM requires Behavioral 2ea3377-snapshot or a newer compatible build.");
+        try {
+            ClassLoader loader = MobRewindSM.class.getClassLoader();
+            Class.forName("industries.angelic.behavioral.entity.PotionSlots", false, loader)
+                .getMethod("forRegistry", String.class, int.class);
+            Class.forName("industries.angelic.behavioral.entity.ItemMobSpawnEgg", false, loader);
+        } catch (ReflectiveOperationException e) {
+            LOG.error("Mob Rewind: SM requires Behavioral 53108de-snapshot or a newer compatible build.");
             throw new MissingModsException(
-                Collections.singleton(VersionParser.parseVersionReference("behavioral@[2ea3377-snapshot]")));
+                Collections.singleton(VersionParser.parseVersionReference("behavioral@[53108de-snapshot]")));
         }
     }
 

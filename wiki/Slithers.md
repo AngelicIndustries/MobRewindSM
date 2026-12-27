@@ -17,4 +17,4 @@ Both gain Regeneration III for three seconds on a successful bite. A Matriarch a
 
 ## Configuration
 
-In `config/mobrewindsm/mobrewindsm.cfg`, set `general.slithers` to `false` to disable both mobs. Use `slitherFood` and `leechingGland` to control their drops separately. The items stay registered so inventories can still load. The Leeching Touch potion ID defaults to 117. If another mod uses it, set `general.leechingTouchPotionId` to a free ID from 1 to 127 on both sides. Restart after changing either setting.
+In `config/mobrewindsm/mobrewindsm.cfg`, set `general.slithers` to `false` to disable both mobs. Use `slitherFood` and `leechingGland` to control their drops separately. The items stay registered so inventories can still load. The Leeching Touch potion ID defaults to 117. If another mod uses it, set `general.leechingTouchPotionId` to a free ID on both sides. IDs above 127 require the EndlessIDs potion module. Restart after changing either setting.

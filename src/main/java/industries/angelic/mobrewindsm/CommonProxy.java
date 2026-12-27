@@ -82,8 +82,7 @@ public class CommonProxy implements IGuiHandler {
     }
 
     public void preInit(FMLPreInitializationEvent event) {
-        PotionSlots.ensureCapacity(128);
-        new PotionSlots("config/mobrewindsm/mobrewindsm.cfg")
+        PotionSlots.forRegistry("config/mobrewindsm/mobrewindsm.cfg", 128)
             .add("general.contagionPotionId", Config.contagionPotionId, 1, 127)
             .add("general.venomPotionId", Config.venomPotionId, 1, 127)
             .add("general.dolphinsGracePotionId", Config.dolphinsGracePotionId, 1, 127)
