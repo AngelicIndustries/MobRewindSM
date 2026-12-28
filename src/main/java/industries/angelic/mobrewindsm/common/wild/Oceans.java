@@ -25,6 +25,7 @@ import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.SpawnRules;
 
 public final class Oceans {
 
@@ -74,7 +75,7 @@ public final class Oceans {
             || name.equals("cold_ocean")
             || name.equals("frozen_ocean")
             || name.equals("lukewarm_ocean"))
-            EntityRegistry.addSpawn(Krill.class, 14, 3, 6, EnumCreatureType.waterCreature, biome);
+            SpawnRules.addSpawn(Krill.class, 14, 3, 6, EnumCreatureType.waterCreature, biome);
     }
 
     @SubscribeEvent

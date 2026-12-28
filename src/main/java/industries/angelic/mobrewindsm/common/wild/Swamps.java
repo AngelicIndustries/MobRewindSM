@@ -19,6 +19,7 @@ import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.DeferredContent;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
 
 public final class Swamps {
@@ -54,7 +55,7 @@ public final class Swamps {
     public static void spawns(BiomeGenBase biome) {
         if (Config.gadlisks && (biome == BiomeGenBase.swampland || "Murky Marshlands".equals(biome.biomeName)
             || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SWAMP)))
-            EntityRegistry.addSpawn(Gadlisk.class, 12, 1, 2, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Gadlisk.class, 12, 1, 2, EnumCreatureType.monster, biome);
     }
 
     @SubscribeEvent

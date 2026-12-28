@@ -17,7 +17,6 @@ import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.versioning.VersionParser;
 import industries.angelic.mobrewindsm.client.ModernSounds;
 import industries.angelic.mobrewindsm.common.AlphaMob;
@@ -131,6 +130,7 @@ public class MobRewindSM {
         HeartSocket.recipe();
         BlaringHorn.findDripstone();
         Quakes.bombRecipe();
+        SpawnRules.load();
         if (!Config.naturalSpawns) return;
         Flores.spawns();
         for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
@@ -143,34 +143,31 @@ public class MobRewindSM {
             Forests.spawns(biome);
             Swamps.spawns(biome);
             if (Config.quakes && Quake.desert(biome))
-                EntityRegistry.addSpawn(Quake.class, 1, 1, 2, EnumCreatureType.creature, biome);
+                SpawnRules.addSpawn(Quake.class, 1, 1, 2, EnumCreatureType.creature, biome);
             if (Config.viruleons && Viruleon.dry(biome))
-                EntityRegistry.addSpawn(Viruleon.class, 100, 1, 1, EnumCreatureType.monster, biome);
+                SpawnRules.addSpawn(Viruleon.class, 100, 1, 1, EnumCreatureType.monster, biome);
             Oceans.spawns(biome);
             if (Config.blares && Blare.habitat(biome))
-                EntityRegistry.addSpawn(Blare.class, 120, 1, 1, EnumCreatureType.monster, biome);
+                SpawnRules.addSpawn(Blare.class, 120, 1, 1, EnumCreatureType.monster, biome);
             if (Config.serenes
                 && (biome == BiomeGenBase.birchForest || biome.biomeID == BiomeGenBase.birchForest.biomeID + 128
                     || "Silver Birch Forest".equals(biome.biomeName)
                     || "Old Growth Birch Forest".equals(biome.biomeName)))
-                EntityRegistry.addSpawn(Serene.class, 20, 1, 2, EnumCreatureType.creature, biome);
-            if (Config.bowlders) EntityRegistry.addSpawn(Bowlder.class, 34, 1, 1, EnumCreatureType.monster, biome);
-            if (Config.breachers) EntityRegistry.addSpawn(Breacher.class, 10, 1, 1, EnumCreatureType.monster, biome);
+                SpawnRules.addSpawn(Serene.class, 20, 1, 2, EnumCreatureType.creature, biome);
+            if (Config.bowlders) SpawnRules.addSpawn(Bowlder.class, 34, 1, 1, EnumCreatureType.monster, biome);
+            if (Config.breachers) SpawnRules.addSpawn(Breacher.class, 10, 1, 1, EnumCreatureType.monster, biome);
             if (biome.biomeID == 140 || "Frosty Fingers".equals(biome.biomeName)
                 || biome == BiomeGenBase.icePlains
                 || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SNOWY)
                 || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.COLD)) {
-                if (Config.frosts)
-                    EntityRegistry.addSpawn(IceMob.Frost.class, 22, 1, 2, EnumCreatureType.monster, biome);
-                if (Config.freezes)
-                    EntityRegistry.addSpawn(IceMob.Freeze.class, 10, 1, 1, EnumCreatureType.monster, biome);
+                if (Config.frosts) SpawnRules.addSpawn(IceMob.Frost.class, 22, 1, 2, EnumCreatureType.monster, biome);
+                if (Config.freezes) SpawnRules.addSpawn(IceMob.Freeze.class, 10, 1, 1, EnumCreatureType.monster, biome);
             }
-            if (Config.eaters) EntityRegistry.addSpawn(Burrower.Eater.class, 60, 1, 3, EnumCreatureType.monster, biome);
-            if (Config.gorgers)
-                EntityRegistry.addSpawn(Burrower.Gorger.class, 30, 1, 2, EnumCreatureType.monster, biome);
-            if (Config.wroughts) EntityRegistry.addSpawn(Wrought.class, 34, 1, 1, EnumCreatureType.monster, biome);
-            if (Config.wretches) EntityRegistry.addSpawn(Wretch.class, 14, 1, 1, EnumCreatureType.monster, biome);
-            if (Config.draggers) EntityRegistry.addSpawn(Dragger.class, 14, 1, 1, EnumCreatureType.monster, biome);
+            if (Config.eaters) SpawnRules.addSpawn(Burrower.Eater.class, 60, 1, 3, EnumCreatureType.monster, biome);
+            if (Config.gorgers) SpawnRules.addSpawn(Burrower.Gorger.class, 30, 1, 2, EnumCreatureType.monster, biome);
+            if (Config.wroughts) SpawnRules.addSpawn(Wrought.class, 34, 1, 1, EnumCreatureType.monster, biome);
+            if (Config.wretches) SpawnRules.addSpawn(Wretch.class, 14, 1, 1, EnumCreatureType.monster, biome);
+            if (Config.draggers) SpawnRules.addSpawn(Dragger.class, 14, 1, 1, EnumCreatureType.monster, biome);
         }
     }
 

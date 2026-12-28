@@ -17,6 +17,7 @@ import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.SpawnRules;
 
 public final class Forests {
 
@@ -85,8 +86,8 @@ public final class Forests {
     public static void spawns(BiomeGenBase biome) {
         if (Config.dangles
             && (bamboo(name(biome)) || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.JUNGLE)))
-            EntityRegistry.addSpawn(Dangle.class, 50, 1, 1, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Dangle.class, 50, 1, 1, EnumCreatureType.monster, biome);
         if (Config.glowins && (biome == BiomeGenBase.roofedForest || dark(name(biome))))
-            EntityRegistry.addSpawn(Glowin.class, 12, 1, 2, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Glowin.class, 12, 1, 2, EnumCreatureType.monster, biome);
     }
 }
