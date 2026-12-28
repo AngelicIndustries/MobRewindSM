@@ -23,6 +23,7 @@ import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
@@ -134,8 +135,8 @@ public final class Inferno {
             || "Corrupted Wastes".equals(biome.biomeName)
             || "Flaming Hellscapes".equals(biome.biomeName)
             || "Torrid Crags".equals(biome.biomeName)))
-            EntityRegistry.addSpawn(Hellamander.class, 16, 1, 2, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Hellamander.class, 16, 1, 2, EnumCreatureType.monster, biome);
         if (Config.crimlins && forest(biome))
-            EntityRegistry.addSpawn(Crimlin.class, 10, 1, 2, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Crimlin.class, 10, 1, 2, EnumCreatureType.monster, biome);
     }
 }

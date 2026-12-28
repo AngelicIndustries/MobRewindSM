@@ -28,6 +28,7 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.FlightMotor;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.client.FloreParticles;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.WingSpace;
@@ -136,6 +137,7 @@ public final class Voidrake extends HeavyMob {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return enabled() && SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
         return enabled() && worldObj.difficultySetting != EnumDifficulty.PEACEFUL

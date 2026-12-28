@@ -24,6 +24,7 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.FlightMotor;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.client.FloreParticles;
 import industries.angelic.mobrewindsm.common.AlphaMob;
 import industries.angelic.mobrewindsm.common.ModernSound;
@@ -120,6 +121,7 @@ public class Roe extends AlphaMob {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return enabled() && SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
         return enabled() && !(this instanceof Summon)

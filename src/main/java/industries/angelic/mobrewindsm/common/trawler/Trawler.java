@@ -26,6 +26,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.anextratouch.handlers.client.camera.ScreenShakeManager;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.Achievements;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
@@ -107,6 +108,7 @@ public final class Trawler extends EntityMob {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return Config.trawlers && SpawnRules.accepts(this);
         return Config.trawlers && posY > 60
             && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
             && TrawlerWorld.unlocked(worldObj)

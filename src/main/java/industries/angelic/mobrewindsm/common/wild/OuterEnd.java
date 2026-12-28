@@ -16,6 +16,7 @@ import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.Achievements;
 import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
 
@@ -101,8 +102,8 @@ public final class OuterEnd {
     public static void spawns(BiomeGenBase biome) {
         if (Config.voidrakes && (biome == BiomeGenBase.sky || "End Highlands".equalsIgnoreCase(biome.biomeName)
             || "End Barrens".equalsIgnoreCase(biome.biomeName)))
-            EntityRegistry.addSpawn(Voidrake.class, 10, 1, 1, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Voidrake.class, 10, 1, 1, EnumCreatureType.monster, biome);
         if (Config.roes && (islands(biome) || biome == BiomeGenBase.sky))
-            EntityRegistry.addSpawn(Roe.class, 20, 1, 2, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Roe.class, 20, 1, 2, EnumCreatureType.monster, biome);
     }
 }

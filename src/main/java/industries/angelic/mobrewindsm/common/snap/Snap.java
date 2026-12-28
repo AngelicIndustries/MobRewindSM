@@ -13,6 +13,7 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.util.GeckoLibUtil;
 
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Snap extends EntityMob implements SnapBody {
@@ -35,6 +36,7 @@ public final class Snap extends EntityMob implements SnapBody {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return Config.snaps && SpawnRules.accepts(this);
         return Config.snaps && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
             && worldObj.isDaytime()
             && worldObj.canBlockSeeTheSky(

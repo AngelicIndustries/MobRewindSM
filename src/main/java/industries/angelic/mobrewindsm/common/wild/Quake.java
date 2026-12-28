@@ -33,6 +33,7 @@ import industries.angelic.behavioral.core.node.Nodes;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
@@ -127,6 +128,7 @@ public final class Quake extends EntityTameable {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return Config.quakes && SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
         return Config.quakes && worldObj.provider.dimensionId == 0

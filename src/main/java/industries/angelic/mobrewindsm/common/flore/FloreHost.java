@@ -19,6 +19,7 @@ import net.minecraftforge.common.BiomeDictionary;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.client.FloreParticles;
 import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
@@ -47,6 +48,8 @@ public abstract class FloreHost extends EntityMob {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass()))
+            return (this instanceof Zombiflore ? Config.zombiflores : Config.carniflores) && SpawnRules.accepts(this);
         boolean walking = this instanceof Zombiflore;
         if (!(walking ? Config.zombiflores : Config.carniflores)
             || worldObj.difficultySetting == EnumDifficulty.PEACEFUL) return false;

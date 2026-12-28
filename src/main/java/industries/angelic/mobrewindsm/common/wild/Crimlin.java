@@ -28,6 +28,7 @@ import industries.angelic.behavioral.core.node.Nodes;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.client.FloreParticles;
 import industries.angelic.mobrewindsm.client.LivingModels;
 import industries.angelic.mobrewindsm.common.ModernSound;
@@ -166,6 +167,7 @@ public final class Crimlin extends HeavyMob {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return Config.crimlins && SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), z = MathHelper.floor_double(posZ),
             y = MathHelper.floor_double(boundingBox.minY);
         return Config.crimlins && worldObj.difficultySetting != EnumDifficulty.PEACEFUL

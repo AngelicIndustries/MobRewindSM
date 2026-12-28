@@ -8,9 +8,9 @@ import net.minecraft.world.biome.BiomeGenBase;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Optional;
-import cpw.mods.fml.common.registry.EntityRegistry;
 import industries.angelic.biomic.api.BiomicBiomeApi;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.snap.Snap;
 import industries.angelic.mobrewindsm.common.trawler.Trawler;
 
@@ -50,12 +50,12 @@ public final class Habitats {
         if (Config.slithers && (biome == BiomeGenBase.swampland || biome.biomeID == 134
             || "Murky Marshlands".equals(biome.biomeName)
             || "Mangrove Swamp".equals(biome.biomeName))) {
-            EntityRegistry.addSpawn(Slither.class, 120, 1, 3, EnumCreatureType.monster, biome);
-            EntityRegistry.addSpawn(SlitherMatriarch.class, 80, 1, 1, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Slither.class, 120, 1, 3, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(SlitherMatriarch.class, 80, 1, 1, EnumCreatureType.monster, biome);
         }
         if (Config.snaps && (biome == BiomeGenBase.desert || biome == BiomeGenBase.desertHills || desert(biome)))
-            EntityRegistry.addSpawn(Snap.class, 20, 3, 5, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Snap.class, 20, 3, 5, EnumCreatureType.monster, biome);
         if (Config.trawlers && (biome == BiomeGenBase.mesa || biome.biomeID == 165 || badlands(biome)))
-            EntityRegistry.addSpawn(Trawler.class, 10, 1, 1, EnumCreatureType.monster, biome);
+            SpawnRules.addSpawn(Trawler.class, 10, 1, 1, EnumCreatureType.monster, biome);
     }
 }

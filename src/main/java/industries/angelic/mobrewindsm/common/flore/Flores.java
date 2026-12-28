@@ -27,6 +27,7 @@ import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.SpawnRules;
 
 public final class Flores {
 
@@ -81,9 +82,9 @@ public final class Flores {
         for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
             if (biome == null) continue;
             if (Config.carniflores && FloreHost.habitat(biome, false))
-                EntityRegistry.addSpawn(Carniflore.class, 60, 1, 1, EnumCreatureType.monster, biome);
+                SpawnRules.addSpawn(Carniflore.class, 60, 1, 1, EnumCreatureType.monster, biome);
             if (Config.zombiflores && FloreHost.habitat(biome, true))
-                EntityRegistry.addSpawn(Zombiflore.class, 20, 1, 2, EnumCreatureType.monster, biome);
+                SpawnRules.addSpawn(Zombiflore.class, 20, 1, 2, EnumCreatureType.monster, biome);
         }
     }
 

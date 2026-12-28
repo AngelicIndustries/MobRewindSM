@@ -18,6 +18,7 @@ import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.GeckoLibUtil;
 
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 
 public class Slither extends EntityMob implements GeoEntity {
 
@@ -64,6 +65,7 @@ public class Slither extends EntityMob implements GeoEntity {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return Config.slithers && SpawnRules.accepts(this);
         return Config.slithers && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
             && posY >= 60
             && worldObj.checkNoEntityCollision(boundingBox)

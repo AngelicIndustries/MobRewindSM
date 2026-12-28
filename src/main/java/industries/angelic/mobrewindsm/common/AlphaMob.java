@@ -12,6 +12,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
 
 public abstract class AlphaMob extends LightEntities.Monster {
@@ -84,6 +85,7 @@ public abstract class AlphaMob extends LightEntities.Monster {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return enabled() && SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
         return enabled() && worldObj.provider.dimensionId == 0

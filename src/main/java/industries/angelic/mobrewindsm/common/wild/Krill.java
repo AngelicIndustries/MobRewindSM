@@ -34,6 +34,7 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.Motor;
 import industries.angelic.behavioral.entity.nav.NavProfile;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.SpawnRules;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Krill extends EntityMob implements GeoEntity {
@@ -131,6 +132,7 @@ public final class Krill extends EntityMob implements GeoEntity {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return Config.krill && SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
         return Config.krill && worldObj.difficultySetting != EnumDifficulty.PEACEFUL
