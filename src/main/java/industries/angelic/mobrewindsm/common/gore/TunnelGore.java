@@ -64,6 +64,7 @@ public final class TunnelGore extends EntityCreature {
     }
 
     private static final int STATE = 20, START = 21, HIT = 22;
+    private static final int TUNNEL_LENGTH = 140;
     private static final DamageSource DEATH = new DamageSource("mobrewindsm.tunnel_gore_death")
         .setDamageBypassesArmor();
     private static final DamageSource BITE = new DamageSource("mobrewindsm.tunnel_gore_bite");
@@ -433,14 +434,11 @@ public final class TunnelGore extends EntityCreature {
 
     boolean insideTunnel(EntityPlayer player, double radius) {
         ForgeDirection d = forward();
-        for (int i = 0; i < 15; i++) {
-            double x = posX + i * 10 * d.offsetX, z = posZ + i * 10 * d.offsetZ;
-            if (player.boundingBox.intersectsWith(
-                AxisAlignedBB
-                    .getBoundingBox(x - radius, posY - radius, z - radius, x + radius, posY + radius, z + radius)))
-                return true;
-        }
-        return false;
+        // Sweep the original detection box to the last sample, preserving the padding at both ends.
+        AxisAlignedBB tunnel = AxisAlignedBB
+            .getBoundingBox(posX - radius, posY - radius, posZ - radius, posX + radius, posY + radius, posZ + radius)
+            .addCoord(d.offsetX * TUNNEL_LENGTH, 0, d.offsetZ * TUNNEL_LENGTH);
+        return player.boundingBox.intersectsWith(tunnel);
     }
 
     private void bite() {
