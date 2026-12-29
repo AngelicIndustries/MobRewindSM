@@ -89,21 +89,36 @@ public abstract class IceMob extends HeavyMob {
 
     @Override
     protected boolean validSpawn(int x, int y, int z) {
-        if (!worldObj.canBlockSeeTheSky(x, y, z)) return false;
-        BiomeGenBase biome = Habitats.at(worldObj, x, y, z);
-        String name = biome.biomeName == null ? ""
-            : biome.biomeName.toLowerCase(java.util.Locale.ROOT)
-                .replace(" ", "_");
-        String key = WildMobs.biome(worldObj, x, y, z);
-        boolean spikes = biome == BiomeGenBase.getBiome(140) || name.equals("ice_spikes")
+        return eligible(worldObj, x, y, z, this instanceof Freeze);
+    }
+
+    static boolean eligible(World world, int x, int y, int z, boolean freeze) {
+        if (!world.canBlockSeeTheSky(x, y, z)) return false;
+        BiomeGenBase biome = Habitats.at(world, x, y, z);
+        String key = WildMobs.biome(world, x, y, z);
+        return spikes(biome, key) || freeze && peaks(biome, key) && TrawlerWorld.unlocked(world);
+    }
+
+    static boolean spikes(BiomeGenBase biome, String key) {
+        String name = name(biome);
+        return biome.biomeID == 140 || name.equals("ice_spikes")
             || name.equals("ice_plains_spikes")
             || name.equals("frosty_fingers")
             || key.endsWith("frosty_fingers")
             || key.endsWith("ice_spikes");
-        if (this instanceof Frost) return spikes;
-        return spikes || (name.equals("frozen_peaks") || name.equals("snowy_slopes")
+    }
+
+    static boolean peaks(BiomeGenBase biome, String key) {
+        String name = name(biome);
+        return name.equals("frozen_peaks") || name.equals("snowy_slopes")
             || key.endsWith("frozen_peaks")
-            || key.endsWith("snowy_slopes")) && TrawlerWorld.unlocked(worldObj);
+            || key.endsWith("snowy_slopes");
+    }
+
+    private static String name(BiomeGenBase biome) {
+        return biome.biomeName == null ? ""
+            : biome.biomeName.toLowerCase(java.util.Locale.ROOT)
+                .replace(" ", "_");
     }
 
     public static final class Frost extends IceMob {

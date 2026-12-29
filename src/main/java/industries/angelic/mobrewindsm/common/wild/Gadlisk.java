@@ -128,9 +128,15 @@ public final class Gadlisk extends AlphaMob {
 
     @Override
     protected boolean validSpawn(int x, int y, int z) {
-        if (WildMobs.modernHeight(worldObj, y) < 64 || !TrawlerWorld.unlocked(worldObj)) return false;
-        BiomeGenBase biome = Habitats.at(worldObj, x, y, z);
-        String key = WildMobs.biome(worldObj, x, y, z);
+        return eligible(worldObj, x, y, z);
+    }
+
+    static boolean eligible(World world, int x, int y, int z) {
+        return WildMobs.modernHeight(world, y) >= 64 && TrawlerWorld.unlocked(world)
+            && swamp(Habitats.at(world, x, y, z), WildMobs.biome(world, x, y, z));
+    }
+
+    static boolean swamp(BiomeGenBase biome, String key) {
         return biome == BiomeGenBase.swampland || "Murky Marshlands".equals(biome.biomeName)
             || key.equals("minecraft:swamp")
             || key.endsWith("/murky_marshlands");

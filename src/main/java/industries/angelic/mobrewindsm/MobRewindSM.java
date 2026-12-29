@@ -4,7 +4,6 @@ import java.util.Collections;
 
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraftforge.common.BiomeDictionary;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -35,7 +34,6 @@ import industries.angelic.mobrewindsm.common.wild.Burrower;
 import industries.angelic.mobrewindsm.common.wild.Cold;
 import industries.angelic.mobrewindsm.common.wild.Forests;
 import industries.angelic.mobrewindsm.common.wild.HeartSocket;
-import industries.angelic.mobrewindsm.common.wild.IceMob;
 import industries.angelic.mobrewindsm.common.wild.Inferno;
 import industries.angelic.mobrewindsm.common.wild.NetherGear;
 import industries.angelic.mobrewindsm.common.wild.Oceans;
@@ -47,7 +45,7 @@ import industries.angelic.mobrewindsm.common.wild.Serene;
 import industries.angelic.mobrewindsm.common.wild.Swamps;
 import industries.angelic.mobrewindsm.common.wild.Tranquility;
 import industries.angelic.mobrewindsm.common.wild.Viruleon;
-import industries.angelic.mobrewindsm.common.wild.Wretch;
+import industries.angelic.mobrewindsm.common.wild.WildMobs;
 import industries.angelic.mobrewindsm.common.wild.WretchedGear;
 import industries.angelic.mobrewindsm.common.wild.Wrought;
 
@@ -157,17 +155,10 @@ public class MobRewindSM {
                 SpawnRules.addSpawn(Serene.class, 20, 1, 2, EnumCreatureType.creature, biome);
             if (Config.bowlders) SpawnRules.addSpawn(Bowlder.class, 34, 1, 1, EnumCreatureType.monster, biome);
             if (Config.breachers) SpawnRules.addSpawn(Breacher.class, 10, 1, 1, EnumCreatureType.monster, biome);
-            if (biome.biomeID == 140 || "Frosty Fingers".equals(biome.biomeName)
-                || biome == BiomeGenBase.icePlains
-                || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SNOWY)
-                || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.COLD)) {
-                if (Config.frosts) SpawnRules.addSpawn(IceMob.Frost.class, 22, 1, 2, EnumCreatureType.monster, biome);
-                if (Config.freezes) SpawnRules.addSpawn(IceMob.Freeze.class, 10, 1, 1, EnumCreatureType.monster, biome);
-            }
+            WildMobs.spawns(biome);
             if (Config.eaters) SpawnRules.addSpawn(Burrower.Eater.class, 60, 1, 3, EnumCreatureType.monster, biome);
             if (Config.gorgers) SpawnRules.addSpawn(Burrower.Gorger.class, 30, 1, 2, EnumCreatureType.monster, biome);
             if (Config.wroughts) SpawnRules.addSpawn(Wrought.class, 34, 1, 1, EnumCreatureType.monster, biome);
-            if (Config.wretches) SpawnRules.addSpawn(Wretch.class, 14, 1, 1, EnumCreatureType.monster, biome);
             if (Config.draggers) SpawnRules.addSpawn(Dragger.class, 14, 1, 1, EnumCreatureType.monster, biome);
         }
     }

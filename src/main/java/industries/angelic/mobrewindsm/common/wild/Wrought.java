@@ -63,16 +63,16 @@ public final class Wrought extends HeavyMob {
         return ModernSound.GENERIC_DEATH.id;
     }
 
+    static boolean inRange(World world, int y) {
+        return WildMobs.biomic(world) ? WildMobs.modernHeight(world, y) < 0 : y < Config.wroughtCeiling;
+    }
+
     @Override
     protected boolean validSpawn(int x, int y, int z) {
-        boolean tooHigh = WildMobs.biomic(worldObj) ? WildMobs.modernHeight(worldObj, y) >= 0
-            : y >= Config.wroughtCeiling;
-        if (tooHigh || worldObj.canBlockSeeTheSky(x, y, z)
+        if (!inRange(worldObj, y) || worldObj.canBlockSeeTheSky(x, y, z)
             || worldObj.getSavedLightValue(EnumSkyBlock.Block, x, y, z) >= 5) return false;
-        String key = WildMobs.biome(worldObj, x, y, z);
-        return !WildMobs.deepDark(key) && !key.startsWith("alexscaves:")
-            && worldObj.getEntitiesWithinAABB(Wrought.class, box(50))
-                .isEmpty();
+        return WildMobs.cave(worldObj, x, y, z, false) && worldObj.getEntitiesWithinAABB(Wrought.class, box(50))
+            .isEmpty();
     }
 
     @Override

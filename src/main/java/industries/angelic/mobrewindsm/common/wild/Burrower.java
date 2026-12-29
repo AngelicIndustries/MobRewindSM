@@ -155,14 +155,18 @@ public abstract class Burrower extends HeavyMob implements GeoEntity {
         return super.attackEntityFrom(source, amount);
     }
 
+    static boolean inRange(World world, int y, boolean large) {
+        int modern = WildMobs.modernHeight(world, y);
+        return modern < 40 && modern > (large ? -20 : 0);
+    }
+
     @Override
     protected boolean validSpawn(int x, int y, int z) {
         if (worldObj.getSavedLightValue(EnumSkyBlock.Block, x, y, z) != 0) return false;
-        int modern = WildMobs.modernHeight(worldObj, y);
-        if (modern >= 40 || modern <= (large() ? -20 : 0)) return false;
+        if (!inRange(worldObj, y, large())) return false;
         if (large() && (!TrawlerWorld.unlocked(worldObj) || !worldObj.getEntitiesWithinAABB(Gorger.class, box(30))
             .isEmpty())) return false;
-        return !WildMobs.deepDark(WildMobs.biome(worldObj, x, y, z));
+        return WildMobs.cave(worldObj, x, y, z, true);
     }
 
     private void dust(int count) {

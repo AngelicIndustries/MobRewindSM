@@ -115,8 +115,7 @@ public final class Bowlder extends HeavyMob implements GeoEntity {
     protected boolean validSpawn(int x, int y, int z) {
         if (!super.validSpawn(x, y, z) || WildMobs.modernHeight(worldObj, y) >= 40 || !TrawlerWorld.unlocked(worldObj))
             return false;
-        String key = WildMobs.biome(worldObj, x, y, z);
-        return !WildMobs.deepDark(key) && !key.startsWith("alexscaves:")
+        return WildMobs.cave(worldObj, x, y, z, false)
             && worldObj.getEntitiesWithinAABBExcludingEntity(this, box(50), e -> e instanceof Bowlder)
                 .isEmpty();
     }

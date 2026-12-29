@@ -8,7 +8,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
@@ -53,8 +52,7 @@ public final class Swamps {
     }
 
     public static void spawns(BiomeGenBase biome) {
-        if (Config.gadlisks && (biome == BiomeGenBase.swampland || "Murky Marshlands".equals(biome.biomeName)
-            || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SWAMP)))
+        if (Config.gadlisks && Gadlisk.swamp(biome, WildMobs.key(biome)))
             SpawnRules.addSpawn(Gadlisk.class, 12, 1, 2, EnumCreatureType.monster, biome);
     }
 

@@ -2,6 +2,10 @@
 
 Mob Rewind registers ordinary biome spawn entries. The mob's own checks still apply, including light, height, spacing, difficulty and progression. Eggs and summoning commands bypass many of these checks. Use the switches in `config/mobrewindsm/mobrewindsm.cfg` to disable individual families.
 
+With a matching Behavioral build, the built-in spawner checks height, sky access and Wither progression for relevant species before drawing a mob. For example, an Eater contributes no weight at Y 70 in a vanilla world. Individual mobs still check their final placement. Set a species to `mode=external` in `config/mobrewindsm/spawning.cfg` if another spawner should own its rules.
+
+Ordinary Ice Plains and Taiga have neither Frost nor Freeze. Both can spawn under open sky in Ice Plains Spikes and Frosty Fingers. After a Wither kill, Freeze can also spawn in Frozen Peaks and Snowy Slopes. Wretch requires covered ground in Forlorn Hollows after a Wither kill.
+
 ## Biomic
 
 The mod uses Biomic's biome at the spawn block for cave checks. For example, a Carniflore in Lush Caves uses the lush skin even when the surface above it is a different biome. A Blare requires Dripstone Caves.
