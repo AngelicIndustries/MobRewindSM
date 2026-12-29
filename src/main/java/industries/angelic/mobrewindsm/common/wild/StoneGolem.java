@@ -129,7 +129,8 @@ public final class StoneGolem extends EntityTameable {
 
     @Override
     public boolean interact(EntityPlayer player) {
-        if (!Config.stoneGolems || isTamed() && !func_152114_e(player)) return false;
+        if (!Config.stoneGolems) return false;
+        if (isTamed() && (!func_152114_e(player) || player.getHeldItem() != null)) return false;
         if (worldObj.isRemote) return true;
         String message;
         if (!isTamed()) {
