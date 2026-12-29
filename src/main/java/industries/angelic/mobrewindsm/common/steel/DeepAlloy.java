@@ -36,6 +36,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.living.Impact;
 import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
@@ -81,12 +82,16 @@ public final class DeepAlloy {
         if (Config.deepAlloy) MinecraftForge.EVENT_BUS.register(new DeepAlloy());
     }
 
+    private static Item findItem(String key) {
+        int split = key.indexOf(':');
+        if (split < 1 || split == key.length() - 1) return null;
+        return GameRegistry.findItem(key.substring(0, split), key.substring(split + 1));
+    }
+
     private static List<ItemStack> ingredients(String[] keys, String... ores) {
         List<ItemStack> stacks = new ArrayList<>();
         for (String key : keys) {
-            int split = key.indexOf(':');
-            if (split < 1) continue;
-            Item item = GameRegistry.findItem(key.substring(0, split), key.substring(split + 1));
+            Item item = findItem(key);
             if (item != null) stacks.add(new ItemStack(item));
         }
         for (String ore : ores) for (ItemStack stack : OreDictionary.getOres(ore)) if (stacks.stream()
@@ -94,20 +99,47 @@ public final class DeepAlloy {
         return stacks;
     }
 
+    private static ItemStack echoShardOutput() {
+        String key = Config.echoShardOutput.trim();
+        if ("off".equalsIgnoreCase(key)) return null;
+        if ("auto".equalsIgnoreCase(key)) {
+            // An ore entry can be a pack substitute. Only auto-craft items registered as Echo Shards.
+            for (ItemStack stack : ingredients(
+                new String[] { "etfuturum:echo_shard", "minecraft:echo_shard" },
+                "shardEcho",
+                "echoShard")) {
+                if (stack.getItemDamage() == OreDictionary.WILDCARD_VALUE || stack.getMaxStackSize() < 8) continue;
+                String name = Item.itemRegistry.getNameForObject(stack.getItem());
+                if (name != null && (name.endsWith(":echo_shard") || name.endsWith(":echoShard"))) return stack;
+            }
+            return null;
+        }
+        Item item = findItem(key);
+        if (item != null) {
+            ItemStack output = new ItemStack(item);
+            if (output.getMaxStackSize() >= 8) return output;
+        }
+        MobRewindSM.LOG.warn("Cannot craft eight of echoShardOutput '{}'. Skipping the Echo Shard recipe.", key);
+        return null;
+    }
+
+    private static void echoShardRecipe() {
+        ItemStack output = echoShardOutput();
+        if (output == null) return;
+        output.stackSize = 8;
+        for (ItemStack amethyst : ingredients(
+            new String[] { "etfuturum:amethyst_shard", "minecraft:amethyst_shard" },
+            "shardAmethyst"))
+            if (amethyst.getItem() != output.getItem())
+                GameRegistry.addRecipe(output.copy(), "aaa", "ava", "aaa", 'a', amethyst, 'v', VEIN);
+    }
+
     public static void recipes() {
         if (!Config.deepAlloy) return;
+        echoShardRecipe();
         Item ingot = SET.ingot;
         for (ItemStack shard : ingredients(Config.echoShards, "shardEcho", "echoShard")) {
             SET.tools(shard);
-            if (shard.getItemDamage() != OreDictionary.WILDCARD_VALUE) {
-                ItemStack output = shard.copy();
-                output.stackSize = 8;
-                for (ItemStack amethyst : ingredients(
-                    new String[] { "etfuturum:amethyst_shard", "minecraft:amethyst_shard" },
-                    "shardAmethyst"))
-                    if (amethyst.getItem() != shard.getItem())
-                        GameRegistry.addRecipe(output.copy(), "aaa", "ava", "aaa", 'a', amethyst, 'v', VEIN);
-            }
             if (Config.resisteel && Config.gorgers)
                 GameRegistry.addShapelessRecipe(new ItemStack(ingot, 2), Steel.SET.ingot, VEIN, shard, Burrowers.BILE);
         }

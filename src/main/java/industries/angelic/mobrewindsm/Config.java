@@ -3,6 +3,7 @@ package industries.angelic.mobrewindsm;
 import com.gtnewhorizon.gtnhlib.config.Config.Comment;
 import com.gtnewhorizon.gtnhlib.config.Config.DefaultBoolean;
 import com.gtnewhorizon.gtnhlib.config.Config.DefaultInt;
+import com.gtnewhorizon.gtnhlib.config.Config.DefaultString;
 import com.gtnewhorizon.gtnhlib.config.Config.LangKeyPattern;
 import com.gtnewhorizon.gtnhlib.config.Config.RangeInt;
 import com.gtnewhorizon.gtnhlib.config.Config.RequiresMcRestart;
@@ -608,10 +609,15 @@ public final class Config {
     @RequiresMcRestart
     public static String[] wardenSources = { "Warden", "minecraft:warden", "etfuturum.warden" };
 
-    @Comment("Echo Shard items for Deep Alloy. Also accepts shardEcho and echoShard.")
+    @Comment("Echo Shard inputs for Deep Alloy ingots and tools. Also accepts shardEcho and echoShard.")
     @com.gtnewhorizon.gtnhlib.config.Config.DefaultStringList({ "etfuturum:echo_shard", "minecraft:echo_shard" })
     @RequiresMcRestart
     public static String[] echoShards = { "etfuturum:echo_shard", "minecraft:echo_shard" };
+
+    @Comment("Output of the Warden Vein and amethyst recipe. Use auto for an Echo Shard, off to disable, or modid:item for an explicit output of eight.")
+    @DefaultString("auto")
+    @RequiresMcRestart
+    public static String echoShardOutput = "auto";
 
     @Comment("Sculk Catalyst items for Deep Alloy armor. Also accepts sculkCatalyst.")
     @com.gtnewhorizon.gtnhlib.config.Config.DefaultStringList({ "etfuturum:sculk_catalyst",
