@@ -275,9 +275,9 @@ final class Combat {
                 boolean block = blocking(victim);
                 float damage = lunge ? (block ? 8 : 50) : mob.main() ? (block ? 25 : 70) : (block ? 12 : 60);
                 if (lunge) victim.addVelocity(.05 * dir.xCoord, .05 * dir.yCoord, .05 * dir.zCoord);
-                victim.attackEntityFrom(DamageSource.causeMobDamage(mob), damage);
+                boolean hit = victim.attackEntityFrom(DamageSource.causeMobDamage(mob), damage);
                 if (!lunge && block && victim instanceof EntityPlayer p) BlockCooldown.interrupt(p, 200);
-                if (!block) feed = true;
+                if (hit && !block) feed = true;
             }
         }
         if (lunge) return;

@@ -73,6 +73,7 @@ public final class LayerRenderer extends RenderLiving {
         private final String name;
         private LayerData mesh;
         private LayerClips clips;
+        private LayerData.Bone look;
         private DangleFoliage foliage;
         private final ResourceLocation alpha, glow, shield;
         private static final ResourceLocation ACTION = skin("serene_action"), SERENE = skin("serene");
@@ -100,6 +101,13 @@ public final class LayerRenderer extends RenderLiving {
         public void render(Entity entity, float stride, float amount, float age, float yaw, float pitch, float unit) {
             if (mesh == null) {
                 mesh = new LayerData(this, "Model" + name);
+                look = switch (name) {
+                    case "voidrake" -> mesh.bones.get("neck1");
+                    case "wretch" -> mesh.bones.get("headmain1");
+                    case "crimlin", "frost", "freeze", "gadlisk", "quake", "roe", "serene", "wrought", "grave_construct", "grave_construct_phase_melee", "grave_construct_phase_ranged", "grave_totem", "grave_totem_melee", "grave_totem_ranged" -> mesh.bones
+                        .get("head1");
+                    default -> null;
+                };
                 if (!name.startsWith("grave_skull") && !name.equals("healing_flesh") && !name.equals("gad_cloud"))
                     clips = new LayerClips(mesh, name + "Animation");
             }
@@ -216,6 +224,11 @@ public final class LayerRenderer extends RenderLiving {
             if (entity instanceof Breacher mob) {
                 if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
                 clips.apply("walk", stride, Math.min(1, amount));
+            }
+            // Skarrier applies these absolute angles after the keyframes.
+            if (look != null) {
+                look.rotateAngleY = (float) Math.toRadians(yaw);
+                look.rotateAngleX = (float) Math.toRadians(pitch);
             }
             if (entity instanceof Voidrake || entity instanceof Gadlisk || entity instanceof Serene)
                 WingClearance.apply((EntityLiving) entity, mesh, age - entity.ticksExisted);

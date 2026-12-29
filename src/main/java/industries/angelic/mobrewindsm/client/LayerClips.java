@@ -51,6 +51,7 @@ final class LayerClips {
     void apply(String name, float ticks, float weight) {
         if (weight <= 0) return;
         Clip clip = clips.get(name);
+        if (clip == null) return;
         float seconds = ticks * .05F;
         if (clip.loop) seconds %= clip.duration;
         for (Channel channel : clip.channels) channel.apply(seconds, weight);

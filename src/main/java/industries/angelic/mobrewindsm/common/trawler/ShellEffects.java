@@ -20,12 +20,12 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.WorldServer;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -115,17 +115,16 @@ public final class ShellEffects {
             event.toolTip.add(StatCollector.translateToLocalFormatted("mobrewindsm.coating", remaining, MAX));
     }
 
-    @SubscribeEvent
-    public void coating(LivingAttackEvent event) {
-        EntityLivingBase victim = event.entityLiving;
-        if (!(victim.worldObj instanceof WorldServer world) || event.ammount <= 0) return;
+    private static final String SHELL_PENDING = "mobrewindsm.shellPending";
+
+    // LivingAttackEvent can fire twice for one player hit. Only spend charges at the hurt stage.
+    private boolean coating(EntityLivingBase victim, WorldServer world) {
         boolean coated = false;
         for (int slot = 1; slot <= 4; slot++) {
             ItemStack piece = victim.getEquipmentInSlot(slot);
             int n = remaining(piece);
             if (n <= 0) continue;
             coated = true;
-            if (victim.hurtTime != 0) continue;
             piece.getTagCompound()
                 .setInteger(LEFT, n - 1);
             if (n == 1) {
@@ -139,17 +138,17 @@ public final class ShellEffects {
                 victim.playSound(ModernSound.SHELL_BREAK.id, 1.5F, .6F);
             }
         }
-        if (coated) {
-            victim.addPotionEffect(new PotionEffect(defence.id, 80, 1));
-            victim.addPotionEffect(new PotionEffect(immunity.id, 80, 0, true));
-        }
+        // Poison and Wither can cause damage while vanilla iterates the active potion map.
+        if (coated) victim.getEntityData()
+            .setBoolean(SHELL_PENDING, true);
+        return coated;
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void damage(LivingHurtEvent event) {
         EntityLivingBase victim = event.entityLiving;
-        if (victim.worldObj.isRemote || event.source.isUnblockable()) return;
-        if (victim instanceof EntityPlayer player && player.isBlocking() && event.ammount > 0) {
+        if (!(victim.worldObj instanceof WorldServer world) || event.ammount <= 0) return;
+        if (!event.source.isUnblockable() && victim instanceof EntityPlayer player && player.isBlocking()) {
             ItemStack held = player.getHeldItem();
             int charges = scales(held);
             boolean protect = charges > 0 && player.getRNG()
@@ -170,28 +169,41 @@ public final class ShellEffects {
                 }
             }
         }
+        if (event.ammount <= 0) return;
+        boolean shell = coating(victim, world) || victim.getEntityData()
+            .getBoolean(SHELL_PENDING);
+        if (event.source.isUnblockable()) return;
         int pieces = victim instanceof EntityPlayer ? LivingArmor.count(victim) : 0;
-        PotionEffect penalty = victim.isPotionActive(immunity) ? null : victim.getActivePotionEffect(crumbling);
-        if (pieces == 0 && penalty == null && !victim.isPotionActive(sprint) && !victim.isPotionActive(defence)) return;
+        PotionEffect penalty = shell || victim.isPotionActive(immunity) ? null
+            : victim.getActivePotionEffect(crumbling);
+        if (!shell && pieces == 0
+            && penalty == null
+            && !victim.isPotionActive(sprint)
+            && !victim.isPotionActive(defence)) return;
         // 1.7.10 reads armor from equipment. Fold the set penalty into the same adjustment as the buffs.
         int base = Math.min(20, victim.getTotalArmorValue());
-        double armor = adjustedArmor(victim, base, pieces, penalty);
+        double armor = adjustedArmor(victim, base, pieces, penalty, shell);
         if (armor != base) event.ammount *= (25 - Math.min(20, armor)) / (25 - base);
     }
 
     // Equipment checks use the uncapped score, even when vanilla damage reduction has reached its limit.
     public static double effectiveArmor(EntityLivingBase victim) {
         int pieces = victim instanceof EntityPlayer ? LivingArmor.count(victim) : 0;
-        PotionEffect penalty = victim.isPotionActive(Config.crumblingImmunityPotionId) ? null
+        boolean shell = victim.getEntityData()
+            .getBoolean(SHELL_PENDING);
+        PotionEffect penalty = shell || victim.isPotionActive(Config.crumblingImmunityPotionId) ? null
             : victim.getActivePotionEffect(Potion.potionTypes[Config.armorCrumblingPotionId]);
-        return adjustedArmor(victim, victim.getTotalArmorValue(), pieces, penalty);
+        return adjustedArmor(victim, victim.getTotalArmorValue(), pieces, penalty, shell);
     }
 
-    private static double adjustedArmor(EntityLivingBase victim, int base, int pieces, PotionEffect penalty) {
+    private static double adjustedArmor(EntityLivingBase victim, int base, int pieces, PotionEffect penalty,
+        boolean shell) {
         double armor = Math.max(0, base + (victim.isPotionActive(Config.pauldronPotionId) ? 8 : 0) - 3 * pieces);
         if (penalty != null) armor = Math.max(0, armor - 3 * (penalty.getAmplifier() + 1));
         PotionEffect boost = victim.getActivePotionEffect(Potion.potionTypes[Config.defenceBoostPotionId]);
-        if (boost != null) armor *= 1 + .2 * (boost.getAmplifier() + 1);
+        int level = boost == null ? 0 : boost.getAmplifier() + 1;
+        if (shell) level = Math.max(2, level);
+        armor *= 1 + .2 * level;
         return armor;
     }
 
@@ -199,6 +211,13 @@ public final class ShellEffects {
     public void tick(LivingEvent.LivingUpdateEvent event) {
         EntityLivingBase wearer = event.entityLiving;
         if (!(wearer.worldObj instanceof WorldServer world)) return;
+        if (wearer.getEntityData()
+            .getBoolean(SHELL_PENDING)) {
+            wearer.getEntityData()
+                .removeTag(SHELL_PENDING);
+            wearer.addPotionEffect(new PotionEffect(defence.id, 80, 1));
+            wearer.addPotionEffect(new PotionEffect(immunity.id, 80, 0, true));
+        }
         if (wearer.ticksExisted % 40 == 0 && wearer.isPotionActive(acid)) {
             int level = wearer.getActivePotionEffect(acid)
                 .getAmplifier();

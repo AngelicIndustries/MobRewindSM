@@ -304,6 +304,8 @@ public final class TunnelGore extends EntityCreature {
     @Override
     public void onUpdate() {
         if (!worldObj.isRemote && !Config.tunnelGores) {
+            // A disabled guardian never dies normally. Unlock its lair without dropping loot.
+            if (home != null || GoreTerrain.tangledFloor(this)) GoreTerrain.release(this);
             setDead();
             return;
         }

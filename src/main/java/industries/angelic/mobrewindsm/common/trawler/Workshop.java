@@ -227,6 +227,7 @@ public final class Workshop extends BlockContainer {
             if (!tile.isItemValidForSlot(0, material) || material.stackSize <= 0
                 || !tile.isItemValidForSlot(1, gear)
                 || gear.stackSize != 1) return false;
+            ItemStack original = gear.copy();
             boolean silk = material.getItem() == TrawlerItems.SILK;
             if (material.getItem() == GraveRitual.FLESH) {
                 if (!Cold.canCoat(gear)) return false;
@@ -267,6 +268,7 @@ public final class Workshop extends BlockContainer {
                 if (!(gear.getItem() instanceof ItemArmor)) return false;
                 ShellEffects.coat(gear);
             }
+            if (ItemStack.areItemStacksEqual(original, gear)) return false;
             tile.decrStackSize(0, 1);
             player.worldObj.playSoundEffect(
                 tile.xCoord + .5,

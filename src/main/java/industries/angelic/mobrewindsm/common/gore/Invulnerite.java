@@ -1,13 +1,9 @@
 package industries.angelic.mobrewindsm.common.gore;
 
-import java.util.UUID;
-
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumRarity;
@@ -24,8 +20,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.google.common.collect.Multimap;
-
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
@@ -35,6 +29,7 @@ import industries.angelic.mobrewindsm.DeferredContent;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.client.InvulneriteModel;
 import industries.angelic.mobrewindsm.common.ModernHoe;
+import industries.angelic.mobrewindsm.common.ResistantArmor;
 
 public final class Invulnerite {
 
@@ -87,22 +82,10 @@ public final class Invulnerite {
         return stack;
     }
 
-    private static final class Armor extends ItemArmor {
-
-        private final UUID resistance;
+    private static final class Armor extends ResistantArmor {
 
         Armor(int slot) {
-            super(ARMOR, 0, slot);
-            resistance = new UUID(0x18cc3510756244bdL, 0x948e4b46bc53e030L + slot);
-        }
-
-        @Override
-        public Multimap<String, AttributeModifier> getAttributeModifiers(ItemStack stack) {
-            Multimap<String, AttributeModifier> attributes = super.getAttributeModifiers(stack);
-            attributes.put(
-                SharedMonsterAttributes.knockbackResistance.getAttributeUnlocalizedName(),
-                new AttributeModifier(resistance, "Invulnerite", .1, 0));
-            return attributes;
+            super(ARMOR, slot, .1);
         }
 
         @Override

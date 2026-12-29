@@ -16,6 +16,7 @@ import industries.angelic.behavioral.entity.PotionSlots;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.common.Achievements;
 import industries.angelic.mobrewindsm.common.LeechingTouch;
+import industries.angelic.mobrewindsm.common.ResistantArmor;
 import industries.angelic.mobrewindsm.common.Slither;
 import industries.angelic.mobrewindsm.common.SlitherBrain;
 import industries.angelic.mobrewindsm.common.SlitherItems;
@@ -187,6 +188,7 @@ public class CommonProxy implements IGuiHandler {
         MinecraftForge.EVENT_BUS.register(new BlockCooldown());
         MinecraftForge.EVENT_BUS.register(new TrawlerWorld.Events());
         MinecraftForge.EVENT_BUS.register(new ShellEffects());
+        MinecraftForge.EVENT_BUS.register(new ResistantArmor.Equipment());
         if (Config.workshop) NetworkRegistry.INSTANCE.registerGuiHandler(MobRewindSM.instance, this);
         EntityRegistry.registerModEntity(Trawler.class, "trawler", 4, MobRewindSM.instance, 64, 3, true);
         Replacements.own("mobrewindsm.trawler", Trawler.class, TrawlerBrain.BEHAVIOR);

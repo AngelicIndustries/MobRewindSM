@@ -1,6 +1,6 @@
 # Endorah
 
-Build the following shape standing upright along either horizontal axis. The completed structure summons one Endorah and consumes the seven blocks.
+Build the following shape standing upright along either horizontal axis. On Easy, Normal or Hard, the completed structure summons one Endorah and consumes the seven blocks. On Peaceful, all seven blocks stay in place.
 
 ```text
 Head    Head    Head

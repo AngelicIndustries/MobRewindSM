@@ -113,7 +113,10 @@ public final class StoneCircle implements IWorldGenerator {
 
     @Override
     public void generate(Random ignored, int cx, int cz, World world, IChunkProvider provider, IChunkProvider chunks) {
-        if (!Config.stoneGolems || world.provider.dimensionId != 0) return;
+        if (!Config.stoneGolems || world.provider.dimensionId != 0
+            || !world.getWorldInfo()
+                .isMapFeaturesEnabled())
+            return;
         int rx = Math.floorDiv(cx, SPACING), rz = Math.floorDiv(cz, SPACING);
         Random random = new Random(world.getSeed() + 341873128712L * rx + 132897987541L * rz + 518608786L);
         if (cx != rx * SPACING + random.nextInt(SPACING - SEPARATION)

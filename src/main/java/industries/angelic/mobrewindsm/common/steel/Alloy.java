@@ -1,14 +1,11 @@
 package industries.angelic.mobrewindsm.common.steel;
 
 import java.util.Locale;
-import java.util.UUID;
 
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -21,13 +18,12 @@ import net.minecraft.item.ItemSword;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 
-import com.google.common.collect.Multimap;
-
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.client.AlloyModel;
 import industries.angelic.mobrewindsm.common.ModernHoe;
+import industries.angelic.mobrewindsm.common.ResistantArmor;
 
 public final class Alloy {
 
@@ -122,25 +118,10 @@ public final class Alloy {
         return n;
     }
 
-    private final class Plate extends ItemArmor {
-
-        private final AttributeModifier modifier;
+    private final class Plate extends ResistantArmor {
 
         Plate(ArmorMaterial material, int slot, double resistance) {
-            super(material, 0, slot);
-            modifier = new AttributeModifier(
-                UUID.nameUUIDFromBytes((key + SLOTS[slot]).getBytes(java.nio.charset.StandardCharsets.UTF_8)),
-                key,
-                resistance,
-                0);
-        }
-
-        @Override
-        public Multimap<String, AttributeModifier> getAttributeModifiers(ItemStack stack) {
-            Multimap<String, AttributeModifier> attrs = super.getAttributeModifiers(stack);
-            if (modifier.getAmount() != 0)
-                attrs.put(SharedMonsterAttributes.knockbackResistance.getAttributeUnlocalizedName(), modifier);
-            return attrs;
+            super(material, slot, resistance);
         }
 
         @Override

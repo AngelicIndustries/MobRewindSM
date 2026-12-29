@@ -13,6 +13,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -152,7 +153,8 @@ public final class DragonHead extends BlockContainer {
 
         @Override
         public void updateTick(World world, int x, int y, int z, Random rand) {
-            if (world.isRemote || !Config.endorah
+            if (world.isRemote || world.difficultySetting == EnumDifficulty.PEACEFUL
+                || !Config.endorah
                 || !Config.voidrakes
                 || world.getBlock(x, y, z) != this
                 || world.getBlock(x, y + 1, z) != Blocks.beacon) return;

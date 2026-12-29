@@ -177,11 +177,11 @@ public final class DeepAlloy {
         if (e.worldObj.isRemote || e.ticksExisted % 20 != 0) return;
         int n = e.isPotionActive(Potion.blindness) ? SET.count(e) : 0;
         int id = Config.wardensMightPotionId;
+        PotionEffect active = e.getActivePotionEffect(Potion.potionTypes[id]);
+        // PotionEffect.combine keeps the higher amplifier when pieces come off.
+        if (active != null && active.getAmplifier() >= n) e.removePotionEffect(id);
         if (n > 0) e.addPotionEffect(new PotionEffect(id, 200, n - 1, true));
-        else if (e.isPotionActive(id)) {
-            e.removePotionEffect(id);
-            if (e.getHealth() > e.getMaxHealth()) e.setHealth(e.getMaxHealth());
-        }
+        if (active != null && e.getHealth() > e.getMaxHealth()) e.setHealth(e.getMaxHealth());
     }
 
     private static boolean tool(Item item) {

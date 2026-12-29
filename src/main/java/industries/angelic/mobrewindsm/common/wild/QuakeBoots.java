@@ -1,16 +1,12 @@
 package industries.angelic.mobrewindsm.common.wild;
 
 import java.util.List;
-import java.util.UUID;
 
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
@@ -20,32 +16,20 @@ import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.google.common.collect.Multimap;
-
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.client.QuakeBootModel;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.ResistantArmor;
 
-public final class QuakeBoots extends ItemArmor {
-
-    private static final UUID RESISTANCE = UUID.fromString("f7a71e02-648c-47d5-902a-21af38cb6a83");
+public final class QuakeBoots extends ResistantArmor {
 
     QuakeBoots() {
-        super(EnumHelper.addArmorMaterial("MOBREWINDSM_QUAKE", 20, new int[] { 2, 6, 5, 2 }, 9), 0, 3);
+        super(EnumHelper.addArmorMaterial("MOBREWINDSM_QUAKE", 20, new int[] { 2, 6, 5, 2 }, 9), 3, .2);
         setUnlocalizedName("mobrewindsm.quake_boots");
         setTextureName("mobrewindsm:quake_boots");
         setCreativeTab(null);
-    }
-
-    @Override
-    public Multimap<String, AttributeModifier> getAttributeModifiers(ItemStack stack) {
-        Multimap<String, AttributeModifier> attrs = super.getAttributeModifiers(stack);
-        attrs.put(
-            SharedMonsterAttributes.knockbackResistance.getAttributeUnlocalizedName(),
-            new AttributeModifier(RESISTANCE, "Quake Boots", .2, 0));
-        return attrs;
     }
 
     @Override
@@ -119,6 +103,7 @@ public final class QuakeBoots extends ItemArmor {
         DamageSource source = entity instanceof EntityPlayer p ? DamageSource.causePlayerDamage(p)
             : DamageSource.causeMobDamage(entity);
         for (Entity target : world.getEntitiesWithinAABBExcludingEntity(entity, area)) {
+            if (!(target instanceof EntityLivingBase)) continue;
             if (target instanceof EntityTameable pet && pet.func_152114_e(entity)) continue;
             target.attackEntityFrom(source, high ? 50 : (float) (4 + distance * .4));
         }

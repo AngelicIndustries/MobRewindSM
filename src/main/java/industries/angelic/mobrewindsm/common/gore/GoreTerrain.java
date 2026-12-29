@@ -175,20 +175,24 @@ final class GoreTerrain {
         return false;
     }
 
+    static void releaseLoaded(World world, int x, int y, int z) {
+        release(world, x, y, z, false);
+    }
+
     static void release(TunnelGore mob) {
         World world = mob.worldObj;
         // Recoil can stop on the first floor tile, eleven blocks from the rear wall.
         int cx = mob.home == null ? mob.x() : mob.home.posX;
         int cy = mob.home == null ? mob.y() : mob.home.posY;
         int cz = mob.home == null ? mob.z() : mob.home.posZ;
-        // The guardian may have chased its victim well outside the original chunk.
-        if (mob.home != null) world.getChunkFromBlockCoords(cx, cz);
-        releaseLoaded(world, cx, cy, cz);
+        release(world, cx, cy, cz, mob.home != null);
     }
 
-    static void releaseLoaded(World world, int cx, int cy, int cz) {
+    private static void release(World world, int cx, int cy, int cz, boolean load) {
+        // A saved chamber can span several unloaded chunks after a chase. Read all of it
+        // before the guardian disappears. Unbound mobs only affect already loaded terrain.
         for (int x = cx - 11; x <= cx + 11; x++) for (int z = cz - 11; z <= cz + 11; z++) {
-            if (!world.blockExists(x, cy, z)) continue;
+            if (!load && !world.blockExists(x, cy, z)) continue;
             for (int y = cy - 9; y < cy + 9; y++) {
                 if (world.getBlock(x, y, z) == WrongDeepslate.BOUND)
                     GoreRewards.release(world, x, y, z, world.getBlockMetadata(x, y, z));

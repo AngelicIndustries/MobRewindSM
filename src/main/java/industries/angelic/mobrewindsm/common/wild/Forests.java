@@ -9,7 +9,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraftforge.common.BiomeDictionary;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -84,8 +83,7 @@ public final class Forests {
     }
 
     public static void spawns(BiomeGenBase biome) {
-        if (Config.dangles
-            && (bamboo(name(biome)) || BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.JUNGLE)))
+        if (Config.dangles && bamboo(name(biome)))
             SpawnRules.addSpawn(Dangle.class, 50, 1, 1, EnumCreatureType.monster, biome);
         if (Config.glowins && (biome == BiomeGenBase.roofedForest || dark(name(biome))))
             SpawnRules.addSpawn(Glowin.class, 12, 1, 2, EnumCreatureType.monster, biome);

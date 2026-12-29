@@ -36,7 +36,7 @@ Lairs generate in new Overworld chunks with structures enabled. The chamber and 
 
 Use `config/mobrewindsm/mobrewindsm.cfg` and restart after editing. Depth changes affect new chunks. Reward changes apply to any guardian still alive, including those in existing chambers.
 
-* `general.tunnelGores` enables the creature, spawn egg and lairs. Turning it off removes existing Tunnel Gores as chunks load.
+* `general.tunnelGores` enables the creature, spawn egg and lairs. Turning it off unlocks each existing chamber when its guardian loads and removes the guardian without mob drops. To keep existing guardians and prevent new chambers, turn off only `tunnelGoreLairs`.
 * `general.tunnelGoreProtectionRange` is the maximum distance from the guardian's starting point in blocks. The default is 160, enough for a normal charge. Set it to 0 to disable the lock. This opens new chambers immediately and existing chambers on the first mining attempt.
 * `general.tunnelGoreBoss` enables the damageable encounter. The default is false.
 * `general.tunnelGoreBossHealth` sets boss HP. The default is 1000.

@@ -1,8 +1,7 @@
 package industries.angelic.mobrewindsm.common.wild;
 
-import java.util.Collections;
-import java.util.IdentityHashMap;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import net.minecraft.creativetab.CreativeTabs;
@@ -45,7 +44,7 @@ public final class Tranquility {
     public static final Item HEART = new Heart().setMaxStackSize(1)
         .setUnlocalizedName("mobrewindsm.heart_of_tranquility")
         .setTextureName("mobrewindsm:heart_of_tranquility");
-    private static final Set<Item> INPUTS = Collections.newSetFromMap(new IdentityHashMap<>());
+    private static final List<ItemStack> INPUTS = new ArrayList<>();
     private static final String UNTIL = "mobrewindsm.pacifiedUntil";
     private static final AttributeModifier RANGE = new AttributeModifier(
         UUID.fromString("8a24a4d0-50ca-3797-aa9a-cb7ae5cbb8c0"),
@@ -74,33 +73,57 @@ public final class Tranquility {
     }
 
     public static void ingredients() {
+        ingredients(
+            GameRegistry.findItem("etfuturum", "prismarine_shard"),
+            GameRegistry.findItem("etfuturum", "prismarine_crystals"));
+    }
+
+    static void ingredients(Item shard, Item crystals) {
         INPUTS.clear();
         if (!Config.serenes) return;
+        List<ItemStack> hearts = new ArrayList<>();
+        // Preserve ore subtypes. A wildcard can be offered but is never a recipe output.
+        for (ItemStack stack : OreDictionary.getOres("heartOfTheSea")) {
+            if (stack.getItem() == HEART || INPUTS.stream()
+                .anyMatch(s -> OreDictionary.itemMatches(s, stack, true))) continue;
+            ItemStack heart = stack.copy();
+            heart.stackSize = 1;
+            INPUTS.add(heart);
+            if (heart.getItemDamage() != OreDictionary.WILDCARD_VALUE) hearts.add(heart);
+        }
         for (String key : Config.sereneIngredients) {
             int split = key.indexOf(':');
             if (split < 1) continue;
             Item item = GameRegistry.findItem(key.substring(0, split), key.substring(split + 1));
-            if (item != null && item != HEART) INPUTS.add(item);
+            if (item == null || item == HEART
+                || INPUTS.stream()
+                    .anyMatch(s -> s.getItem() == item))
+                continue;
+            ItemStack stack = new ItemStack(item);
+            INPUTS.add(stack);
+            // Other configured items are ritual substitutes only.
+            if ("etfuturum:heart_of_the_sea".equals(key) || "minecraft:heart_of_the_sea".equals(key)) hearts.add(stack);
         }
-        for (ItemStack stack : OreDictionary.getOres("heartOfTheSea"))
-            if (stack.getItem() != HEART) INPUTS.add(stack.getItem());
-        Item shard = GameRegistry.findItem("etfuturum", "prismarine_shard");
-        Item crystals = GameRegistry.findItem("etfuturum", "prismarine_crystals");
-        if (shard != null && crystals != null) for (Item heart : INPUTS) GameRegistry.addRecipe(
-            new ItemStack(heart, 2),
-            "sds",
-            "chc",
-            "sls",
-            's',
-            shard,
-            'd',
-            Blocks.diamond_block,
-            'c',
-            crystals,
-            'h',
-            heart,
-            'l',
-            Blocks.lapis_block);
+        if (shard == null || crystals == null) return;
+        for (ItemStack heart : hearts) {
+            ItemStack result = heart.copy();
+            result.stackSize = 2;
+            GameRegistry.addRecipe(
+                result,
+                "sds",
+                "chc",
+                "sls",
+                's',
+                shard,
+                'd',
+                Blocks.diamond_block,
+                'c',
+                crystals,
+                'h',
+                heart.copy(),
+                'l',
+                Blocks.lapis_block);
+        }
     }
 
     static boolean hasIngredients() {
@@ -108,7 +131,9 @@ public final class Tranquility {
     }
 
     static boolean accepts(ItemStack stack) {
-        return stack != null && INPUTS.contains(stack.getItem());
+        if (stack == null) return false;
+        for (ItemStack input : INPUTS) if (OreDictionary.itemMatches(input, stack, false)) return true;
+        return false;
     }
 
     // Pacification is hidden and uncurable. A transient modifier avoids synchronizing a new potion

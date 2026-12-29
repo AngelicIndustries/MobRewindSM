@@ -119,7 +119,7 @@ public final class Glowin extends EntityTameable {
 
     @Override
     public boolean isCreatureType(EnumCreatureType type, boolean forSpawnCount) {
-        return forSpawnCount ? type == EnumCreatureType.monster : super.isCreatureType(type, false);
+        return forSpawnCount ? !isTamed() && type == EnumCreatureType.monster : super.isCreatureType(type, false);
     }
 
     @Override
@@ -179,6 +179,7 @@ public final class Glowin extends EntityTameable {
             }
             return true;
         }
+        if (stack != null) return false;
         if (!worldObj.isRemote) {
             boolean sit = !SitWhenOrderedToGoal.isOrderedToSit(this);
             aiSit.setSitting(sit);

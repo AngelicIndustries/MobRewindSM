@@ -200,6 +200,25 @@ public final class Carnager extends Raider implements GeoEntity {
         return super.attackEntityAsMob(target);
     }
 
+    private boolean tickingPotions, totemEffectsPending;
+
+    @Override
+    protected void updatePotionEffects() {
+        tickingPotions = true;
+        try {
+            super.updatePotionEffects();
+        } finally {
+            tickingPotions = false;
+        }
+        if (totemEffectsPending && isEntityAlive()) applyTotemEffects();
+    }
+
+    private void applyTotemEffects() {
+        totemEffectsPending = false;
+        addPotionEffect(new PotionEffect(Potion.regeneration.id, 30, 8, true));
+        addPotionEffect(new PotionEffect(Potion.resistance.id, 30, 1, true));
+    }
+
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         // Trigger on the next incoming hit below 30 health, before applying that hit.
@@ -208,8 +227,8 @@ public final class Carnager extends Raider implements GeoEntity {
             && (equipmentFlags() & 2) != 0) {
             dataWatcher.updateObject(EQUIPMENT, (byte) (equipmentFlags() & 1));
             setHealth(60);
-            addPotionEffect(new PotionEffect(Potion.regeneration.id, 30, 8, true));
-            addPotionEffect(new PotionEffect(Potion.resistance.id, 30, 1, true));
+            if (tickingPotions) totemEffectsPending = true;
+            else applyTotemEffects();
             begin(ROAR);
             playSound(ModernSound.TOTEM_USE.id, 2, .9F);
             for (String type : new String[] { "happyVillager", "instantSpell", "fireworksSpark" })

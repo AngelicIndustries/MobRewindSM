@@ -43,7 +43,11 @@ public final class Serraxe extends ItemAxe {
     @SubscribeEvent
     public void cut(LivingHurtEvent event) {
         EntityLivingBase target = event.entityLiving;
-        if (target.worldObj.isRemote || !(event.source.getEntity() instanceof EntityLivingBase attacker)
+        if (target.worldObj.isRemote || event.ammount <= 0
+            || event.source.isProjectile()
+            || !(event.source.getEntity() instanceof EntityLivingBase attacker)
+            || event.source.getSourceOfDamage() != attacker
+            || !("player".equals(event.source.damageType) || "mob".equals(event.source.damageType))
             || attacker.getHeldItem() == null
             || attacker.getHeldItem()
                 .getItem() != this)

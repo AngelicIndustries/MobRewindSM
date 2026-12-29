@@ -476,8 +476,16 @@ public class GraveConstruct extends LightEntities.Monster implements IBossDispla
         summoned = tag.getBoolean("Summoned");
         if (tag.hasKey("Action")) {
             int state = tag.getByte("Action");
-            begin(state >= 0 && state < ACTIONS.length ? ACTIONS[state] : Action.IDLE);
-            elapsed = tag.getInteger("Elapsed");
+            Action saved = state >= 0 && state < ACTIONS.length ? ACTIONS[state] : Action.IDLE;
+            boolean valid = switch (saved) {
+                case BIRTH -> secondPhase();
+                case THUMP -> melee;
+                case PUNCH -> !ranged;
+                case SHOOT -> !melee;
+                default -> true;
+            };
+            begin(valid ? saved : Action.IDLE);
+            elapsed = valid ? Math.max(0, tag.getInteger("Elapsed")) : 0;
             dataWatcher.updateObject(START, (int) worldObj.getTotalWorldTime() - elapsed);
         }
         timer = tag.getInteger("AttackTimer");

@@ -1,6 +1,6 @@
 # Stone Golems
 
-Look for a circle of standing stones in plains, forests, birch forests, taigas and snowy plains. New Overworld chunks use the seven-by-seven structure from Skarrier Mobs, terrain height per pillar, and a random orientation. The server needs the source jar to generate circles.
+Look for a circle of standing stones in plains, forests, birch forests, taigas and snowy plains. New Overworld chunks use the seven-by-seven structure from Skarrier Mobs, terrain height per pillar, and a random orientation. Circles require Generate Structures to be enabled and the source jar to be present on the server.
 
 In Biomic worlds, circles can generate in all three Pillow Plains biomes, Verdant Valleys, Silver Birch Forest, Scarlet Sanctuary, Forest Sinkhole, Flowering Forest, Fern Fissures, Pine Taiga, Boreal Taiga, Snowy Meadow and Tundra Tracks.
 
