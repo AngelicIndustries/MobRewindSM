@@ -6,13 +6,13 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 
 [![hub](images/badges/github.png)](https://github.com/AngelicIndustries/MobRewindSM/releases)
 ![forge](images/badges/forge.png)
+[![maven](images/badges/maven.png)](https://maven.angelic.industries/#/releases/industries/angelic/mobrewindsm/MobRewindSM)
+[![67](images/badges/67.png)](https://67minecraft.com/mod/mob-rewind-sm)
 [![cord](images/badges/cord.png)](https://discord.gg/xAWCqGrguG)
 
 <!-- Not published yet
 [![curse](images/badges/curse.png)](https://www.curseforge.com/minecraft/mc-mods/mob-rewind-sm)
 [![modrinth](images/badges/modrinth.png)](https://modrinth.com/mod/mob-rewind-sm)
-[![67](images/badges/67.png)](https://67minecraft.com/mod/mob-rewind-sm)
-[![maven](images/badges/maven.png)](https://maven.angelic.industries/#/releases/industries/angelic/mobrewindsm/MobRewindSM)
 -->
 
 ![Endorah spreads its wings at sunset](https://67minecraft-public.s3.eu-central-003.backblazeb2.com/data/YpNtsKOn/images/99dc985e3b740590a37b37a2741c3ec2e32e4c95.png)
