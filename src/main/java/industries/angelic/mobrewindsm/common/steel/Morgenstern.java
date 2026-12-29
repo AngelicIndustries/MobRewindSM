@@ -1,11 +1,14 @@
 package industries.angelic.mobrewindsm.common.steel;
 
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.EnumEnchantmentType;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -20,13 +23,16 @@ import net.minecraftforge.common.util.EnumHelper;
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.living.Impact;
-import industries.angelic.mobrewindsm.common.wild.BehemothBlade;
+import industries.angelic.mobrewindsm.common.living.LivingEffects;
 
 public final class Morgenstern extends ItemAxe {
 
     private static final String NEXT = "mobrewindsm.morgensternReady";
+
+    private final Map<EntityPlayer, Hits.Before> swings = new WeakHashMap<>();
 
     Morgenstern(Item repair) {
         super(
@@ -66,8 +72,20 @@ public final class Morgenstern extends ItemAxe {
     }
 
     @Override
+    public boolean onLeftClickEntity(ItemStack stack, EntityPlayer player, Entity target) {
+        if (Config.morgenstern && !player.worldObj.isRemote) {
+            // A rejected attack can skip hitEntity, so discard any previous swing.
+            swings.remove(player);
+            if (target instanceof EntityLivingBase living) swings.put(player, new Hits.Before(living));
+        }
+        return super.onLeftClickEntity(stack, player, target);
+    }
+
+    @Override
     public boolean hitEntity(ItemStack stack, EntityLivingBase victim, EntityLivingBase user) {
         if (Config.morgenstern && !user.worldObj.isRemote && user instanceof EntityPlayer player) {
+            Hits.Before swing = swings.remove(player);
+            if (swing != null && !swing.damaged(victim)) return super.hitEntity(stack, victim, user);
             long now = user.worldObj.getTotalWorldTime();
             int blunt = EnchantmentHelper.getEnchantmentLevel(Config.bluntnessEnchantmentId, stack);
             if (now >= user.getEntityData()
@@ -76,8 +94,8 @@ public final class Morgenstern extends ItemAxe {
                 float damage = 6 + .5F * EnchantmentHelper.getEnchantmentLevel(Config.massEnchantmentId, stack);
                 AxisAlignedBB box = AxisAlignedBB.getBoundingBox(x - 1.5, y - 1.5, z - 1.5, x + 1.5, y + 1.5, z + 1.5);
                 for (EntityLivingBase e : user.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, box)) {
-                    if (e == player || BehemothBlade.pet(e, player)) continue;
-                    e.attackEntityFrom(DamageSource.causePlayerDamage(player), damage);
+                    if (LivingEffects.friendly(player, e)
+                        || !Hits.damage(e, DamageSource.causePlayerDamage(player), damage)) continue;
                     if (blunt > 0 && player.getRNG()
                         .nextDouble() < blunt * .6) e.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 3));
                 }
@@ -86,8 +104,10 @@ public final class Morgenstern extends ItemAxe {
             }
             user.getEntityData()
                 .setLong(NEXT, now + 40);
-            if (blunt > 0 && player.getRNG()
-                .nextDouble() < blunt * .1) victim.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 3));
+            if (blunt > 0 && !LivingEffects.friendly(player, victim)
+                && player.getRNG()
+                    .nextDouble() < blunt * .1)
+                victim.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 3));
         }
         return super.hitEntity(stack, victim, user);
     }

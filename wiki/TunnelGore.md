@@ -57,6 +57,8 @@ All protected blocks use `mobrewindsm:wrong_deepslate_tangled` with no inventory
 
 Setting both offsets to 5 puts chamber floors at Y 5 in ordinary worlds and Y 69 in tall Biomic worlds.
 
+Outside tall Biomic worlds, a floor at Y 0 prevents placement. If the offsets always select Y 0, the mod logs a warning at startup. Use a positive offset or reset both settings to `-1`.
+
 For example, `invulnerite=minecraft:diamond_ore` makes the three invulnerite positions release vanilla diamond ore. The slots affect the guarded chamber only. They do not change loose ores in the approach tunnel.
 
 ## Wrong Deepslate building blocks

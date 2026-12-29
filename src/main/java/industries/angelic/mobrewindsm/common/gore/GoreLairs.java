@@ -37,6 +37,11 @@ public final class GoreLairs implements IWorldGenerator {
             MobRewindSM.LOG.info("No Skarrier templates on this server. Skipping natural Tunnel Gore lairs.");
             return;
         }
+        // A lone explicit offset fixes both ends of the interval. Tall Biomic shifts Y by 64.
+        if (Math.max(Config.tunnelGoreMinDepthOffset, Config.tunnelGoreMaxDepthOffset) == 0) MobRewindSM.LOG.warn(
+            "tunnelGoreMinDepthOffset={} and tunnelGoreMaxDepthOffset={} put every Tunnel Gore lair at invalid Y=0 outside tall Biomic. Set a positive offset or reset both to -1 to allow generation.",
+            Config.tunnelGoreMinDepthOffset,
+            Config.tunnelGoreMaxDepthOffset);
         try {
             GameRegistry.registerWorldGenerator(new GoreLairs(), 40);
         } catch (IOException ex) {

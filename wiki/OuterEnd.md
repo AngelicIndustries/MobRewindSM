@@ -24,6 +24,8 @@ A Voidrake has 160 health and six armor. It bites, fires three explosive shots, 
 
 Voidfire deals damage every half second. It can heat End Stone under the victim into Seething Endstone, which hurts creatures standing on it once a second for 20 seconds. Voidrakes are immune to the hot ground. Mining the block yields End Stone.
 
+With `mobGriefing` off, Voidfire still damages its victim but leaves End Stone intact. This also applies to Void Arrows.
+
 Each Voidrake drops four to ten Void Scales. A two-by-two square makes a Block of Void Scale. Craft the block alone to recover the four scales. One scale and four arrows make four Void Arrows. The vanilla bow uses the first valid arrow stack in inventory order. Void Arrows apply four seconds of Voidfire and disappear on hitting a block.
 
 Set `voidrakes` to false to disable the mob and its recipes. The Voidfire potion ID defaults to 106.

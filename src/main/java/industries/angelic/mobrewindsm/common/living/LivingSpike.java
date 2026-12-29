@@ -11,6 +11,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class LivingSpike extends EntityThrowable {
@@ -60,7 +61,7 @@ public final class LivingSpike extends EntityThrowable {
         }
         if (!(hit.entityHit instanceof EntityLivingBase victim) || LivingEffects.friendly(owner, victim)
             || victim.getEntityId() == pierced) return;
-        if (victim.attackEntityFrom(DamageSource.causeThrownDamage(this, owner), 6)) {
+        if (Hits.damage(victim, DamageSource.causeThrownDamage(this, owner), 6)) {
             double horizontal = Math.sqrt(motionX * motionX + motionZ * motionZ);
             if (horizontal > 0) victim.addVelocity(.6 * motionX / horizontal, .1, .6 * motionZ / horizontal);
             victim.hurtResistantTime = 5;

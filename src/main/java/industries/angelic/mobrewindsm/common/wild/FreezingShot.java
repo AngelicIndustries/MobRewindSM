@@ -7,6 +7,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
@@ -39,8 +40,8 @@ public final class FreezingShot extends LightEntities.Projectile {
     @Override
     protected void onImpact(MovingObjectPosition hit) {
         if (worldObj.isRemote) return;
-        if (hit.entityHit instanceof EntityLivingBase e && !(e instanceof IceMob.Freeze)) {
-            e.attackEntityFrom(DamageSource.causeThrownDamage(this, getThrower()), 8);
+        if (hit.entityHit instanceof EntityLivingBase e && !(e instanceof IceMob.Freeze)
+            && Hits.damage(e, DamageSource.causeThrownDamage(this, getThrower()), 8)) {
             Cold.chill(e, 200, 600);
             e.playSound(ModernSound.GLASS_BREAK.id, 1, .6F);
         }

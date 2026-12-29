@@ -22,6 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
 import industries.angelic.mobrewindsm.client.MobLights;
+import industries.angelic.mobrewindsm.common.Hits;
 
 public final class VoidArrow extends EntityArrow {
 
@@ -47,6 +48,7 @@ public final class VoidArrow extends EntityArrow {
     }
 
     private EntityLivingBase struck;
+    private Hits.Before before;
 
     public VoidArrow(World world) {
         super(world);
@@ -63,7 +65,9 @@ public final class VoidArrow extends EntityArrow {
         super.onUpdate();
         if (struck != null) {
             if (isDead) struck.setArrowCountInEntity(Math.max(0, struck.getArrowCountInEntity() - 1));
+            if (before.damaged(struck)) struck.addPotionEffect(new PotionEffect(Config.voidfirePotionId, 80));
             struck = null;
+            before = null;
         }
         if (worldObj.isRemote) FloreParticles.arrow(this, false);
         if (arrowShake > 0) {
@@ -130,8 +134,7 @@ public final class VoidArrow extends EntityArrow {
             if (event.source.getSourceOfDamage() instanceof Shrapnel shot) shot.strike(event.entityLiving);
             if (!(event.source.getSourceOfDamage() instanceof VoidArrow arrow)) return;
             arrow.struck = event.entityLiving;
-            event.entityLiving
-                .addPotionEffect(new PotionEffect(industries.angelic.mobrewindsm.Config.voidfirePotionId, 80));
+            arrow.before = new Hits.Before(event.entityLiving);
         }
     }
 }

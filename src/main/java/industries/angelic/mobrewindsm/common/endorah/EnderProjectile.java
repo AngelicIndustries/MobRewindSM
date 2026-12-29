@@ -12,6 +12,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.LightEntities;
 import industries.angelic.mobrewindsm.common.wild.Voidfire;
 
@@ -62,7 +63,7 @@ public abstract class EnderProjectile extends LightEntities.Projectile {
         for (EntityLivingBase e : nearby(radius)) {
             if (e instanceof Endorah || !e.isEntityAlive()) continue;
             if (this instanceof Flame) {
-                e.attackEntityFrom(Voidfire.DAMAGE, 16);
+                if (!Hits.damage(e, Voidfire.DAMAGE, 16)) continue;
                 e.addPotionEffect(new PotionEffect(Config.voidfirePotionId, 160, 1));
                 e.removePotionEffect(Potion.fireResistance.id);
             } else {
@@ -112,8 +113,8 @@ public abstract class EnderProjectile extends LightEntities.Projectile {
         if (this instanceof Bullet) {
             for (EntityLivingBase target : nearby(block ? 1 : 2)) {
                 if (target instanceof Endorah) continue;
-                target.attackEntityFrom(Voidfire.DAMAGE, target.getDistanceSqToEntity(this) <= 1 ? 6 : 4);
-                target.removePotionEffect(Potion.fireResistance.id);
+                if (Hits.damage(target, Voidfire.DAMAGE, target.getDistanceSqToEntity(this) <= 1 ? 6 : 4))
+                    target.removePotionEffect(Potion.fireResistance.id);
             }
         } else {
             for (EntityLivingBase target : nearby(block && !big ? 3 : 4)) {

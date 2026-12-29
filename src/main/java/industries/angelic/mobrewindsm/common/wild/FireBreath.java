@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.LightEntities;
 
 public final class FireBreath extends LightEntities.Projectile {
@@ -51,10 +52,7 @@ public final class FireBreath extends LightEntities.Projectile {
         }
         if (!pierced.add(hit.entityHit.getEntityId())) return;
         if (hit.entityHit instanceof Hellamander mob) mob.ignite();
-        else {
-            hit.entityHit.setFire(10);
-            hit.entityHit.attackEntityFrom(DamageSource.inFire, 6);
-        }
+        else if (Hits.damage(hit.entityHit, DamageSource.inFire, 6)) hit.entityHit.setFire(10);
         if (pierced.size() > 20) setDead();
     }
 }

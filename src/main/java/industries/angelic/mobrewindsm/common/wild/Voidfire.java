@@ -75,6 +75,8 @@ public final class Voidfire {
             if (world.rand.nextFloat() < .35F) FloreParticles.burn(victim);
         } else if (victim.ticksExisted % 10 == 0) {
             victim.attackEntityFrom(DAMAGE, 2 + effect.getAmplifier());
+            if (!world.getGameRules()
+                .getGameRuleBooleanValue("mobGriefing")) return;
             int x = MathHelper.floor_double(victim.posX), y = MathHelper.floor_double(victim.boundingBox.minY) - 1,
                 z = MathHelper.floor_double(victim.posZ);
             if (world.getBlock(x, y, z) == Blocks.end_stone && world.rand.nextFloat() < .4F)

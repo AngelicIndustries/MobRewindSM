@@ -11,6 +11,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.living.LivingEffects;
 
@@ -71,7 +72,7 @@ public class FangShot extends EntityThrowable {
         if (!(hit.entityHit instanceof EntityLivingBase victim) || LivingEffects.friendly(owner, victim)
             || victim.getEntityId() == pierced) return;
         boolean cleaving = this instanceof Cleaving;
-        if (victim.attackEntityFrom(DamageSource.causeThrownDamage(this, owner), cleaving ? 2 : 4)) {
+        if (Hits.damage(victim, DamageSource.causeThrownDamage(this, owner), cleaving ? 2 : 4)) {
             if (cleaving) victim.addPotionEffect(new PotionEffect(Config.armorCrumblingPotionId, 100, 2));
             else {
                 victim.hurtResistantTime = 0;

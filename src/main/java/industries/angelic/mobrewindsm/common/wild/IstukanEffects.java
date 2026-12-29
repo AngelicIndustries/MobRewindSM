@@ -96,7 +96,7 @@ public final class IstukanEffects {
         if (!(e.worldObj instanceof WorldServer world)) return;
         if (event.source == DamageSource.fall && e.isPotionActive(Config.blessingOfTheBuilderPotionId))
             event.ammount = 0;
-        if (!e.isPotionActive(Config.divineBarrierPotionId)) return;
+        if (event.ammount <= 0 || !e.isPotionActive(Config.divineBarrierPotionId)) return;
         // Poison hurts while the game goes through the effects, so the charges it took come off at the next tick.
         int hits = e.getEntityData()
             .getInteger(BARRIER_HITS);

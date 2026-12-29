@@ -424,8 +424,9 @@ public abstract class Endorah extends LightEntities.Monster implements GeoEntity
 
     @Override
     public void onDeath(DamageSource source) {
-        if (!worldObj.isRemote && this instanceof Main && body != null) body.collapse(source);
+        if (dead) return;
         super.onDeath(source);
+        if (dead && !worldObj.isRemote && this instanceof Main && body != null) body.collapse(source);
     }
 
     @Override

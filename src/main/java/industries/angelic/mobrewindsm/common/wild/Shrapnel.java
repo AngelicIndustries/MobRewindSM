@@ -21,6 +21,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.ModernSound;
 
 public final class Shrapnel extends EntityArrow {
@@ -28,6 +29,7 @@ public final class Shrapnel extends EntityArrow {
     public static final Item ARROW = item("shrapnel_arrow"), LIGHT = item("shrapnel_shard"),
         HEAVY = item("shrapnel_shard2");
     private EntityLivingBase struck;
+    private Hits.Before before;
 
     private static Item item(String key) {
         return new Item().setUnlocalizedName("mobrewindsm." + key)
@@ -60,6 +62,7 @@ public final class Shrapnel extends EntityArrow {
 
     void strike(EntityLivingBase victim) {
         struck = victim;
+        before = new Hits.Before(victim);
     }
 
     private static void crumble(EntityLivingBase target) {
@@ -78,7 +81,7 @@ public final class Shrapnel extends EntityArrow {
         if (worldObj.isRemote) return;
         if (struck != null) {
             if (isDead) struck.setArrowCountInEntity(Math.max(0, struck.getArrowCountInEntity() - 1));
-            crumble(struck);
+            if (before.damaged(struck)) crumble(struck);
         } else if (arrowShake > 0) {
             Vec3 start = Vec3.createVectorHelper(x, y, z);
             // The vanilla impact position stops just outside the block face.
@@ -155,10 +158,10 @@ public final class Shrapnel extends EntityArrow {
                     pierced.add(nearest.getEntityId());
                     int base = MathHelper.ceiling_double_int(
                         getDamage() * Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ));
-                    nearest.attackEntityFrom(
+                    if (Hits.damage(
+                        nearest,
                         DamageSource.causeArrowDamage(this, shootingEntity == null ? this : shootingEntity),
-                        base + rand.nextInt(base / 2 + 2));
-                    crumble(nearest);
+                        base + rand.nextInt(base / 2 + 2))) crumble(nearest);
                 }
             }
             if (pierced.size() == 2 || block != null) {

@@ -24,6 +24,7 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.trawler.BlockCooldown;
 
@@ -174,9 +175,10 @@ public final class LivingEffects {
                 .expand(1.5, 1.5, 1.5);
             for (EntityLivingBase target : player.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, area)) {
                 if (friendly(player, target) || !hit.add(target)) continue;
-                target.addVelocity(aim.xCoord * .05, aim.yCoord * .05, aim.zCoord * .05);
                 boolean blocking = target instanceof EntityPlayer other && other.isBlocking();
-                target.attackEntityFrom(DamageSource.causePlayerDamage(player), blocking ? power : power * 2);
+                if (!Hits.damage(target, DamageSource.causePlayerDamage(player), blocking ? power : power * 2))
+                    continue;
+                target.addVelocity(aim.xCoord * .05, aim.yCoord * .05, aim.zCoord * .05);
                 if (blocking) BlockCooldown.interrupt((EntityPlayer) target, 120);
                 else {
                     target.hurtResistantTime = 5;

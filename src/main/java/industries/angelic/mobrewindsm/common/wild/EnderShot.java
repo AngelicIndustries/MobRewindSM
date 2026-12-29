@@ -14,6 +14,7 @@ import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.LightEntities;
 
 public abstract class EnderShot extends LightEntities.Projectile {
@@ -71,12 +72,12 @@ public abstract class EnderShot extends LightEntities.Projectile {
                 return;
             }
             if (target instanceof Voidrake || !pierced.add(target.getEntityId())) return;
-            if (target.attackEntityFrom(Voidfire.DAMAGE, 8)) {
+            if (Hits.damage(target, Voidfire.DAMAGE, 8)) {
                 double speed = Math.sqrt(motionX * motionX + motionZ * motionZ);
                 if (speed > 0) target.addVelocity(.6 * motionX / speed, .1, .6 * motionZ / speed);
+                if (target instanceof EntityLivingBase victim)
+                    victim.addPotionEffect(new PotionEffect(Config.voidfirePotionId, 100));
             }
-            if (target instanceof EntityLivingBase victim)
-                victim.addPotionEffect(new PotionEffect(Config.voidfirePotionId, 100));
             if (pierced.size() > 20) setDead();
         }
     }

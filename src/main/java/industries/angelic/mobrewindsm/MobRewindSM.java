@@ -54,7 +54,7 @@ import industries.angelic.mobrewindsm.common.wild.Wrought;
     version = Tags.VERSION,
     name = MobRewindSM.MODNAME,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib;required-after:salamander;required-after:behavioral;required-after:angellib@[1.0.4,);required-after:depensurer@[0.0.1,)",
+    dependencies = "required-after:gtnhlib;required-after:salamander;required-after:behavioral;required-after:angellib@[1.0.4,);required-after:depensurer@[0.0.1,);after:angelica@[2.1.6,)",
     guiFactory = MobRewindSM.MODGROUP + "." + MobRewindSM.MODID + ".gui.GuiFactory",
     customProperties = { @Mod.CustomProperty(k = "license", v = "LGPLv3"),
         @Mod.CustomProperty(k = "issueTrackerUrl", v = "https://github.com/AngelicIndustries/MobRewindSM/issues"),

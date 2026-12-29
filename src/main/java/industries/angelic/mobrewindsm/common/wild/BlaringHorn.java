@@ -6,7 +6,6 @@ import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
@@ -24,7 +23,9 @@ import industries.angelic.behavioral.entity.ItemMobSpawnEgg;
 import industries.angelic.behavioral.host.Replacements;
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.MobRewindSM;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.ModernSound;
+import industries.angelic.mobrewindsm.common.living.LivingEffects;
 import industries.angelic.mobrewindsm.common.trawler.BlockCooldown;
 import industries.angelic.mobrewindsm.common.trawler.ShellEffects;
 
@@ -102,15 +103,15 @@ public final class BlaringHorn extends Item {
             .getBoundingBox(player.posX, player.posY, player.posZ, player.posX, player.posY, player.posZ)
             .expand(6, 6, 6);
         for (EntityLivingBase e : world.getEntitiesWithinAABB(EntityLivingBase.class, box)) {
-            if (e == player || e instanceof EntityTameable pet && pet.func_152114_e(player)) continue;
+            if (LivingEffects.friendly(player, e)) continue;
             String key = EntityList.getEntityString(e);
             boolean warden = key != null && key.substring(Math.max(key.lastIndexOf('.'), key.lastIndexOf(':')) + 1)
                 .equalsIgnoreCase("warden");
+            if (!Hits.damage(e, DamageSource.causePlayerDamage(player), warden ? 20 : 2)) continue;
             e.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 160, 6, true));
             PotionEffect daze = new PotionEffect(Config.dazePotionId, warden ? 160 : 100, 0, true);
             daze.setCurativeItems(new ArrayList<>());
             e.addPotionEffect(daze);
-            e.attackEntityFrom(DamageSource.causePlayerDamage(player), warden ? 20 : 2);
         }
         blast(server, player, 16, 2, .07);
         return stack;

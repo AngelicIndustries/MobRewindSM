@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.Config;
 import industries.angelic.mobrewindsm.client.FloreParticles;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.LightEntities;
 
 public final class AcidShot extends LightEntities.Projectile {
@@ -54,8 +55,9 @@ public final class AcidShot extends LightEntities.Projectile {
         }
         if (!(hit.entityHit instanceof EntityLivingBase victim) || victim instanceof Burrower.Gorger
             || victim.getEntityId() == pierced) return;
-        if (!(victim instanceof EntityPlayer player && player.isBlocking())) victim.attackEntityFrom(ACID, 5);
-        victim.addPotionEffect(new PotionEffect(Config.acidPotionId, 200));
+        // Blocking prevents the impact damage but still coats the player in acid.
+        if (victim instanceof EntityPlayer player && player.isBlocking() && !player.capabilities.disableDamage
+            || Hits.damage(victim, ACID, 5)) victim.addPotionEffect(new PotionEffect(Config.acidPotionId, 200));
         if (pierced != -1) setDead();
         pierced = victim.getEntityId();
     }

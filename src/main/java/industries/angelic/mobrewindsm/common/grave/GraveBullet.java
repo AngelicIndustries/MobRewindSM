@@ -7,6 +7,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 import industries.angelic.mobrewindsm.client.GraveParticles;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.LightEntities;
 
 public final class GraveBullet extends LightEntities.Projectile {
@@ -62,10 +63,10 @@ public final class GraveBullet extends LightEntities.Projectile {
         }
         if (!GraveConstruct.enemy(hit.entityHit) || hit.entityHit.getEntityId() == pierced) return;
         double speed = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
-        if (hit.entityHit
-            .attackEntityFrom(DamageSource.causeThrownDamage(this, getThrower()), (float) Math.ceil(speed * damage))
-            && speed > 0
-            && knockback > 0) {
+        if (Hits.damage(
+            hit.entityHit,
+            DamageSource.causeThrownDamage(this, getThrower()),
+            (float) Math.ceil(speed * damage)) && speed > 0 && knockback > 0) {
             hit.entityHit.addVelocity(motionX * .6 * knockback / speed, .1, motionZ * .6 * knockback / speed);
         }
         if (pierced != -1) setDead();

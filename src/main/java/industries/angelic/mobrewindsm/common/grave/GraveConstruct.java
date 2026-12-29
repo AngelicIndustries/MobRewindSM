@@ -116,6 +116,8 @@ public class GraveConstruct extends LightEntities.Monster implements IBossDispla
     public GraveConstruct(World world) {
         super(world);
         setSize(melee ? 1.6F : ranged ? 1 : 1.2F, secondPhase() ? 4 : 3);
+        // Like Endorah, the renderer refreshes the boss bar even when the player looks away.
+        ignoreFrustumCheck = true;
         experienceValue = secondPhase() ? 50 : 0;
         stepHeight = 1;
         if (secondPhase()) begin(Action.BIRTH);

@@ -52,7 +52,7 @@ Clients need [Skarrier Mobs 1.1.2 for Forge 1.20.1](https://www.curseforge.com/m
 
 Dedicated servers can start without the original jar. To generate Stone Circles and Tunnel Gore lairs, put the same jar in the server's `depensurer/jars/` folder before exploring new chunks and enable Generate Structures.
 
-If you use [Angelica](https://github.com/GTNewHorizons/Angelica/releases), use version 2.1.6 or later for the lighting API.
+[Angelica](https://github.com/GTNewHorizons/Angelica/releases) is optional. If installed, it must be version 2.1.6 or later, even with dynamic lights disabled.
 
 Allow internet access on first launch for [MCLib Asset Director](https://github.com/makamys/MCLib/wiki/AssetDirector). The client uses it for newer Minecraft sounds and sculk particles.
 

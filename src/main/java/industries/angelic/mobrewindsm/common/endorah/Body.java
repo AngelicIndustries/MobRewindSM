@@ -13,7 +13,7 @@ public final class Body extends Endorah {
     private final Endorah[] heads = new Endorah[3];
     private final NBTTagCompound[] pending = new NBTTagCompound[3];
     private final int[] growth = new int[3];
-    private boolean collapsed;
+    private boolean collapsing;
 
     public Body(World world) {
         super(world, 3.6F, 5.5F);
@@ -61,21 +61,25 @@ public final class Body extends Endorah {
     }
 
     void collapse(DamageSource source) {
-        if (collapsed) return;
-        collapsed = true;
-        setHealth(0);
-        onDeath(source);
+        if (dead || collapsing) return;
+        collapsing = true;
+        try {
+            setHealth(0);
+            onDeath(source);
+        } finally {
+            collapsing = false;
+        }
     }
 
     @Override
     public void onDeath(DamageSource source) {
-        if (!worldObj.isRemote) {
-            for (Endorah head : heads) if (head != null && head.isEntityAlive()) {
-                if (collapsed) head.setDead();
-                else head.release();
-            }
-        }
+        if (dead) return;
         super.onDeath(source);
+        if (!dead || worldObj.isRemote) return;
+        for (Endorah head : heads) if (head != null && head.isEntityAlive()) {
+            if (collapsing) head.setDead();
+            else head.release();
+        }
     }
 
     @Override

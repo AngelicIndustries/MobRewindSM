@@ -13,6 +13,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.WorldServer;
 
 import industries.angelic.behavioral.compat.modern.Controls;
+import industries.angelic.mobrewindsm.common.Hits;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.trawler.BlockCooldown;
 
@@ -274,10 +275,10 @@ final class Combat {
                 if (victim instanceof Endorah || !victim.isEntityAlive() || !victims.add(victim)) continue;
                 boolean block = blocking(victim);
                 float damage = lunge ? (block ? 8 : 50) : mob.main() ? (block ? 25 : 70) : (block ? 12 : 60);
+                if (!Hits.damage(victim, DamageSource.causeMobDamage(mob), damage)) continue;
                 if (lunge) victim.addVelocity(.05 * dir.xCoord, .05 * dir.yCoord, .05 * dir.zCoord);
-                boolean hit = victim.attackEntityFrom(DamageSource.causeMobDamage(mob), damage);
-                if (!lunge && block && victim instanceof EntityPlayer p) BlockCooldown.interrupt(p, 200);
-                if (hit && !block) feed = true;
+                else if (block && victim instanceof EntityPlayer p) BlockCooldown.interrupt(p, 200);
+                else if (!block) feed = true;
             }
         }
         if (lunge) return;
