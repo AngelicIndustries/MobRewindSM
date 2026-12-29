@@ -57,7 +57,8 @@ final class AcidicBile extends Item {
         boolean invulnerite = Config.invulnerite
             && block == GameRegistry.findBlock("mobrewindsm", "wrong_deepslate_ore_invulnerite");
         if (block instanceof WrongDeepslate && !invulnerite) return false;
-        ItemStack input = new ItemStack(block, 1, meta);
+        // Right-clicking lights redstone before item use. Only the unlit ore has an item form.
+        ItemStack input = new ItemStack(block == Blocks.lit_redstone_ore ? Blocks.redstone_ore : block, 1, meta);
         if (input.getItem() == null || (!invulnerite && !ore(input))) return false;
         ItemStack product = invulnerite ? GameRegistry.findItemStack("mobrewindsm", "invulnerite_nugget", 1)
             : FurnaceRecipes.smelting()
