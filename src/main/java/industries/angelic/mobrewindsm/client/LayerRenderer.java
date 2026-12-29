@@ -13,6 +13,7 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import industries.angelic.behavioral.client.AnimationClock;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.common.AlphaMob;
 import industries.angelic.mobrewindsm.common.grave.Breacher;
@@ -90,6 +91,11 @@ public final class LayerRenderer extends RenderLiving {
             shield = skin(name + "_shields");
         }
 
+        private void play(Entity entity, String clip, int frame, float age) {
+            float time = AnimationClock.sample(entity, clip, frame, age - entity.ticksExisted);
+            if (frame >= 0) clips.apply(clip, time, 1);
+        }
+
         @Override
         public void render(Entity entity, float stride, float amount, float age, float yaw, float pitch, float unit) {
             if (mesh == null) {
@@ -101,9 +107,9 @@ public final class LayerRenderer extends RenderLiving {
             if (entity instanceof Istukan mob) {
                 clips.apply("idle", age * .5F, 1);
                 clips.apply("walk", stride * 6, Math.min(1, amount * 6));
-                if (mob.castTick() > 1) clips.apply("effect", mob.castTick() - 2 + age - mob.ticksExisted, 1);
+                play(mob, "effect", mob.castTick() - 2, age);
             } else if (entity instanceof Sorcerer mob) {
-                if (mob.castTick() > 0) clips.apply("casting", mob.castTick() - 1 + age - mob.ticksExisted, 1);
+                play(mob, "casting", mob.castTick() - 1, age);
                 if (mob.isSwingInProgress) clips.apply("attack", mob.swingProgressInt + age - mob.ticksExisted, 1);
                 if (mob.ridingEntity != null) clips.apply("sitting", age, 1);
                 clips.apply("walk", stride, Math.min(1, amount * 1.1F));
@@ -114,9 +120,9 @@ public final class LayerRenderer extends RenderLiving {
             } else if (entity instanceof Quake mob) {
                 clips.apply("idle", age * .5F, 1);
                 clips.apply("walk", stride * 1.4F, Math.min(1, amount * 4));
-                if (mob.stompTick() > 0) clips.apply("attack", mob.stompTick() - 1 + age - mob.ticksExisted, 1);
+                play(mob, "attack", mob.stompTick() - 1, age);
             } else if (entity instanceof TremorBomb.Lit mob) {
-                if (mob.fuse() >= 0) clips.apply("explosion", mob.fuse() + age - mob.ticksExisted, 1);
+                play(mob, "explosion", mob.fuse(), age);
             } else if (entity instanceof Viruleon mob) {
                 clips.apply("idle", age, 1);
                 clips.apply("walk", stride, Math.min(1, amount * 2));
@@ -182,7 +188,7 @@ public final class LayerRenderer extends RenderLiving {
             }
             if (entity instanceof Serene mob) {
                 clips.apply("walk", stride * 1.2F, Math.min(1, amount * 1.4F));
-                if (mob.actionTick() > 0) clips.apply("action", mob.actionTick() - 1 + age - mob.ticksExisted, 1);
+                play(mob, "action", mob.actionTick() - 1, age);
             }
             if (entity instanceof Crimlin mob) {
                 if (mob.claws() && mob.pursuing() && amount > .001F) clips.apply("run", age * .8F, 1);
