@@ -48,7 +48,10 @@ The isolated pack loaded all 950 combinations of mob and biome with their listed
 
 ## Survival requirements
 
-* Keep the Skarrier Mobs 1.1.2 jar in the server's `depensurer/jars/` folder for [Tunnel Gore lairs](TunnelGore.md) and [Stone Circles](StoneGolem.md). These structures generate in new chunks.
-* [Serene](Serene.md) needs an item in `sereneIngredients` to make the Heart of Tranquility. [Istukan](Istukan.md) uses the heart.
-* [Deep Alloy](DeepAlloy.md) needs sources for Warden Veins, Echo Shards and Sculk Catalysts. The mod accepts configured providers for these items.
+* Enable Generate Structures and put the Skarrier Mobs 1.1.2 jar in the server's `depensurer/jars/` folder before exploring new chunks. [Tunnel Gore lairs](TunnelGore.md) and [Stone Circles](StoneGolem.md) use its templates.
+* The default Tunnel Gore encounter needs a Netherite block registered as `blockNetherite` in the Ore Dictionary. If the pack has none, set `tunnelGoreBoss=true` to let players kill the guardian with weapons.
+* [Serenes](Serene.md) turn a Heart of the Sea or a substitute from `sereneIngredients` into a Heart of Tranquility for [Istukan](Istukan.md).
+* [Deep Alloy](DeepAlloy.md) needs sources of Warden Veins, Echo Shards and Sculk Catalysts. Use `echoShards` for input substitutes and [`echoShardOutput`](DeepAlloy.md#echo-shard-recipe) to choose the crafted item or disable the recipe.
 * [Raiders](Raiders.md) use eggs and commands. Vanilla 1.7.10 lacks raids and the terrain for [outer End encounters](OuterEnd.md).
+
+Back up worlds from earlier development builds before upgrading. Check [deferred content](Relics.md) for items that are no longer registered.

@@ -5,9 +5,9 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 ![logo](images/logo_small.png)
 
 [![hub](images/badges/github.png)](https://github.com/AngelicIndustries/MobRewindSM/releases)
-![forge](images/badges/forge.png)
-[![maven](images/badges/maven.png)](https://maven.angelic.industries/#/releases/industries/angelic/mobrewindsm/MobRewindSM)
 [![67](images/badges/67.png)](https://67minecraft.com/mod/mob-rewind-sm)
+[![maven](images/badges/maven.png)](https://maven.angelic.industries/#/releases/industries/angelic/mobrewindsm/MobRewindSM)
+![forge](images/badges/forge.png)
 [![cord](images/badges/cord.png)](https://discord.gg/xAWCqGrguG)
 
 <!-- Not published yet
@@ -15,27 +15,19 @@ An unofficial backport of [Skarrier Mobs](https://www.curseforge.com/minecraft/m
 [![modrinth](images/badges/modrinth.png)](https://modrinth.com/mod/mob-rewind-sm)
 -->
 
-![Endorah spreads its wings at sunset](https://67minecraft-public.s3.eu-central-003.backblazeb2.com/data/YpNtsKOn/images/99dc985e3b740590a37b37a2741c3ec2e32e4c95.png)
+![Endorah at sunset](images/screenshots/endorah.png)
 
-## First encounters
+## Features
 
-* **Swamps** - Watch the Slither Matriarch while you fight the smaller Slithers. She can call another brood.
-* **Deserts** - Feed a Quake cactus to tame it. Mount it with an empty hand and attack the air to stomp.
-* **Roofed forests** - Tame a Glowin with glowstone dust. It grants Night Vision to nearby creatures. Right-click with an empty hand to switch between staying and following.
-* **Stone Circles** - Mine the unfinished statue three times to wake a Stone Golem. Keep it close and try a stone pickaxe.
-* **Bamboo jungles** - Dangles hide among the stalks until you come within four blocks.
+* Tame a [Quake](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/Quake.md) with cactus and ride it to stomp nearby enemies.
+* Tame a [Glowin](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/ForestsAndSwamps.md#glowin) with glowstone dust to gain Night Vision.
+* Mine the statue in a Stone Circle to wake a [Stone Golem](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/StoneGolem.md).
+* Lure a charging [Trawler](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/Trawlers.md) into swallowing lit TNT. Use its shells to coat armor at the Workshop.
+* The [Grave Construct](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/GraveConstruct.md) returns immune to arrows if you deal more ranged than melee damage in the first phase.
+* Destroy both side heads of [Endorah](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/Endorah.md) to expose the main head for up to 33 seconds.
 
-![A Slither Matriarch with her brood by the water](https://67minecraft-public.s3.eu-central-003.backblazeb2.com/data/YpNtsKOn/images/b4ce1993956c49f74b033bb77471e06a81937988.png)
-
-## Hunts and rewards
-
-* **Trawler** - Kill a Wither to unlock Trawlers in that dimension's mesas. When one opens its jaws, put lit TNT in its path. If it swallows the TNT, the blast kills it and leaves the terrain intact. Take its shells to the Workshop to coat armor.
-* **Grave Construct** - Summon it with three Breacher Skulls and nine Bone Blocks. Favor arrows in the first phase and it returns immune to arrows. Favor melee and it returns with ranged attacks and resistance to close hits. Break its totems and collect Semi-Living Flesh to craft armor.
-* **Endorah** - Build the ritual with three Dragon Heads, three Blocks of Void Scale and a beacon on Easy or harder. Attack the side heads first. Each can grow back after 33 seconds.
-
-![The Grave Construct in front of a stone arch](https://67minecraft-public.s3.eu-central-003.backblazeb2.com/data/YpNtsKOn/images/d9ecc98dd76864ef2a1b214694df6adc3c9cbde3.png)
-
-See the [creature and equipment guide](wiki/Home.md) for the full list.
+<a name="pack-setup"></a>
+See the [wiki](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/Home.md) for spawn conditions, equipment and [pack setup](https://github.com/AngelicIndustries/MobRewindSM/blob/main/wiki/Spawning.md#survival-requirements).
 
 ## Dependencies
 
@@ -48,39 +40,26 @@ Install Mob Rewind: SM and these dependencies on both the client and server.
 * [GTNHLib](https://github.com/GTNewHorizons/GTNHLib) [![curse](images/icons/curse.png)](https://www.curseforge.com/minecraft/mc-mods/gtnhlib) [![modrinth](images/icons/modrinth.png)](https://modrinth.com/mod/gtnhlib) [![git](images/icons/git.png)](https://github.com/GTNewHorizons/GTNHLib/releases)
 * [UniMixins](https://github.com/LegacyModdingMC/UniMixins) [![curse](images/icons/curse.png)](https://www.curseforge.com/minecraft/mc-mods/unimixins) [![modrinth](images/icons/modrinth.png)](https://modrinth.com/mod/unimixins/versions) [![git](images/icons/git.png)](https://github.com/LegacyModdingMC/UniMixins/releases)
 
-Clients need [Skarrier Mobs 1.1.2 for Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs/files/9296241) for assets. Dep Ensurer downloads it automatically. For manual installation or the CurseForge build of Dep Ensurer, put `skarrier_mobs-1.1.2-forge-1.20.1.jar` in `depensurer/jars/` before launching.
+Dep Ensurer downloads [Skarrier Mobs 1.1.2 for Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs/files/9296241) for client assets.
+With the CurseForge build of Dep Ensurer, put `skarrier_mobs-1.1.2-forge-1.20.1.jar` in `depensurer/jars/` manually.
+Dedicated servers need the same jar in that folder to generate Stone Circles and Tunnel Gore lairs.
 
-Dedicated servers can start without the original jar. To generate Stone Circles and Tunnel Gore lairs, put the same jar in the server's `depensurer/jars/` folder before exploring new chunks and enable Generate Structures.
+[MCLib Asset Director](https://github.com/makamys/MCLib/wiki/AssetDirector) downloads sounds and sculk particles on first launch.
 
-[Angelica](https://github.com/GTNewHorizons/Angelica/releases) is optional. If installed, it must be version 2.1.6 or later, even with dynamic lights disabled.
-
-Allow internet access on first launch for [MCLib Asset Director](https://github.com/makamys/MCLib/wiki/AssetDirector). The client uses it for newer Minecraft sounds and sculk particles.
-
-## Pack setup
-
-Edit `config/mobrewindsm/mobrewindsm.cfg` on both sides to adjust spawns, creature families and structures. Restart after changing the settings.
-
-* The default Tunnel Gore encounter needs a Netherite block registered as `blockNetherite` in the Ore Dictionary. If the pack has none, set `tunnelGoreBoss=true` to fight the guardian with weapons.
-* The Heart of Tranquility needs a Heart of the Sea or a configured Serene ingredient. Deep Alloy needs sources of Warden Veins, Echo Shards and Sculk Catalysts. Use `echoShards` for input substitutes and [`echoShardOutput`](wiki/DeepAlloy.md#echo-shard-recipe) to choose the crafted item or disable the recipe.
-* Outer End encounters need suitable terrain. Raiders are available through eggs and commands. Relics, craftable totems and Decayerite are disabled.
-
-Back up worlds from earlier development builds before upgrading. Some items from those builds are no longer registered.
-
-See [configuration](wiki/Configuration.md), [natural spawning](wiki/Spawning.md) and [deferred content](wiki/Relics.md).
+[Angelica](https://github.com/GTNewHorizons/Angelica/releases) is optional. If installed, use 2.1.6 or newer even with dynamic lights disabled.
 
 ## Building
 
-Run `./gradlew build` with JDK 25. Run the Skarrier Mobs game tests with `./gradlew runServer -PgameTests=sm.`.
+Run `./gradlew build` with JDK 25.
 
 ## Credits
 
-* [Skarrier](https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs) for the original Skarrier Mobs
+* [Skarrier Mobs](https://www.curseforge.com/minecraft/mc-mods/skarrier-mobs) by Skarrier
 * [GT:NH buildscript](https://github.com/GTNewHorizons/ExampleMod1.7.10)
-* Screenshots taken with Angelica, Complementary Reimagined r5.10.1 and Euphoria Patches 1.11.7. Shaders are optional.
 
 ## License
 
-[LGPLv3](LICENSE). Skarrier Mobs is All Rights Reserved and distributed separately.
+[LGPL-3.0-only](https://github.com/AngelicIndustries/MobRewindSM/blob/main/LICENSE). Skarrier Mobs assets are All Rights Reserved and distributed separately.
 
 <br>
 
