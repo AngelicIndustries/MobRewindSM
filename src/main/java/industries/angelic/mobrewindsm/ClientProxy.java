@@ -25,6 +25,7 @@ import industries.angelic.mobrewindsm.client.FloreModel;
 import industries.angelic.mobrewindsm.client.FloreParticles;
 import industries.angelic.mobrewindsm.client.FrostbiteHearts;
 import industries.angelic.mobrewindsm.client.GlowOutline;
+import industries.angelic.mobrewindsm.client.GoreProtection;
 import industries.angelic.mobrewindsm.client.GraveParticles;
 import industries.angelic.mobrewindsm.client.GrowlShakes;
 import industries.angelic.mobrewindsm.client.LayerRenderer;
@@ -193,6 +194,7 @@ public final class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(Dangle.class, new LayerRenderer("dangle", 1F));
         RenderingRegistry.registerEntityRenderingHandler(Glowin.class, new LayerRenderer("glowin", .5F));
         if (Config.glowins) MinecraftForge.EVENT_BUS.register(new GlowOutline());
+        MinecraftForge.EVENT_BUS.register(new GoreProtection());
         RenderingRegistry.registerEntityRenderingHandler(IceMob.Frost.class, new LayerRenderer("frost", .2F));
         RenderingRegistry.registerEntityRenderingHandler(IceMob.Freeze.class, new LayerRenderer("freeze", .3F));
         Render particlesOnly = new Render() {

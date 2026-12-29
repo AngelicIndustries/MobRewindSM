@@ -4,11 +4,14 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.oredict.OreDictionary;
+
+import industries.angelic.mobrewindsm.Config;
 
 final class GoreTerrain {
 
@@ -90,7 +93,7 @@ final class GoreTerrain {
     }
 
     static boolean tangledFloor(TunnelGore mob) {
-        return mob.worldObj.getBlock(mob.x(), mob.y() - 1, mob.z()) == WrongDeepslate.BOUND[0];
+        return mob.worldObj.getBlock(mob.x(), mob.y() - 1, mob.z()) == WrongDeepslate.BOUND;
     }
 
     static void align(TunnelGore mob) {
@@ -155,6 +158,23 @@ final class GoreTerrain {
         }
     }
 
+    static boolean guarded(World world, int x, int y, int z) {
+        int range = Config.tunnelGoreProtectionRange;
+        if (!Config.tunnelGores || range == 0) return false;
+        // Search only on a mining attempt. A guardian from another chamber cannot keep this one locked.
+        int reach = range + 11;
+        AxisAlignedBB area = AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1)
+            .expand(reach, reach, reach);
+        for (TunnelGore gore : world.getEntitiesWithinAABB(TunnelGore.class, area)) {
+            ChunkCoordinates home = gore.home;
+            if (!gore.isEntityAlive() || home == null) continue;
+            if (Math.abs(home.posX - x) <= 11 && Math.abs(home.posZ - z) <= 11
+                && Math.abs(home.posY - y) <= 8
+                && gore.getDistanceSq(home.posX + .5, home.posY, home.posZ + .5) <= range * range) return true;
+        }
+        return false;
+    }
+
     static void release(TunnelGore mob) {
         World world = mob.worldObj;
         // Recoil can stop on the first floor tile, eleven blocks from the rear wall.
@@ -163,11 +183,15 @@ final class GoreTerrain {
         int cz = mob.home == null ? mob.z() : mob.home.posZ;
         // The guardian may have chased its victim well outside the original chunk.
         if (mob.home != null) world.getChunkFromBlockCoords(cx, cz);
+        releaseLoaded(world, cx, cy, cz);
+    }
+
+    static void releaseLoaded(World world, int cx, int cy, int cz) {
         for (int x = cx - 11; x <= cx + 11; x++) for (int z = cz - 11; z <= cz + 11; z++) {
             if (!world.blockExists(x, cy, z)) continue;
             for (int y = cy - 9; y < cy + 9; y++) {
-                if (world.getBlock(x, y, z) instanceof WrongDeepslate slate && slate.tangled) GoreRewards
-                    .release(world, x, y, z, slate.kind == 0 && world.getBlockMetadata(x, y, z) == 4 ? 4 : slate.kind);
+                if (world.getBlock(x, y, z) == WrongDeepslate.BOUND)
+                    GoreRewards.release(world, x, y, z, world.getBlockMetadata(x, y, z));
             }
         }
     }

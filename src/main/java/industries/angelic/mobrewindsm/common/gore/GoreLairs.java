@@ -88,11 +88,21 @@ public final class GoreLairs implements IWorldGenerator {
             String name = palette.getCompoundTagAt(cell.getInteger("state"))
                 .getString("Name");
             Block block = Blocks.air;
-            if (name.startsWith("skarrier_mobs:")) {
+            // The source palette uses separate blocks. The protected block stores the reward slot in metadata.
+            int slot = switch (name) {
+                case "skarrier_mobs:wrong_deepslate_tangled" -> 0;
+                case "skarrier_mobs:tangled_wrong_deepslate_ore_diamond" -> 1;
+                case "skarrier_mobs:tangled_wrong_deepslate_ore_emerald" -> 2;
+                case "skarrier_mobs:tangled_wrong_deepslate_ore_gold" -> 3;
+                case "skarrier_mobs:tangled_wrong_deepslate_ore_invulnerite" -> 4;
+                default -> -1;
+            };
+            if (slot >= 0) block = WrongDeepslate.BOUND;
+            else if (name.startsWith("skarrier_mobs:")) {
                 block = GameRegistry.findBlock(MobRewindSM.MODID, name.substring(name.indexOf(':') + 1));
                 if (block == null) throw new IOException("Unknown vault block " + name);
             }
-            cells.add(new Cell(x, y, z, block));
+            cells.add(new Cell(x, y, z, block, Math.max(0, slot)));
         }
         if (!turn) return;
         NBTTagList entities = piece.getTagList("entities", 10);
@@ -163,31 +173,31 @@ public final class GoreLairs implements IWorldGenerator {
             Block old = world.getBlock(bx, by, bz);
             if (old == Blocks.bedrock || old.getBlockHardness(world, bx, by, bz) < 0
                 || world.getTileEntity(bx, by, bz) != null) continue;
-            // Preserve the fourth reward slot for packs replacing Invulnerite with a different ore.
-            if (!Config.invulnerite && cell.block == WrongDeepslate.BOUND[4]) {
-                world.setBlock(bx, by, bz, WrongDeepslate.BOUND[0], 4, 2);
-            } else if (!Config.invulnerite && cell.block == WrongDeepslate.FREE[4]) {
-                world.setBlock(bx, by, bz, WrongDeepslate.FREE[0], 0, 2);
-            } else world.setBlock(bx, by, bz, cell.block, 0, 2);
+            Block block = !Config.invulnerite && cell.block == WrongDeepslate.FREE[4] ? WrongDeepslate.FREE[0]
+                : cell.block;
+            world.setBlock(bx, by, bz, block, cell.metadata, 2);
         }
         for (Marker marker : markers) marker.decorate(world, chunkX, chunkZ, x, y, z, dx, dz, seed);
         if ((x >> 4) != chunkX || (z >> 4) != chunkZ) return;
         TunnelGore mob = new TunnelGore(world);
         mob.setLocationAndAngles(x + .5, y + 1, z + .5, heading * 90, 0);
         mob.anchor(heading, action, warning);
-        world.spawnEntityInWorld(mob);
+        // The entire tangled chamber fits in the origin chunk. Never load neighbors during population.
+        if (!world.spawnEntityInWorld(mob) || Config.tunnelGoreProtectionRange == 0)
+            GoreTerrain.releaseLoaded(world, x, y, z);
     }
 
     private static final class Cell {
 
-        final int x, y, z;
+        final int x, y, z, metadata;
         final Block block;
 
-        Cell(int x, int y, int z, Block block) {
+        Cell(int x, int y, int z, Block block, int metadata) {
             this.x = x;
             this.y = y;
             this.z = z;
             this.block = block;
+            this.metadata = metadata;
         }
     }
 

@@ -4,6 +4,12 @@ Tunnel Gores guard chambers at the ends of straight underground tunnels. Look fo
 
 With Angelica dynamic lights, the eyes light up the tunnel during warnings and charges. Supernova in RGB mode gives the light a warm ivory tint. The eyes still glow without either mod.
 
+## Chamber protection
+
+The tunnel approach is mineable. In the treasure chamber, hit a tangled block to see a brief black ripple while the Tunnel Gore guards it. With Twilight Forest installed the ripple uses its moving protection pattern. Otherwise the blocks briefly darken.
+
+Killing the guardian unlocks the chamber. If something prevents it from spawning, the chamber opens immediately. If the guardian disappears or moves beyond its protection range, hit any tangled block. The chamber unlocks permanently if the guardian is still missing or out of range five seconds later. An unloaded guardian counts as missing.
+
 ## Original encounter (default)
 
 Mining iron, redstone, lapis, gold, emeralds or diamonds in the tunnel brings the next warning closer. Other blocks have a 15% chance of doing the same.
@@ -18,7 +24,7 @@ Fight the guardian with ordinary weapons. Netherite blocks no longer trigger rec
 
 The guardian calls as soon as it detects a player within 24 blocks or farther along the tunnel. After the warning sequence, it charges. It can cut new passages through walls, climb shafts and dig down through floors. The bite is active during the charge. There is a short recovery after contact before it lunges again.
 
-If it cannot close the distance for four seconds, or takes repeated ranged hits while stuck, it looks for cover. It can use an existing tunnel or dig an escape route. It tries to put 32 blocks between itself and the nearest player and stops early at the end of a short tunnel. It turns around and waits there for 5 to 10 seconds before starting a new warning sequence if it has a target. It stays visible, keeps its remaining health and can still be hit. The chamber stays locked until it dies.
+If it cannot close the distance for four seconds, or takes repeated ranged hits while stuck, it looks for cover. It can use an existing tunnel or dig an escape route. It tries to put 32 blocks between itself and the nearest player and stops early at the end of a short tunnel. It turns around and waits there for 5 to 10 seconds before starting a new warning sequence if it has a target. It stays visible, keeps its remaining health and can still be hit. The chamber stays locked during a chase within protection range.
 
 In both modes, with `mobGriefing` disabled the creature still charges but cannot dig through obstacles. It leaves tile entities and unbreakable blocks intact.
 
@@ -31,6 +37,7 @@ Lairs generate in new Overworld chunks with structures enabled. The chamber and 
 Use `config/mobrewindsm/mobrewindsm.cfg` and restart after editing. Depth changes affect new chunks. Reward changes apply to any guardian still alive, including those in existing chambers.
 
 * `general.tunnelGores` enables the creature, spawn egg and lairs. Turning it off removes existing Tunnel Gores as chunks load.
+* `general.tunnelGoreProtectionRange` is the maximum distance from the guardian's starting point in blocks. The default is 160, enough for a normal charge. Set it to 0 to disable the lock. This opens new chambers immediately and existing chambers on the first mining attempt.
 * `general.tunnelGoreBoss` enables the damageable encounter. The default is false.
 * `general.tunnelGoreBossHealth` sets boss HP. The default is 1000.
 * `general.tunnelGoreBiteDamage` sets boss bite damage before armor. The default is 30.
@@ -39,12 +46,14 @@ Use `config/mobrewindsm/mobrewindsm.cfg` and restart after editing. Depth change
 * `general.tunnelGoreMinDepthOffset` and `general.tunnelGoreMaxDepthOffset` set the floor of the chamber in blocks above the terrain minimum. The default of -1 maps the source height range to each terrain generator. The minimum is Y 0 on ordinary worlds and Y 64 in Biomic's tall Origen worlds. Hohenangst storage alone does not shift the terrain.
 * `general.tunnelGoreOres` selects the blocks released when the creature dies. Each line takes the form `slot=modid:block@metadata`. Metadata defaults to zero. Missing or invalid entries leave the original ore in place.
 
-| Slot | Positions in a complete chamber |
-| --- | ---: |
-| diamond | 9 |
-| emerald | 11 |
-| gold | 17 |
-| invulnerite | 3 |
+All protected blocks use `mobrewindsm:wrong_deepslate_tangled` with no inventory item. Metadata 0 marks the 287 stone blocks. The other values identify reward slots. Keep using the slot names in `tunnelGoreOres`.
+
+| Slot | Protected block metadata | Positions in a complete chamber |
+| --- | ---: | ---: |
+| diamond | 1 | 9 |
+| emerald | 2 | 11 |
+| gold | 3 | 17 |
+| invulnerite | 4 | 3 |
 
 Setting both offsets to 5 puts chamber floors at Y 5 in ordinary worlds and Y 69 in tall Biomic worlds.
 

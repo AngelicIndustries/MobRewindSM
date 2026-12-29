@@ -171,8 +171,9 @@ public final class TunnelGore extends EntityCreature {
 
     @Override
     public void onDeath(DamageSource source) {
+        if (dead) return;
         super.onDeath(source);
-        if (!worldObj.isRemote) GoreTerrain.release(this);
+        if (dead && !worldObj.isRemote) GoreTerrain.release(this);
     }
 
     public Phase phase() {
@@ -409,7 +410,9 @@ public final class TunnelGore extends EntityCreature {
                 if (++steps >= 26) enter(Phase.RETRACTING);
             }
             case RETRACTING -> {
-                if (++steps >= 64 || GoreTerrain.tangledFloor(this)) enter(Phase.RESET);
+                if (++steps >= 64 || GoreTerrain.tangledFloor(this)
+                    || home != null && getDistanceSq(home.posX + .5, home.posY, home.posZ + .5) <= 9)
+                    enter(Phase.RESET);
             }
             case RESET -> {
                 if (++steps < 3) break;

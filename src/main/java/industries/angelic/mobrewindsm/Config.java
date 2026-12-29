@@ -140,6 +140,12 @@ public final class Config {
     @RequiresMcRestart
     public static boolean tunnelGores = true;
 
+    @Comment("Maximum distance in blocks from its chamber at which a living Tunnel Gore protects the treasure. Zero disables chamber protection.")
+    @DefaultInt(160)
+    @RangeInt(min = 0, max = 256)
+    @RequiresMcRestart
+    public static int tunnelGoreProtectionRange = 160;
+
     @Comment("Allow regular damage and replace the Netherite puzzle with a burrowing boss that hunts players.")
     @DefaultBoolean(false)
     @RequiresMcRestart

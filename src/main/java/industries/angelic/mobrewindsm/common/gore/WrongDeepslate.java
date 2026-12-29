@@ -22,11 +22,13 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.client.GoreProtection;
 
 public final class WrongDeepslate extends Block {
 
     private static final String[] ORES = { "", "diamond", "emerald", "gold", "invulnerite" };
-    static final WrongDeepslate[] BOUND = new WrongDeepslate[5], FREE = new WrongDeepslate[5];
+    static final WrongDeepslate[] FREE = new WrongDeepslate[ORES.length];
+    static WrongDeepslate BOUND;
 
     private static final class Obstacles {
 
@@ -43,13 +45,13 @@ public final class WrongDeepslate extends Block {
     final boolean tangled;
     @SideOnly(Side.CLIENT)
     private IIcon top;
+    @SideOnly(Side.CLIENT)
+    private IIcon[] tangledOres;
 
     public static void register() {
         COBBLE = new WrongDeepslate(5, false);
-        for (int i = 0; i < 5; i++) {
-            FREE[i] = new WrongDeepslate(i, false);
-            BOUND[i] = new WrongDeepslate(i, true);
-        }
+        for (int i = 0; i < FREE.length; i++) FREE[i] = new WrongDeepslate(i, false);
+        BOUND = new WrongDeepslate(0, true);
         DeepslateShapes.register(FREE[0], COBBLE);
         if (!Config.wrongDeepslate) return;
         GameRegistry.addSmelting(COBBLE, new ItemStack(FREE[0]), 1);
@@ -66,11 +68,16 @@ public final class WrongDeepslate extends Block {
         setHardness(tangled ? -1 : kind == 4 ? 7 : kind == 0 ? 2.5F : 3);
         setResistance(tangled ? 3600000 : 10);
         setHarvestLevel("pickaxe", kind == 4 ? 3 : kind == 0 || kind == 5 ? 0 : 2);
+        if (tangled) {
+            setBlockName("mobrewindsm.wrong_deepslate_tangled");
+            setBlockTextureName("mobrewindsm:tangled_wrong_deepslate");
+            GameRegistry.registerBlock(this, null, "wrong_deepslate_tangled");
+            return;
+        }
         String name = kind == 5 ? "wrong_deepslate_cobbled"
-            : kind == 0 ? (tangled ? "wrong_deepslate_tangled" : "wrong_deepslate")
-                : (tangled ? "tangled_" : "") + "wrong_deepslate_ore_" + ORES[kind];
+            : kind == 0 ? "wrong_deepslate" : "wrong_deepslate_ore_" + ORES[kind];
         String texture = kind == 5 ? "cobbled_wrong_deepslate"
-            : (tangled ? "tangled_" : "") + "wrong_deepslate" + (kind == 0 ? "" : "_" + ORES[kind] + "_ore");
+            : kind == 0 ? "wrong_deepslate" : "wrong_deepslate_" + ORES[kind] + "_ore";
         setBlockName("mobrewindsm." + name);
         setBlockTextureName("mobrewindsm:" + texture);
         if (Config.wrongDeepslate && (kind != 4 || Config.invulnerite)) setCreativeTab(CreativeTabs.tabBlock);
@@ -82,12 +89,23 @@ public final class WrongDeepslate extends Block {
     public void registerBlockIcons(IIconRegister register) {
         super.registerBlockIcons(register);
         if (kind == 0) top = register.registerIcon(getTextureName() + "_top");
+        if (tangled) {
+            tangledOres = new IIcon[ORES.length];
+            for (int slot = 1; slot < ORES.length; slot++)
+                tangledOres[slot] = register.registerIcon(getTextureName() + "_" + ORES[slot] + "_ore");
+        }
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int metadata) {
+        if (tangled && metadata > 0 && metadata < ORES.length && (metadata != 4 || Config.invulnerite))
+            return tangledOres[metadata];
         return kind == 0 && side <= 1 ? top : blockIcon;
+    }
+
+    public boolean isTangled() {
+        return tangled;
     }
 
     @Override
@@ -101,8 +119,30 @@ public final class WrongDeepslate extends Block {
     }
 
     @Override
+    public boolean onBlockEventReceived(World world, int x, int y, int z, int id, int data) {
+        if (!tangled || id != 1) return super.onBlockEventReceived(world, x, y, z, id, data);
+        if (world.isRemote) GoreProtection.flash(world, x, y, z);
+        return true;
+    }
+
+    @Override
+    public void updateTick(World world, int x, int y, int z, Random random) {
+        if (tangled && !world.isRemote && !GoreTerrain.guarded(world, x, y, z))
+            GoreTerrain.releaseLoaded(world, x, y, z);
+    }
+
+    @Override
     public void onBlockClicked(World world, int x, int y, int z, EntityPlayer player) {
-        if (!Config.invulnerite || tangled || kind != 4 || world.isRemote) return;
+        if (world.isRemote) return;
+        if (tangled) {
+            if (GoreTerrain.guarded(world, x, y, z)) world.addBlockEvent(x, y, z, this, 1, 0);
+            else if (Config.tunnelGoreProtectionRange == 0 || !Config.tunnelGores)
+                GoreTerrain.releaseLoaded(world, x, y, z);
+            // Allow time for a guardian to load or return before permanently releasing the rewards.
+            else world.scheduleBlockUpdate(x, y, z, this, 100);
+            return;
+        }
+        if (!Config.invulnerite || kind != 4) return;
         ItemStack stack = player.getHeldItem();
         if (stack == null || stack.getItem() == Items.golden_pickaxe
             || stack.getItem()

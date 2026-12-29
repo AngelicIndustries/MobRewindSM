@@ -40,6 +40,7 @@ final class GoreRewards {
     }
 
     static void release(World world, int x, int y, int z, int kind) {
+        if (kind < 0 || kind >= blocks.length) kind = 0;
         if (!Config.invulnerite && blocks[kind] == WrongDeepslate.FREE[4])
             world.setBlock(x, y, z, WrongDeepslate.FREE[0], 0, 3);
         else world.setBlock(x, y, z, blocks[kind], metadata[kind], 3);
