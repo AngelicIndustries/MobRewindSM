@@ -194,13 +194,12 @@ public final class TunnelGore extends EntityCreature {
     @Optional.Method(modid = "angelica")
     @SideOnly(Side.CLIENT)
     public void angelica$dynamicLightTick() {
-        if (!isEntityAlive() || isInvisible() || (warning() == 0 && phase() != Phase.CHARGING)) {
+        if (!Config.dynamicLights || !isEntityAlive() || isInvisible()) {
             eyeRGB = 0;
             return;
         }
         eyeOffset = RenderTunnelGore.eyeOffset(this);
-        eyeRGB = phase() == Phase.CHARGING ? BlockLightProvider.packRGB(15, 14, 11)
-            : warning() == 2 ? BlockLightProvider.packRGB(12, 11, 8) : BlockLightProvider.packRGB(9, 8, 6);
+        eyeRGB = BlockLightProvider.packRGB(15, 14, 11);
     }
 
     @Optional.Method(modid = "angelica")

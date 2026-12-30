@@ -27,7 +27,7 @@ Turn on dynamic lights in Angelica. Supernova in RGB mode adds color. Both mods 
 * Glowins and Serenes cast yellow light. Serenes brighten during their action animation.
 * Dragger and Viruleon eyes glow red. Wretches, Freezes, alpha Breachers and alpha Wroughts also light their surroundings.
 * The Grave Construct, its two second-phase forms, totems, skulls and bullets cast green light. Shields and charging attacks brighten the area. Spikes stay dark.
-* Tunnel Gores light up during warnings and charges. Hellamanders light up when ignited. Istukan's light changes with the blessing or curse.
+* Tunnel Gore eyes glow continuously. Hellamanders light up when ignited. Istukan's light changes with the blessing or curse.
 * Roe, Voidrakes, Endorah and their glowing attacks cast pink or violet light. Fire breath, freezing shots, acid, Flore spit and Healing Flesh have their own colors.
 
 ## Mob families

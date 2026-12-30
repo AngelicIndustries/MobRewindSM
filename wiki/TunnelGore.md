@@ -2,7 +2,7 @@
 
 Tunnel Gores guard chambers at the ends of straight underground tunnels. Look for Wrong Deepslate. A Tunnel Gore can hang from a wall or ceiling where the floor gives way. In open air it falls. In Peaceful the guardian stays dormant and the chamber stays locked.
 
-With Angelica dynamic lights, the eyes light up the tunnel during warnings and charges. Supernova in RGB mode gives the light a warm ivory tint. The eyes still glow without either mod.
+With Angelica dynamic lights, the eyes light up the tunnel even while the guardian waits. Supernova in RGB mode gives the light a warm ivory tint. The eyes still glow without either mod.
 
 ## Chamber protection
 
@@ -14,7 +14,7 @@ Killing the guardian unlocks the chamber. If something prevents it from spawning
 
 Mining iron, redstone, lapis, gold, emeralds or diamonds in the tunnel brings the next warning closer. Other blocks have a 15% chance of doing the same.
 
-The first two calls light up the eyes. The third starts the charge and briefly blinds nearby players. The bite deals 350 damage even when the creature is stationary. Stay out of its mouth.
+The first two calls warn you. The third starts the charge and briefly blinds nearby players. The bite deals 350 damage even when the creature is stationary. Stay out of its mouth.
 
 Ordinary attacks cannot kill a Tunnel Gore. Place a Netherite block in the charge path and let the creature run into it. Each time it recoils and finishes retracting, it takes one hit. The third hit kills it and frees the tangled blocks in its chamber. The counter accepts blocks registered as `blockNetherite` in the Ore Dictionary, including Et Futurum Requiem's Netherite block.
 

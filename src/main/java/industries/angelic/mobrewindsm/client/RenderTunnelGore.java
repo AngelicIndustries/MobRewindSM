@@ -1,7 +1,6 @@
 package industries.angelic.mobrewindsm.client;
 
 import net.minecraft.client.model.ModelBase;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -15,12 +14,12 @@ import industries.angelic.mobrewindsm.common.gore.TunnelGore;
 public final class RenderTunnelGore extends RenderLiving {
 
     private static final Model MODEL = new Model();
-    private static final ResourceLocation[] TEXTURES = { skin(""), skin("_fullbright1"), skin("_fullbright2"),
-        skin("_fullbright3") };
-
-    private static ResourceLocation skin(String layer) {
-        return new ResourceLocation("mobrewindsm", "textures/entities/tunnel_gore" + layer + ".png");
-    }
+    private static final ResourceLocation SKIN = new ResourceLocation(
+        "mobrewindsm",
+        "textures/entities/tunnel_gore.png");
+    private static final ResourceLocation EYES = new ResourceLocation(
+        "mobrewindsm",
+        "textures/entities/tunnel_gore_fullbright3.png");
 
     public RenderTunnelGore() {
         super(MODEL, 5);
@@ -57,7 +56,7 @@ public final class RenderTunnelGore extends RenderLiving {
 
     @Override
     protected ResourceLocation getEntityTexture(Entity entity) {
-        return TEXTURES[0];
+        return SKIN;
     }
 
     @Override
@@ -74,32 +73,11 @@ public final class RenderTunnelGore extends RenderLiving {
     protected void renderModel(EntityLivingBase entity, float stride, float amount, float age, float yaw, float pitch,
         float unit) {
         super.renderModel(entity, stride, amount, age, yaw, pitch, unit);
-        TunnelGore mob = (TunnelGore) entity;
-        if (mob.isInvisible() || (mob.warning() == 0 && mob.phase() != TunnelGore.Phase.CHARGING)) return;
-        float previousX = OpenGlHelper.lastBrightnessX, previousY = OpenGlHelper.lastBrightnessY;
-        GL11.glPushAttrib(
-            GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_CURRENT_BIT);
+        if (!entity.isEntityAlive() || entity.isInvisible() || !GL11.glIsEnabled(GL11.GL_TEXTURE_2D)) return;
         try {
-            GL11.glEnable(GL11.GL_BLEND);
-            GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE);
-            GL11.glDisable(GL11.GL_ALPHA_TEST);
-            GL11.glDisable(GL11.GL_LIGHTING);
-            GL11.glDepthMask(false);
-            GL11.glColor4f(1, 1, 1, 1);
-            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
-            Model model = (Model) mainModel;
-            if (mob.warning() > 0) {
-                bindTexture(TEXTURES[mob.warning()]);
-                model.mesh.root.render(unit);
-            }
-            if (mob.phase() == TunnelGore.Phase.CHARGING) {
-                bindTexture(TEXTURES[3]);
-                model.mesh.root.render(unit);
-            }
+            LayerRenderer.layer(MODEL.mesh, EYES, unit, true);
         } finally {
-            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, previousX, previousY);
-            GL11.glPopAttrib();
-            bindTexture(TEXTURES[0]);
+            bindTexture(SKIN);
         }
     }
 

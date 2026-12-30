@@ -2,6 +2,9 @@ package industries.angelic.mobrewindsm.client;
 
 import java.util.Locale;
 
+import net.coderbot.iris.gbuffer_overrides.matching.SpecialCondition;
+import net.coderbot.iris.layer.GbufferPrograms;
+import net.irisshaders.iris.api.v0.IrisApi;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -13,6 +16,8 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.Optional;
 import industries.angelic.behavioral.client.AnimationClock;
 import industries.angelic.mobrewindsm.MobRewindSM;
 import industries.angelic.mobrewindsm.common.AlphaMob;
@@ -41,6 +46,7 @@ import industries.angelic.mobrewindsm.common.wild.Wrought;
 /** Java model layers are decoded from the installed Skarrier jar on first render. */
 public final class LayerRenderer extends RenderLiving {
 
+    private static final boolean ANGELICA = Loader.isModLoaded("angelica");
     private final ResourceLocation base;
 
     public LayerRenderer(String name, float size) {
@@ -273,29 +279,62 @@ public final class LayerRenderer extends RenderLiving {
         }
 
         private void layer(ResourceLocation texture, float unit, boolean bright) {
-            float u = OpenGlHelper.lastBrightnessX, v = OpenGlHelper.lastBrightnessY;
-            GL11.glPushAttrib(
-                GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT
-                    | GL11.GL_CURRENT_BIT
-                    | GL11.GL_TEXTURE_BIT
-                    | GL11.GL_DEPTH_BUFFER_BIT);
+            LayerRenderer.layer(mesh, texture, unit, bright);
+        }
+    }
+
+    static void layer(LayerData mesh, ResourceLocation texture, float unit, boolean bright) {
+        boolean eyes = bright && ANGELICA && shaders();
+        if (eyes && shadowPass()) return;
+        float u = OpenGlHelper.lastBrightnessX, v = OpenGlHelper.lastBrightnessY;
+        GL11.glPushAttrib(
+            GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT
+                | GL11.GL_CURRENT_BIT
+                | GL11.GL_TEXTURE_BIT
+                | GL11.GL_DEPTH_BUFFER_BIT);
+        try {
+            Minecraft.getMinecraft()
+                .getTextureManager()
+                .bindTexture(texture);
+            if (bright) {
+                GL11.glEnable(GL11.GL_BLEND);
+                GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE);
+                GL11.glDisable(GL11.GL_ALPHA_TEST);
+                GL11.glDepthMask(false);
+                OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
+            }
+            GL11.glColor4f(1, 1, 1, 1);
+            if (eyes) beginEyes();
             try {
-                Minecraft.getMinecraft()
-                    .getTextureManager()
-                    .bindTexture(texture);
-                if (bright) {
-                    GL11.glEnable(GL11.GL_BLEND);
-                    GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE);
-                    GL11.glDisable(GL11.GL_ALPHA_TEST);
-                    GL11.glDepthMask(false);
-                    OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
-                }
-                GL11.glColor4f(1, 1, 1, 1);
                 mesh.root.render(unit);
             } finally {
-                OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, u, v);
-                GL11.glPopAttrib();
+                if (eyes) endEyes();
             }
+        } finally {
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, u, v);
+            GL11.glPopAttrib();
         }
+    }
+
+    @Optional.Method(modid = "angelica")
+    private static boolean shaders() {
+        return IrisApi.getInstance()
+            .isShaderPackInUse();
+    }
+
+    @Optional.Method(modid = "angelica")
+    private static boolean shadowPass() {
+        return IrisApi.getInstance()
+            .isRenderingShadowPass();
+    }
+
+    @Optional.Method(modid = "angelica")
+    private static void beginEyes() {
+        GbufferPrograms.setupSpecialRenderCondition(SpecialCondition.ENTITY_EYES);
+    }
+
+    @Optional.Method(modid = "angelica")
+    private static void endEyes() {
+        GbufferPrograms.teardownSpecialRenderCondition();
     }
 }
