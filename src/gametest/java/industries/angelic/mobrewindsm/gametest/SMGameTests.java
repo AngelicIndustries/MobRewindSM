@@ -46,10 +46,13 @@ import industries.angelic.mobrewindsm.common.gore.TunnelGore;
 import industries.angelic.mobrewindsm.common.grave.GraveConstruct;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerItems;
 import industries.angelic.mobrewindsm.common.trawler.Workshop;
+import industries.angelic.mobrewindsm.common.wild.Blare;
 import industries.angelic.mobrewindsm.common.wild.Carnager;
+import industries.angelic.mobrewindsm.common.wild.Crimlin;
 import industries.angelic.mobrewindsm.common.wild.Dangle;
 import industries.angelic.mobrewindsm.common.wild.Glowin;
 import industries.angelic.mobrewindsm.common.wild.Voidfire;
+import industries.angelic.mobrewindsm.common.wild.Wretch;
 
 @Mod(
     modid = "mobrewindsmgametests",
@@ -592,18 +595,24 @@ public final class SMGameTests {
         head.onUpdate();
     }
 
-    @GameTest(description = "Vanilla jungle spawn lists exclude Dangles")
+    @GameTest(description = "Additional vanilla habitats follow the pack setting")
     public static void jungle(TestContext t) {
-        for (BiomeGenBase biome : new BiomeGenBase[] { BiomeGenBase.jungle, BiomeGenBase.jungleHills,
-            BiomeGenBase.jungleEdge }) {
-            for (Object spawn : biome.getSpawnableList(EnumCreatureType.monster)) {
-                t.check(
-                    ((BiomeGenBase.SpawnListEntry) spawn).entityClass != Dangle.class,
-                    "Dangle in " + biome.biomeName);
-            }
-        }
+        boolean extra = Config.vanillaHabitats;
+        t.check(listed(BiomeGenBase.jungle, Dangle.class) == extra, "jungle Dangle");
+        t.check(listed(BiomeGenBase.jungleHills, Dangle.class) == extra, "hills Dangle");
+        t.check(!listed(BiomeGenBase.jungleEdge, Dangle.class), "edge Dangle");
+        t.check(listed(BiomeGenBase.extremeHills, Blare.class) == extra, "hill cave Blare");
+        t.check(listed(BiomeGenBase.roofedForest, Wretch.class) == extra, "forest cave Wretch");
+        t.check(listed(BiomeGenBase.hell, Crimlin.class) == extra, "Nether Crimlin");
         t.sequence()
             .waitTicks(1)
             .succeed();
+    }
+
+    private static boolean listed(BiomeGenBase biome, Class<?> type) {
+        for (Object spawn : biome.getSpawnableList(EnumCreatureType.monster)) {
+            if (((BiomeGenBase.SpawnListEntry) spawn).entityClass == type) return true;
+        }
+        return false;
     }
 }

@@ -98,8 +98,9 @@ public final class WildMobs {
         if (Config.frosts && spikes) entries.add(new SpawnListEntry(IceMob.Frost.class, 22, 1, 2));
         if (Config.freezes && (spikes || IceMob.peaks(biome, key)))
             entries.add(new SpawnListEntry(IceMob.Freeze.class, 10, 1, 1));
-        if (Config.wretches && ("alexscaves:forlorn_hollows".equals(key)
-            || !BIOMIC && "Forlorn Hollows".equalsIgnoreCase(biome.biomeName)))
+        if (Config.wretches
+            && (Config.vanillaHabitats && biome == BiomeGenBase.roofedForest || "alexscaves:forlorn_hollows".equals(key)
+                || !BIOMIC && "Forlorn Hollows".equalsIgnoreCase(biome.biomeName)))
             entries.add(new SpawnListEntry(Wretch.class, 14, 1, 1));
         return entries;
     }
@@ -142,10 +143,8 @@ public final class WildMobs {
             Wrought.class,
             (w, p) -> Wrought.inRange(w, p.chunkPosY) && !sky(w, p)
                 && cave(w, p.chunkPosX, p.chunkPosY, p.chunkPosZ, false));
-        register.accept(
-            Wretch.class,
-            (w, p) -> !sky(w, p) && TrawlerWorld.unlocked(w)
-                && "alexscaves:forlorn_hollows".equals(biome(w, p.chunkPosX, p.chunkPosY, p.chunkPosZ)));
+        register.accept(Wretch.class, (w, p) -> Wretch.eligible(w, p.chunkPosX, p.chunkPosY, p.chunkPosZ));
+        register.accept(Blare.class, (w, p) -> Blare.caveHabitat(w, p.chunkPosX, p.chunkPosY, p.chunkPosZ));
         register.accept(IceMob.Frost.class, (w, p) -> IceMob.eligible(w, p.chunkPosX, p.chunkPosY, p.chunkPosZ, false));
         register.accept(IceMob.Freeze.class, (w, p) -> IceMob.eligible(w, p.chunkPosX, p.chunkPosY, p.chunkPosZ, true));
         register.accept(Viruleon.class, (w, p) -> !sky(w, p) && TrawlerWorld.unlocked(w));

@@ -11,6 +11,7 @@ Edit the `general` section of `config/mobrewindsm/mobrewindsm.cfg` or use the Mo
 | Switch | What turning it off does |
 | --- | --- |
 | `naturalSpawns` | Stops SM adding biome entries. External rosters such as Just Another Spawner have their own settings. |
+| `vanillaHabitats` | Keeps Dangles, Blares, Wretches and Crimlins in their [original habitats](Spawning.md). Off by default. |
 | `spawnEggs` | Hides creative spawn eggs and disables their use by players and dispensers. Survival Snap Eggs are separate. |
 | `tunnelGoreLairs`, `stoneCircles` | Stops the corresponding structure from generating in new chunks. |
 | `achievements` | Disables the SM page and XP rewards. |

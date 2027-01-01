@@ -10,8 +10,10 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.biome.BiomeGenBase;
 
 import industries.angelic.mobrewindsm.Config;
+import industries.angelic.mobrewindsm.common.Habitats;
 import industries.angelic.mobrewindsm.common.ModernSound;
 import industries.angelic.mobrewindsm.common.trawler.TrawlerWorld;
 
@@ -56,12 +58,18 @@ public final class Wretch extends HeavyMob {
         attributes(300, .25, 5);
     }
 
+    static boolean eligible(World world, int x, int y, int z) {
+        if (!TrawlerWorld.unlocked(world) || world.canBlockSeeTheSky(x, y, z)) return false;
+        return "alexscaves:forlorn_hollows".equals(WildMobs.biome(world, x, y, z))
+            || Config.vanillaHabitats && Habitats.at(world, x, y, z) == BiomeGenBase.roofedForest
+                && world.getHeightValue(x, z) - y >= 32
+                && world.getBlockLightValue(x, y, z) <= 7;
+    }
+
     @Override
     protected boolean validSpawn(int x, int y, int z) {
-        return TrawlerWorld.unlocked(worldObj) && !worldObj.canBlockSeeTheSky(x, y, z)
-            && "alexscaves:forlorn_hollows".equals(WildMobs.biome(worldObj, x, y, z))
-            && worldObj.getEntitiesWithinAABB(Wretch.class, box(60))
-                .isEmpty();
+        return eligible(worldObj, x, y, z) && worldObj.getEntitiesWithinAABB(Wretch.class, box(60))
+            .isEmpty();
     }
 
     @Override

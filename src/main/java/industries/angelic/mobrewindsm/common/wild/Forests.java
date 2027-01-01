@@ -73,8 +73,13 @@ public final class Forests {
         return key.endsWith("dark_forest") || key.endsWith("black_forest") || key.endsWith("roofed_forest");
     }
 
+    private static boolean dangleHabitat(BiomeGenBase biome) {
+        return bamboo(name(biome))
+            || Config.vanillaHabitats && (biome == BiomeGenBase.jungle || biome == BiomeGenBase.jungleHills);
+    }
+
     static boolean bamboo(World world, int x, int y, int z) {
-        return bamboo(name(world.getBiomeGenForCoords(x, z))) || bamboo(WildMobs.biome(world, x, y, z));
+        return dangleHabitat(world.getBiomeGenForCoords(x, z)) || bamboo(WildMobs.biome(world, x, y, z));
     }
 
     static boolean dark(World world, int x, int y, int z) {
@@ -83,7 +88,7 @@ public final class Forests {
     }
 
     public static void spawns(BiomeGenBase biome) {
-        if (Config.dangles && bamboo(name(biome)))
+        if (Config.dangles && dangleHabitat(biome))
             SpawnRules.addSpawn(Dangle.class, 50, 1, 1, EnumCreatureType.monster, biome);
         if (Config.glowins && (biome == BiomeGenBase.roofedForest || dark(name(biome))))
             SpawnRules.addSpawn(Glowin.class, 12, 1, 2, EnumCreatureType.monster, biome);

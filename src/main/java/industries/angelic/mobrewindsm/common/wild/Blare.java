@@ -95,16 +95,26 @@ public final class Blare extends HeavyMob implements GeoEntity {
     }
 
     public static boolean habitat(BiomeGenBase biome) {
+        return Config.vanillaHabitats && (biome == BiomeGenBase.extremeHills || biome == BiomeGenBase.extremeHillsPlus)
+            || dripstone(biome);
+    }
+
+    private static boolean dripstone(BiomeGenBase biome) {
         return "Dripstone Caves".equalsIgnoreCase(biome.biomeName)
             || "Dripstone Caves (Origen)".equalsIgnoreCase(biome.biomeName);
     }
 
+    static boolean caveHabitat(World world, int x, int y, int z) {
+        String key = WildMobs.biome(world, x, y, z);
+        BiomeGenBase biome = Habitats.at(world, x, y, z);
+        return key.endsWith(":dripstone_caves") || key.endsWith("/dripstone_caves")
+            || dripstone(biome)
+            || habitat(biome) && world.getHeightValue(x, z) - y >= 10 && !world.canBlockSeeTheSky(x, y, z);
+    }
+
     @Override
     protected boolean validSpawn(int x, int y, int z) {
-        if (!super.validSpawn(x, y, z) || !isValidLightLevel()) return false;
-        String key = WildMobs.biome(worldObj, x, y, z);
-        return key.endsWith(":dripstone_caves") || key.endsWith("/dripstone_caves")
-            || habitat(Habitats.at(worldObj, x, y, z));
+        return super.validSpawn(x, y, z) && isValidLightLevel() && caveHabitat(worldObj, x, y, z);
     }
 
     @Override

@@ -4,6 +4,17 @@ Mob Rewind registers ordinary biome spawn entries. The mob's own checks still ap
 
 With a matching Behavioral build, the built-in spawner checks height, sky access and Wither progression for relevant species before drawing a mob. For example, an Eater contributes no weight at Y 70 in a vanilla world. Individual mobs still check their final placement. Set a species to `mode=external` in `config/mobrewindsm/spawning.cfg` if another spawner should own its rules.
 
+If your world lacks the matching modern biomes, enable `vanillaHabitats` in
+`config/mobrewindsm/mobrewindsm.cfg` and restart. This option is off by default.
+It adds the following habitats and keeps the existing progression requirements.
+
+| Mob | Additional habitat |
+| --- | --- |
+| Dangle | Jungle and Jungle Hills at Y 64 or higher in regular worlds |
+| Blare | Dark caves at least 10 blocks below the surface in Extreme Hills and Extreme Hills+ |
+| Wretch | Covered caves at least 32 blocks below Roofed Forest, light level 7 or lower, after a Wither kill |
+| Crimlin | Netherrack in the vanilla Hell biome in the Nether after a Wither kill |
+
 Ordinary Ice Plains and Taiga have neither Frost nor Freeze. Both can spawn under open sky in Ice Plains Spikes and Frosty Fingers. After a Wither kill, Freeze can also spawn in Frozen Peaks and Snowy Slopes. Wretch requires covered ground in Forlorn Hollows after a Wither kill.
 
 ## Biomic
@@ -42,7 +53,7 @@ The file contains additions to merge into `config/JustAnotherSpawner/Roster.json
 2. For each listed biome, keep its current entries. Wrap a single string or object in an array. Append the elements of the draft array to that array.
 3. Keep the existing `types` and all other biomes. Restart the game.
 
-The draft leaves the End's normal spawn entries alone. Wretches require Forlorn Hollows. The test pack had no matching group. Stone Circles and Tunnel Gore chambers use world generation, and the summoning rituals have their own triggers. None of them need roster entries.
+The draft leaves the End's normal spawn entries alone. With the default settings, Wretches require Forlorn Hollows. The test pack had no matching group. Stone Circles and Tunnel Gore chambers use world generation, and the summoning rituals have their own triggers. None of them need roster entries.
 
 The isolated pack loaded all 950 combinations of mob and biome with their listed weights and group sizes. A spawn check found Eaters, a Wrought and a Dragger underground and a Frost in Frosty Fingers. This checks registration and a sample of natural spawns. The weights still need playtesting alongside the pack's other mobs.
 

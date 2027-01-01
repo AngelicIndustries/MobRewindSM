@@ -12,7 +12,7 @@ Wroughts have 120 health and 6 armor. They drop 3 to 9 Wrought Scales. After a W
 
 ## Wretch
 
-Wretches spawn in Forlorn Hollows after the world has recorded a Wither kill. They need cover from the sky and no other Wretch within 60 blocks on each axis. The mod reads Biomic's vertical biome key at the spawn position. Without a matching biome, use the spawn egg.
+Wretches spawn in Forlorn Hollows after the world has recorded a Wither kill. They need cover from the sky and no other Wretch within 60 blocks on each axis. The mod reads Biomic's vertical biome key at the spawn position. Enable `vanillaHabitats` to also allow [deep caves under Roofed Forests](Spawning.md).
 
 A Wretch has 300 health. Eating near one alerts it for 20 seconds. A projectile hit alerts it for 10 seconds. Its detection range increases from 12 to 80 blocks while alert. Its roar weakens nearby targets and knocks back those within 8 blocks.
 

@@ -4,6 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -121,6 +122,9 @@ public final class Inferno {
     }
 
     static boolean crimson(World world, int x, int y, int z) {
+        if (Config.vanillaHabitats && world.provider.dimensionId == -1
+            && world.getBiomeGenForCoords(x, z) == BiomeGenBase.hell
+            && world.getBlock(x, y - 1, z) == Blocks.netherrack) return true;
         String key = WildMobs.biome(world, x, y, z);
         if (!forest(world.getBiomeGenForCoords(x, z)) && !key.endsWith(":crimson_forest")
             && !key.endsWith("/crimson_forest")) return false;
@@ -136,7 +140,7 @@ public final class Inferno {
             || "Flaming Hellscapes".equals(biome.biomeName)
             || "Torrid Crags".equals(biome.biomeName)))
             SpawnRules.addSpawn(Hellamander.class, 16, 1, 2, EnumCreatureType.monster, biome);
-        if (Config.crimlins && forest(biome))
+        if (Config.crimlins && (forest(biome) || Config.vanillaHabitats && biome == BiomeGenBase.hell))
             SpawnRules.addSpawn(Crimlin.class, 10, 1, 2, EnumCreatureType.monster, biome);
     }
 }

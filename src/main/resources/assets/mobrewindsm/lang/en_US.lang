@@ -538,6 +538,7 @@ achievement.mobrewindsm.fast_food.desc=Eat a Cooked Slither.
 achievement.mobrewindsm.its_roe=Touch it, it's ROE!!!
 achievement.mobrewindsm.its_roe.desc=Obtain a single Cooked Roe.
 mobrewindsm.config.general.enabled=Enable Mob Rewind: SM
+mobrewindsm.config.general.vanillahabitats=Additional vanilla habitats
 mobrewindsm.config.general.naturalspawns=Natural spawning
 mobrewindsm.config.general.spawneggs=Creative spawn eggs
 mobrewindsm.config.general.achievements=Achievements

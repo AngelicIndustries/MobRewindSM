@@ -32,6 +32,11 @@ public final class Config {
     @RequiresMcRestart
     public static boolean naturalSpawns = true;
 
+    @Comment("Add Dangles to jungles, Blares to Extreme Hills caves, Wretches deep under Roofed Forests and Crimlins on Nether netherrack. Keeps the usual progression requirements.")
+    @DefaultBoolean(false)
+    @RequiresMcRestart
+    public static boolean vanillaHabitats = false;
+
     @Comment("Enable SM creative spawn eggs and their dispensers. Does not affect the dropped Snap Egg.")
     @DefaultBoolean(true)
     @RequiresMcRestart
